@@ -578,3 +578,8 @@
   .featured-project .service-cluster > span { background: #fff; color: #515157; border: 1px solid #d7e1eb; box-shadow: none; transform: none; }
   .featured-project .architecture-flow { color: #0066cc; }
 }
+@media screen and (max-width: 350px) {
+  .contact-grid { grid-template-columns: 160px minmax(0, 1fr); gap: 4px; }
+  .wechat-card { padding: 0; }
+  .wechat-card img { width: 160px; }
+}
