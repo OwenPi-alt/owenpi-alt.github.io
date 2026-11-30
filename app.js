@@ -100,6 +100,8 @@
           visibleCount += 1;
         }
       });
+      const labHeading = document.querySelector('.lab-heading');
+      if (labHeading) labHeading.hidden = ![...document.querySelectorAll('[data-project="aigc"], [data-project="quant"]')].some(link => !link.closest('.project-card').hidden);
       document.querySelector('.result-count').textContent = isEnglish ? `${visibleCount} ${visibleCount === 1 ? 'case study' : 'case studies'}` : `${visibleCount} 个案例`;
     });
   });
@@ -189,6 +191,10 @@
         focus.append(list);
         heading.append(focus);
       }
+      const result = appendText('p', '', 'project-result');
+      result.dataset.resultKey = button.dataset.project;
+      result.append(appendText('strong', isEnglish ? 'Results / scale: ' : '成果 / 规模：'), appendText('span', project.resultScale || (isEnglish ? '[TO BE CONFIRMED]' : '【待填写】')));
+      heading.append(result);
       dialogContent.append(heading);
 
       const addSection = (label, content, className) => {

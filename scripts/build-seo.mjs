@@ -57,7 +57,7 @@ requireAssetPath(config.ogImage, 'ogImage');
 if (!caseStudies || typeof caseStudies !== 'object' || Array.isArray(caseStudies)) throw new Error(`${dataFile} must define window.PORTFOLIO_CASE_STUDIES`);
 if (!config.cases || typeof config.cases !== 'object' || Array.isArray(config.cases)) throw new Error(`${configFile} must define cases`);
 
-const caseOrder = ['commerce', 'messaging', 'telemarketing', 'customer-ai', 'dify', 'aigc', 'quant'];
+const caseOrder = ['telemarketing', 'messaging', 'customer-ai', 'commerce', 'dify', 'aigc', 'quant'];
 const keys = Object.keys(caseStudies).sort((a, b) => caseOrder.indexOf(a) - caseOrder.indexOf(b));
 if (keys.length !== 7) throw new Error(`Expected 7 source cases; found ${keys.length}`);
 if (Object.keys(config.cases).length !== keys.length || keys.some(key => !Object.hasOwn(config.cases, key))) {
@@ -132,6 +132,9 @@ function head({ title, description, route, prefix, type, schema, shareImage = im
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
+  <!-- Cloudflare Web Analytics: replace YOUR_CLOUDFLARE_WEB_ANALYTICS_TOKEN and uncomment to enable.
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"YOUR_CLOUDFLARE_WEB_ANALYTICS_TOKEN"}'></script>
+  -->
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -212,6 +215,7 @@ function renderCase(entry) {
         <h1>${escapeHtml(data.title)}</h1>
         <p class="seo-thesis">${escapeHtml(data.thesis)}</p>
         <p class="seo-meta">${escapeHtml(data.meta)}</p>
+        <p class="project-result" data-result-key="${escapeHtml(entry.key)}"><strong>${label('成果 / 规模：', 'Results / scale:')}</strong> <span>${escapeHtml(data.resultScale || label('【待填写】', '[TO BE CONFIRMED]'))}</span></p>
       </header>
       <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">${label('问题与约束', 'Context and constraints')}</h2><p>${escapeHtml(data.context)}</p></section>
       <section class="seo-section" aria-labelledby="flow-title">
@@ -279,7 +283,7 @@ const outputs = new Map();
 // Keep the Chinese entry and its fixed language URL from one authoring source.
 const neutralHome = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const fixedChineseHome = neutralHome
-  .replace(/\b(href|src)="\.\//g, '$1="../')
+  .replace(/\b(href|src|srcset)="\.\//g, '$1="../')
   .replace(/(<script src="\.\.\/language-preference\.js[^\"]*")>/, '$1 defer>');
 outputs.set('zh/index.html', fixedChineseHome);
 const canonicalRoutes = [];

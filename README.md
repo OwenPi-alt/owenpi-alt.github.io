@@ -44,7 +44,7 @@
 
 ## 项目合作入口
 
-业务邮箱：[chuangzaoxingfuvip@gmail.com](mailto:chuangzaoxingfuvip@gmail.com)。“聊聊合作”、服务咨询与案例咨询均直接打开邮件撰写窗口；页面同时提供邮箱复制入口。
+首页提供招聘简历和项目咨询两个入口。联系区展示微信二维码（皮卡丘）、[Telegram @PiKaQiu82](https://t.me/PiKaQiu82)、[业务邮箱](mailto:chuangzaoxingfuvip@gmail.com)和 [GitHub](https://github.com/OwenPi-alt)。二维码展示 WebP，保留 `assets/wechat-qr.jpg` 及 `assets/wechat-qr.png` 备份。各案例的成果与规模待站长填写；具体位置见 `TODO-待填清单.md`。
 
 [提交项目需求](https://github.com/OwenPi-alt/owenpi-alt.github.io/issues/new?template=project-inquiry.yml)
 
@@ -97,6 +97,8 @@ Google Search Console 的站点所有权验证、站点地图提交及收录监�
 结构化数据采用主页 WebSite / WebPage / Person、简历 ProfilePage、案例 Article / BreadcrumbList 和汇总 CollectionPage / ItemList；不补造评分、发布日期、客户或效果数字。JSON-LD 检查通过不等于搜索引擎一定展示富结果，sitemap 也不保证收录或排名。
 
 官方规则：[可抓取链接](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)、[canonical](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)、[sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)。
+
+Cloudflare Web Analytics 在源码中保留注释位，未填 token 时不会加载；启用步骤和后续域名同步项见 `TODO-待填清单.md`。分享图保留 PNG 并提供 WebP 版本。
 
 项目图为技术思路示意。职业案例使用本人提供的事实；AIGC 与量化案例按已有功能、技术和实现展开，不补造客户交付、实盘经历或未经确认的吞吐、性能、盈利及业务效果指标。服务方向说明合作范围，不代表每类服务均已有客户案例。联系方式仅公开本人授权的业务邮箱与 GitHub；页面不包含其他私人联系方式、内部源码或源简历文件。
 

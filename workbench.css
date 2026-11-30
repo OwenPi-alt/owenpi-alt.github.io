@@ -512,3 +512,59 @@
   }
 }
 @media print { .case-preview { display: none !important; } }
+@media screen {
+  .hero-actions { order: 4; }
+  .hero-actions .button { min-width: 230px; }
+  .hero-proofline, html[lang='en'] .hero-proofline { order: 3; }
+  .availability { order: 5; max-width: 780px; margin-top: 22px; color: #515157; font-size: 14px; line-height: 1.8; }
+  .hero-meta { display: none; }
+  .lab-heading { margin: 45px 0 12px; padding-top: 25px; border-top: 1px solid #dedee2; color: #6e6e73; font-size: 20px; font-weight: 600; }
+  .lab-heading[hidden] { display: none; }
+  .project-result { color: #594400 !important; background: #fff3cc; border: 1px solid #ead68d; border-radius: 8px; padding: 8px 10px; font-size: 13px !important; line-height: 1.6; overflow-wrap: anywhere; }
+  .project-result strong { font-weight: 600; }
+  .project-card:not(.featured-project) .project-result { grid-column: 2; grid-row: 4; margin: 0; }
+  .project-card:not(.featured-project) .project-open { grid-row: 1 / span 4; }
+  .delivery-start { margin-top: 30px; font-size: 15px; line-height: 1.8; color: #1d1d1f; }
+  .contact-section { padding: 48px; }
+  .contact-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin-top: 28px; align-items: stretch; }
+  .contact-card { min-width: 0; padding: 18px; border-radius: 16px; background: #fff; }
+  .contact-card h3 { font-size: 17px; margin: 0 0 12px; }
+  .contact-card a { color: #0066cc; font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
+  .contact-card a:hover { text-decoration: underline; }
+  .contact-card p { margin-top: 8px; color: #6e6e73; font-size: 12px; line-height: 1.6; }
+  .wechat-card img { display: block; width: 100%; max-width: 220px; height: auto; aspect-ratio: 664/665; }
+  .copy-portfolio { background: transparent; padding: 12px 0; margin-top: 12px; color: #0066cc; font-size: 14px; }
+  .footer-inquiry { color: #6e6e73; font-size: 11px; }
+  @media (max-width: 850px) {
+    .contact-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .project-card:not(.featured-project) .project-open { grid-column: 2; grid-row: 5; }
+  }
+  @media (max-width: 650px) {
+    .hero-actions { width: 100%; gap: 10px; }
+    .hero-actions .button { min-width: 0; flex: 1 1 145px; padding-inline: 10px; }
+    .availability { font-size: 13px; margin-top: 17px; }
+    .lab-heading { margin-top: 34px; font-size: 19px; }
+    .project-card:not(.featured-project) .project-result { order: 4; align-self: flex-start; }
+    .project-card:not(.featured-project) .tags { order: 5; }
+    .project-card:not(.featured-project) .project-open { order: 6; }
+    .contact-section { width: calc(100% - 4px); padding: 28px 4px; }
+    .contact-copy > h2, .contact-copy > p:not(.copy-status) { margin-inline: 10px; }
+    .contact-grid { gap: 6px; }
+    .contact-card { padding: 10px; border-radius: 12px; }
+    .wechat-card { padding: 2px; }
+    .wechat-card h3, .wechat-card p { margin-left: 8px; margin-right: 8px; }
+    .wechat-card h3 { margin-top: 8px; }
+    .wechat-card img { width: 100%; max-width: none; }
+    .contact-card a { font-size: 13px; }
+    .contact-card p { font-size: 12px; }
+    .copy-portfolio, .copy-status { margin-left: 10px; }
+  }
+}
+
+@media screen and (max-width: 350px) { .contact-grid { grid-template-columns: 1fr; } .wechat-card img { width: 160px; } }
+
+@media screen { .architecture-before, .architecture-before span, .lab-step .step-kicker { color: #515157; } }
+
+@media screen { .hero-actions .button-outline { border-color: #0071e3; } }
+
+@media screen { .lab-step .step-kicker { opacity: 1; } }
