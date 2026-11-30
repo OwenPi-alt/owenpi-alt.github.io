@@ -179,7 +179,7 @@
       const title = appendText('h2', project.title);
       title.id = 'dialog-title';
       const heading = appendText('header', '', 'case-heading');
-      const caseIndex = Object.keys(projects).indexOf(button.dataset.project) + 1;
+      const caseIndex = [...document.querySelectorAll('.project-open')].findIndex(link => link.dataset.project === button.dataset.project) + 1;
       heading.append(appendText('span', `CASE ${String(caseIndex).padStart(2, '0')} / ENGINEERING IN DETAIL`, 'case-index'), title);
       if (project.thesis) heading.append(appendText('p', project.thesis, 'case-thesis'));
       heading.append(appendText('p', project.meta, 'dialog-meta'));
