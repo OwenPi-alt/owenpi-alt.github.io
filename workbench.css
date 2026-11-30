@@ -568,3 +568,13 @@
 @media screen { .hero-actions .button-outline { border-color: #0071e3; } }
 
 @media screen { .lab-step .step-kicker { opacity: 1; } }
+@media screen {
+  .lab-heading ~ .project-card:not(.featured-project) .project-content { padding-block: 23px; }
+  .lab-heading ~ .project-card:not(.featured-project) h3 { font-size: 20px; }
+  .lab-heading ~ .project-card:not(.featured-project) .project-content > p:not(.project-result) { font-size: 14px; }
+}
+@media screen {
+  .project-card:not(.featured-project) .project-content > .project-result { grid-column: 2; grid-row: 4; margin: 0; }
+  .featured-project .service-cluster > span { background: #fff; color: #515157; border: 1px solid #d7e1eb; box-shadow: none; transform: none; }
+  .featured-project .architecture-flow { color: #0066cc; }
+}
