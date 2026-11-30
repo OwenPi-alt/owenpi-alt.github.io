@@ -8,7 +8,7 @@
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3e23a12e3d4c471d839a65e62f6dac20"}'></script>
   <!-- End Cloudflare Web Analytics -->
   <title>Java Telemarketing Architecture: Services, JVM, and Data Access | Wang Zi</title>
-  <meta name="description" content="Led Qifu’s service decomposition and JVM, SQL, and cache work. The case also explains the system’s parallel queries and outbound validation.">
+  <meta name="description" content="Led Qifu’s service decomposition and JVM, SQL, and cache work. The calling system served 1,200+ agents during peak periods.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://owenpi-alt.github.io/en/projects/java-telemarketing-architecture/">
   <link rel="alternate" hreflang="zh-CN" href="https://owenpi-alt.github.io/projects/java-telemarketing-architecture/">
@@ -18,22 +18,22 @@
   <meta property="og:site_name" content="Wang Zi — Software Engineering Portfolio">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Java Telemarketing Architecture: Services, JVM, and Data Access | Wang Zi">
-  <meta property="og:description" content="Led Qifu’s service decomposition and JVM, SQL, and cache work. The case also explains the system’s parallel queries and outbound validation.">
+  <meta property="og:description" content="Led Qifu’s service decomposition and JVM, SQL, and cache work. The calling system served 1,200+ agents during peak periods.">
   <meta property="og:url" content="https://owenpi-alt.github.io/en/projects/java-telemarketing-architecture/">
-  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-en-telemarketing.png?v=1f68c3e79c91">
+  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-en-telemarketing.png?v=fc72652bbc9a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Outbound Calling Platform Modernization">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Java Telemarketing Architecture: Services, JVM, and Data Access | Wang Zi">
-  <meta name="twitter:description" content="Led Qifu’s service decomposition and JVM, SQL, and cache work. The case also explains the system’s parallel queries and outbound validation.">
-  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-en-telemarketing.png?v=1f68c3e79c91">
+  <meta name="twitter:description" content="Led Qifu’s service decomposition and JVM, SQL, and cache work. The calling system served 1,200+ agents during peak periods.">
+  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-en-telemarketing.png?v=fc72652bbc9a">
   <meta name="twitter:image:alt" content="Outbound Calling Platform Modernization">
   <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
   <link rel="stylesheet" href="../../../styles.css?v=9fdc5794d01e">
   <link rel="stylesheet" href="../../../seo-pages.css?v=73f137b2ef8d">
   <link rel="stylesheet" href="../../../bilingual.css?v=280c2246b661">
-  <link rel="stylesheet" href="../../../workbench.css?v=01b2207fcebd">
+  <link rel="stylesheet" href="../../../workbench.css?v=dc93154b8dbe">
   <script src="../../../language-preference.js?v=378e2a6a7373" defer></script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -42,11 +42,11 @@
       "@type": "Article",
       "@id": "https://owenpi-alt.github.io/en/projects/java-telemarketing-architecture/#article",
       "headline": "Outbound Calling Platform Modernization",
-      "description": "Led Qifu’s service decomposition and JVM, SQL, and cache work. The case also explains the system’s parallel queries and outbound validation.",
+      "description": "Led Qifu’s service decomposition and JVM, SQL, and cache work. The calling system served 1,200+ agents during peak periods.",
       "inLanguage": "en",
       "image": {
         "@type": "ImageObject",
-        "url": "https://owenpi-alt.github.io/assets/og-en-telemarketing.png?v=1f68c3e79c91",
+        "url": "https://owenpi-alt.github.io/assets/og-en-telemarketing.png?v=fc72652bbc9a",
         "width": 1200,
         "height": 630
       },
@@ -109,7 +109,7 @@
         <h1>Outbound Calling Platform Modernization</h1>
         <p class="seo-thesis">The monolith needed service decomposition alongside fixes for lock contention, timeouts, and out-of-memory failures.</p>
         <p class="seo-meta">Qifu Technology · Development lead · Employment 2018.04–2026.03 · Project 2018.04–2026.03</p>
-        <p class="project-result" data-result-key="telemarketing"><strong>Results / scale:</strong> <span>[TO BE CONFIRMED]</span></p>
+        <p class="project-result is-confirmed" data-result-key="telemarketing"><strong>Results / scale:</strong> <span>Peak-period agent count: 1,200+.</span></p>
       </header>
       <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">Context and constraints</h2><p>As manual and automated outbound calling evolved, the monolith encountered lock contention, timeouts, and out-of-memory failures. I led service decomposition and worked on JVM settings, SQL, caching, and hot/cold data separation. The system also uses parallel agent-tag queries. The migration had to preserve business rules and coordinate scheduling, configuration, and releases.</p></section>
       <section class="seo-section" aria-labelledby="flow-title">

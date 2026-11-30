@@ -129,7 +129,7 @@ window.PORTFOLIO_CASE_STUDIES = {
   telemarketing: {
     title: 'Outbound Calling Platform Modernization',
     meta: 'Qifu Technology · Development lead · Employment 2018.04–2026.03 · Project 2018.04–2026.03',
-    resultScale: '[TO BE CONFIRMED]',
+    resultScale: 'Peak-period agent count: 1,200+.',
     thesis: 'The monolith needed service decomposition alongside fixes for lock contention, timeouts, and out-of-memory failures.',
     context: 'As manual and automated outbound calling evolved, the monolith encountered lock contention, timeouts, and out-of-memory failures. I led service decomposition and worked on JVM settings, SQL, caching, and hot/cold data separation. The system also uses parallel agent-tag queries. The migration had to preserve business rules and coordinate scheduling, configuration, and releases.',
     flow: [
@@ -211,7 +211,7 @@ window.PORTFOLIO_CASE_STUDIES = {
   messaging: {
     title: 'Enterprise Customer Messaging Platform',
     meta: 'Qifu Technology · Architecture & core development · Employment 2018.04–2026.03 · Project 2020.05–2024.07',
-    resultScale: '[TO BE CONFIRMED]',
+    resultScale: 'Typical daily outreach volume: approximately 3–5 million; during major promotions: approximately 30–50 million per day.',
     thesis: 'Kafka accepts the requests, a rule chain validates them, and channel strategies handle dispatch.',
     context: 'Business teams used IVR, SMS, push notifications, and automated calls to reach customers. Requests could arrive in bursts, while channels had different quotas and processing rates. I was responsible for platform architecture and core development, focusing on asynchronous requests, rule composition, and provider integration.',
     flow: [

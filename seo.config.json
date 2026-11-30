@@ -28,7 +28,7 @@
     "telemarketing": {
       "slug": "java-telemarketing-architecture",
       "title": "Java 电销系统架构改造：微服务、JVM 与数据访问治理｜王子",
-      "description": "奇富科技 Java 电销系统改造：主导微服务拆分，开展 JVM、SQL、缓存和冷热数据优化；同时介绍系统采用的并行查询、外呼校验及任务配置管理。",
+      "description": "奇富科技电销系统架构改造：主导微服务拆分，开展 JVM、SQL 与缓存优化；高峰期坐席规模 1,200+。",
       "image": "assets/og-telemarketing.png"
     },
     "customer-ai": {
@@ -40,7 +40,7 @@
     "messaging": {
       "slug": "marketing-messaging-platform",
       "title": "营销触达平台：Kafka 异步链路、规则引擎与多渠道接入｜王子",
-      "description": "负责集团营销触达平台架构与核心开发：Kafka 缓冲请求，责任链组合校验规则，按渠道分发，并依据运营商、权重和配额选择短信供应商。",
+      "description": "奇富科技营销触达平台：以 Kafka 和责任链接入多渠道；日均触达量级约 300 万—500 万，大促期间日触达量级约 3,000 万—5,000 万。",
       "image": "assets/og-messaging.png"
     },
     "dify": {

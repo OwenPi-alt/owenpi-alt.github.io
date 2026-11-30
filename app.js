@@ -132,6 +132,7 @@
     },
     telemarketing: {
       title: '电销系统架构改造', meta: '奇富科技 · 开发 Leader · 2018.04 — 2026.03',
+      resultScale: '高峰期坐席规模 1,200+。',
       context: '面向人工和机器人外呼业务，原单体系统出现锁竞争、超时与 OOM，需要同时处理架构演进和运行稳定性问题。',
       decisions: ['主导单体应用向微服务拆分，梳理服务职责，支撑业务继续迭代。', '引入 XXL-JOB 管理分布式任务，通过 Apollo 统一配置。', '围绕并发访问中的锁竞争与超时，调整 JVM 参数，优化 SQL 索引与 Redis 缓存，并进行冷热数据分离。'],
       responsibility: '承担技术方案、核心开发和团队交付，协同产品、测试与运维处理迭代和线上问题。',
@@ -146,6 +147,7 @@
     },
     messaging: {
       title: '集团营销触达平台', meta: '奇富科技 · 架构与核心开发 · 2020.05 — 2024.07',
+      resultScale: '日均触达量级约 300 万—500 万；大促期间日触达量级约 3,000 万—5,000 万。',
       context: '为集团业务提供 IVR、短信、Push、机器人等触达渠道，处理集中请求与多种渠道的接入差异。',
       decisions: ['用 Kafka 异步处理触达请求，缓解集中流量对下游服务的冲击。', '主导规则引擎开发，以责任链组织黑名单过滤、流量限流、手机号获取、批次拆分与模板校验。', '对接第三方消息服务，处理渠道接入与推送问题。'],
       responsibility: '负责平台架构与核心开发，主导规则引擎开发，并处理渠道接入中的技术问题。',
@@ -193,6 +195,7 @@
       }
       const result = appendText('p', '', 'project-result');
       result.dataset.resultKey = button.dataset.project;
+      if (project.resultScale && !/【待填写】|\[TO BE CONFIRMED\]/.test(project.resultScale)) result.classList.add('is-confirmed');
       result.append(appendText('strong', isEnglish ? 'Results / scale: ' : '成果 / 规模：'), appendText('span', project.resultScale || (isEnglish ? '[TO BE CONFIRMED]' : '【待填写】')));
       heading.append(result);
       dialogContent.append(heading);

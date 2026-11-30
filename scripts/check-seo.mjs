@@ -79,7 +79,10 @@ for(const url of urls){
   const nodes=schemas.flatMap(s=>s['@graph']||[s]);
   if(localFile==='index.html')assert.ok(nodes.some(n=>n['@type']==='Person')&&nodes.some(n=>n['@type']==='WebSite'));
   else if(localFile==='resume.html')assert.ok(nodes.some(n=>n['@type']==='ProfilePage'));
-  else if(localFile==='projects/index.html')assert.ok(nodes.some(n=>n['@type']==='CollectionPage'));
+  else if(localFile==='projects/index.html'){
+    assert.ok(nodes.some(n=>n['@type']==='CollectionPage'));
+    for(const data of Object.values(locale.cases))if(data.resultScale)assert.ok(decode(html.slice(html.indexOf('<body'))).includes(data.resultScale),file+' preserves each case result');
+  }
   else {
     assert.ok(nodes.some(n=>n['@type']==='Article'));
     assert.ok(nodes.some(n=>n['@type']==='BreadcrumbList'));
@@ -89,6 +92,7 @@ for(const url of urls){
     const key=Object.keys(locale.config.cases).find(k=>localFile==='projects/'+locale.config.cases[k].slug+'/index.html');
     const data=locale.cases[key];const body=decode(html.slice(html.indexOf('<body')));
     for(const value of [data.context,data.responsibility,data.outcome,...data.decisions.flatMap(d=>[d.problem,d.choice,d.benefit]),...data.checks])assert.ok(body.includes(value),file+' preserves narrative');
+    if(data.resultScale)assert.ok(body.includes(data.resultScale),file+' preserves results and scale');
     if(data.stage)assert.ok(body.includes(data.stage),file+' preserves stage description');
   }
   const renderedText=decode(html.slice(html.indexOf('<body')).replace(/<script\b[\s\S]*?<\/script>/g,'').replace(/<[^>]+>/g,''));
@@ -118,6 +122,8 @@ for(const locale of locales){
     const tag=[...home.matchAll(/<a\b[^>]*>/g)].map(m=>attrs(m[0])).find(a=>a['data-project']===key);
     assert.ok(tag?.href,key+' has a real preview link');
     assert.equal(new URL(tag.href,new URL(locale.home,base)).href,new URL(locale.prefix+'projects/'+meta.slug+'/',base).href);
+    const card=[...home.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m=>decode(m[0])).find(a=>a.includes(`data-project="${key}"`));
+    assert.ok(card&&card.includes(locale.cases[key].resultScale),key+' homepage results match case data');
   }
 }
 const gateway=read('index.html');

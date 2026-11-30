@@ -583,3 +583,5 @@
   .wechat-card { padding: 0; }
   .wechat-card img { width: 160px; }
 }
+
+@media screen { .project-result.is-confirmed { color: #124d78 !important; background: #edf6ff; border-color: #b6d8f6; } }

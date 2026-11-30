@@ -50,7 +50,9 @@ for (const language of ['zh', 'en']) {
     if (!config.cases[key]?.image) throw new Error('Missing ' + language + ' image target: ' + key);
     const source = item.meta.split(' · ');
     const technicalProject = key === 'aigc' || key === 'quant';
-    const proof = technicalProject || key === 'customer-ai' ? item.meta : source.slice(0, 2).join(' · ');
+    const proof = key === 'telemarketing' || key === 'messaging'
+      ? item.resultScale
+      : technicalProject || key === 'customer-ai' ? item.meta : source.slice(0, 2).join(' · ');
     const stageNote = key === 'quant'
       ? (english ? 'Simulated backtests · Ledger reconciliation' : '模拟回测 · 独立账本核对')
       : (english ? 'Task recovery · Budgets · Media checks' : '任务恢复 · 预算管理 · 媒体质检');

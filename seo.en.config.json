@@ -28,7 +28,7 @@
     "telemarketing": {
       "slug": "java-telemarketing-architecture",
       "title": "Java Telemarketing Architecture: Services, JVM, and Data Access | Wang Zi",
-      "description": "Led Qifu’s service decomposition and JVM, SQL, and cache work. The case also explains the system’s parallel queries and outbound validation.",
+      "description": "Led Qifu’s service decomposition and JVM, SQL, and cache work. The calling system served 1,200+ agents during peak periods.",
       "image": "assets/og-en-telemarketing.png"
     },
     "customer-ai": {
@@ -40,7 +40,7 @@
     "messaging": {
       "slug": "marketing-messaging-platform",
       "title": "Marketing Messaging: Kafka, Rules, and Channel Integration | Wang Zi",
-      "description": "Architecture and core development of a Kafka messaging platform, with rule chains, channel dispatch, and carrier, weight, and quota-based SMS selection.",
+      "description": "Qifu marketing messaging platform: Kafka, rule chains and channel dispatch; typical daily outreach of about 3–5 million and 30–50 million per day during major promotions.",
       "image": "assets/og-en-messaging.png"
     },
     "dify": {

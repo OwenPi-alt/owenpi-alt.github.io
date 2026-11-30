@@ -215,7 +215,7 @@ function renderCase(entry) {
         <h1>${escapeHtml(data.title)}</h1>
         <p class="seo-thesis">${escapeHtml(data.thesis)}</p>
         <p class="seo-meta">${escapeHtml(data.meta)}</p>
-        <p class="project-result" data-result-key="${escapeHtml(entry.key)}"><strong>${label('成果 / 规模：', 'Results / scale:')}</strong> <span>${escapeHtml(data.resultScale || label('【待填写】', '[TO BE CONFIRMED]'))}</span></p>
+        <p class="project-result${data.resultScale && !/【待填写】|\[TO BE CONFIRMED\]/.test(data.resultScale) ? ' is-confirmed' : ''}" data-result-key="${escapeHtml(entry.key)}"><strong>${label('成果 / 规模：', 'Results / scale:')}</strong> <span>${escapeHtml(data.resultScale || label('【待填写】', '[TO BE CONFIRMED]'))}</span></p>
       </header>
       <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">${label('问题与约束', 'Context and constraints')}</h2><p>${escapeHtml(data.context)}</p></section>
       <section class="seo-section" aria-labelledby="flow-title">
@@ -258,7 +258,7 @@ function renderHub() {
     <nav class="seo-breadcrumbs" aria-label="${label('面包屑导航', 'Breadcrumbs')}"><a href="${homeHref}">${label('首页', 'Home')}</a><span aria-hidden="true">/</span><span aria-current="page">${label('项目案例', 'Projects')}</span></nav>
     <header class="seo-lede"><p class="seo-kicker">PROJECTS / ENGINEERING IN DETAIL</p><h1>${label('项目案例与技术实践', 'Projects and engineering details')}</h1><p class="seo-thesis">${label('从业务问题，到架构取舍与实现。', 'From business problems to design decisions and implementation.')}</p><p class="seo-meta">${label('这里记录业务系统、AI 应用、AIGC 工作流和量化回测工具的设计与实现。图示经过简化。', 'Design and implementation across business systems, AI applications, AIGC workflows and quantitative backtesting. Diagrams are simplified.')}</p></header>
     <section class="seo-section" aria-labelledby="cases-title"><h2 id="cases-title">${label('七个案例，展开看工程细节。', 'Seven case studies, with the engineering details.')}</h2><div class="seo-hub-grid">${cases.map(entry => `
-      <article class="seo-hub-card"><p class="seo-kicker">CASE ${String(entry.index + 1).padStart(2, '0')}</p><h2><a href="./${escapeHtml(entry.seo.slug)}/">${escapeHtml(entry.data.title)}</a></h2><p class="seo-meta">${escapeHtml(entry.data.meta)}</p><p>${escapeHtml(entry.data.thesis)}</p><p>${escapeHtml(entry.seo.description)}</p>${entry.data.stage ? `<p class="seo-stage">${escapeHtml(entry.data.stage)}</p>` : ''}${tags(entry.data.tags)}<a href="./${escapeHtml(entry.seo.slug)}/">${label('阅读完整案例 ↗', 'Read the full case study ↗')}</a></article>`).join('')}
+      <article class="seo-hub-card"><p class="seo-kicker">CASE ${String(entry.index + 1).padStart(2, '0')}</p><h2><a href="./${escapeHtml(entry.seo.slug)}/">${escapeHtml(entry.data.title)}</a></h2><p class="seo-meta">${escapeHtml(entry.data.meta)}</p><p>${escapeHtml(entry.data.thesis)}</p><p>${escapeHtml(entry.seo.description)}</p><p class="project-result${entry.data.resultScale && !/【待填写】|\[TO BE CONFIRMED\]/.test(entry.data.resultScale) ? ' is-confirmed' : ''}" data-result-key="${escapeHtml(entry.key)}"><strong>${label('成果 / 规模：', 'Results / scale:')}</strong> <span>${escapeHtml(entry.data.resultScale || label('【待填写】', '[TO BE CONFIRMED]'))}</span></p>${entry.data.stage ? `<p class="seo-stage">${escapeHtml(entry.data.stage)}</p>` : ''}${tags(entry.data.tags)}<a href="./${escapeHtml(entry.seo.slug)}/">${label('阅读完整案例 ↗', 'Read the full case study ↗')}</a></article>`).join('')}
     </div></section>
     ${contactAndFooter(homeHref)}`;
 }
