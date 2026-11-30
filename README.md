@@ -25,7 +25,7 @@
 - `case-studies.en.js`：对应英文案例，保持同样的案例 key、职责和研发阶段边界。
 - `architecture-lab.js`：三个可切换的设计场景、十二个可探索的架构节点。
 - `architecture-lab.en.js`：英文设计场景与节点说明，供共享交互脚本使用。
-- `app.js`：首屏项目流程切换、筛选、案例预览与联系交互。首屏与详情共用案例数据；无后端服务、追踪脚本或第三方运行依赖。
+- `app.js`：首屏项目流程切换、筛选、案例预览与联系交互。首屏与详情共用案例数据。交互逻辑运行在浏览器；网页另加载 Cloudflare Web Analytics 脚本用于访问统计。
 - `resume.html`：独立精简简历；使用页面按钮打印或保存 PDF。
 - `assets/favicon.svg`：站点图标。
 - `projects/` / `en/projects/`：中英文案例汇总及完整静态案例页，无需 JavaScript 即可阅读。
@@ -98,7 +98,7 @@ Google Search Console 的站点所有权验证、站点地图提交及收录监�
 
 官方规则：[可抓取链接](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)、[canonical](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)、[sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)。
 
-Cloudflare Web Analytics 在源码中保留注释位，未填 token 时不会加载；启用步骤和后续域名同步项见 `TODO-待填清单.md`。分享图保留 PNG 并提供 WebP 版本。
+Cloudflare Web Analytics 脚本已部署至中英文首页、简历与案例页；数据需在 Cloudflare 后台核对。后续域名同步项见 `TODO-待填清单.md`。分享图保留 PNG 并提供 WebP 版本。
 
 项目图为技术思路示意。职业案例使用本人提供的事实；AIGC 与量化案例按已有功能、技术和实现展开，不补造客户交付、实盘经历或未经确认的吞吐、性能、盈利及业务效果指标。服务方向说明合作范围，不代表每类服务均已有客户案例。联系方式仅公开本人授权的业务邮箱与 GitHub；页面不包含其他私人联系方式、内部源码或源简历文件。
 

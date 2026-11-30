@@ -16,7 +16,7 @@
 
 ## 统计与合作方式
 
-- Cloudflare Web Analytics：在 Cloudflare 后台获取站点专属 token 后，替换所有源码中的 `YOUR_CLOUDFLARE_WEB_ANALYTICS_TOKEN` 并取消注释，再重新生成页面。当前脚本保持注释，统计未启用。位置：`index.html`、`en/index.html`、`resume.html`、`en/resume.html` 和 `scripts/build-seo.mjs`；`zh/index.html` 与案例页由生成器生成。
+- Cloudflare Web Analytics 已接入。请在 Cloudflare 控制台查看数据；若后续更换域名，请核对统计站点配置。
 - 是否公开项目起价：由站长决定【待确认】；当前页面没有公开价格。
 
 ## 域名

@@ -37,6 +37,7 @@ assert.ok(read('robots.txt').includes('Allow: /'));
 assert.ok(read('robots.txt').includes('Sitemap: '+new URL('sitemap.xml',base).href));
 
 const titles=new Set(),descriptions=new Set();
+let analyticsSiteToken;
 const result=[];
 for(const url of urls){
   const file=localPath(url),html=read(file);
@@ -55,6 +56,16 @@ for(const url of urls){
   assert.equal(alternate.length,3,file+' three language alternates');
   for(const [lang,href] of Object.entries(paired))assert.equal(alternate.find(l=>l.hreflang===lang)?.href,href,file+' reciprocal '+lang);
   assert.equal((html.match(/<h1\b/g)||[]).length,1,file+' must have one visible h1');
+  const analyticsHtml=html.replace(/<!--[\s\S]*?-->/g,'');
+  const beacons=[...analyticsHtml.matchAll(/<script\b[^>]*\bsrc=['"]https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js['"][^>]*>/g)].map(m=>m[0]);
+  assert.equal(beacons.length,1,file+' has one active analytics beacon');
+  assert.match(beacons[0],/type=['"]module['"]/,file+' beacon uses module');
+  const beaconConfig=beacons[0].match(/data-cf-beacon='([^']+)'/);
+  assert.ok(beaconConfig,file+' beacon has configuration');
+  const token=JSON.parse(beaconConfig[1]).token;
+  assert.match(token,/^[0-9a-f]{32}$/,file+' beacon token format');
+  if (analyticsSiteToken === undefined) analyticsSiteToken=token;
+  assert.equal(token,analyticsSiteToken,file+' uses the same analytics site');
   assert.ok(title&&!titles.has(title),file+' unique title');titles.add(title);
   const description=meta('name','description');assert.ok(description&&!descriptions.has(description),file+' unique description');descriptions.add(description);
   assert.ok(!meta('name','robots')?.includes('noindex'),file+' indexable');
@@ -74,7 +85,7 @@ for(const url of urls){
     assert.ok(nodes.some(n=>n['@type']==='BreadcrumbList'));
     const uncommented=html.replace(/<!--[\s\S]*?-->/g,'');
     const executable=[...uncommented.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(m=>m[1]);
-    assert.ok(executable.every(src=>new URL(src,url).pathname.endsWith('/language-preference.js')),'Case body only has optional language preference enhancement');
+    assert.ok(executable.every(src=>new URL(src,url).pathname.endsWith('/language-preference.js') || src==='https://static.cloudflareinsights.com/beacon.min.js'),'Case scripts are limited to language preference and the analytics beacon');
     const key=Object.keys(locale.config.cases).find(k=>localFile==='projects/'+locale.config.cases[k].slug+'/index.html');
     const data=locale.cases[key];const body=decode(html.slice(html.indexOf('<body')));
     for(const value of [data.context,data.responsibility,data.outcome,...data.decisions.flatMap(d=>[d.problem,d.choice,d.benefit]),...data.checks])assert.ok(body.includes(value),file+' preserves narrative');
