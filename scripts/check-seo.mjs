@@ -56,6 +56,7 @@ for(const url of urls){
   assert.equal(alternate.length,3,file+' three language alternates');
   for(const [lang,href] of Object.entries(paired))assert.equal(alternate.find(l=>l.hreflang===lang)?.href,href,file+' reciprocal '+lang);
   assert.equal((html.match(/<h1\b/g)||[]).length,1,file+' must have one visible h1');
+  assert.ok(!/【待填写】|\[TO BE CONFIRMED\]/.test(html),file+' must not publish unconfirmed placeholders');
   const analyticsHtml=html.replace(/<!--[\s\S]*?-->/g,'');
   const beacons=[...analyticsHtml.matchAll(/<script\b[^>]*\bsrc=['"]https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js['"][^>]*>/g)].map(m=>m[0]);
   assert.equal(beacons.length,1,file+' has one active analytics beacon');
@@ -117,13 +118,16 @@ for(const locale of locales){
   const aiCard=[...home.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m=>m[0]).find(article=>article.includes('data-project="customer-ai"'));
   assert.ok(aiCard&&/2026/.test(aiCard),locale.home+' AI project card carries the confirmed year');
   const aiResume=[...read(locale.prefix+'resume.html').matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m=>m[0]).find(article=>/<h3>AI (?:客服|customer service)/.test(article));
-  assert.ok(aiResume&&/class="meta">[^<]* · 2026<\/p>/.test(aiResume),locale.home+' resume carries the same AI project year');
+  assert.ok(aiResume&&/class="meta">[^<]* · 2026\.02 — 2026\.03<\/p>/.test(aiResume),locale.home+' resume carries the confirmed AI project dates');
   for(const [key,meta] of Object.entries(locale.config.cases)){
     const tag=[...home.matchAll(/<a\b[^>]*>/g)].map(m=>attrs(m[0])).find(a=>a['data-project']===key);
     assert.ok(tag?.href,key+' has a real preview link');
     assert.equal(new URL(tag.href,new URL(locale.home,base)).href,new URL(locale.prefix+'projects/'+meta.slug+'/',base).href);
     const card=[...home.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m=>decode(m[0])).find(a=>a.includes(`data-project="${key}"`));
-    assert.ok(card&&card.includes(locale.cases[key].resultScale),key+' homepage results match case data');
+    assert.ok(card,key+' homepage card exists');
+    const resultScale=locale.cases[key].resultScale;
+    if(resultScale)assert.ok(card.includes(resultScale),key+' homepage results match confirmed case data');
+    else assert.ok(!card.includes('data-result-key="'+key+'"'),key+' unconfirmed result remains absent');
   }
 }
 const gateway=read('index.html');

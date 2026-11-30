@@ -38,15 +38,15 @@
 
 ## 内容事实维护
 
-职业起点为 Java 后端开发，另有前端开发经历。AI 客服与知识检索项目的时间为 2026 年，个人职责为参与咨询消息与路由模块开发；不补写未经确认的起止月份。Dify 运营自助答疑是独立项目，时间为 2025.05—2026.03。描述系统采用的技术机制时，不自动归为本人逐项独立实现。
+职业起点为 Java 后端开发，另有前端开发经历。AI 客服与知识检索项目的时间为 2026.02—2026.03，个人职责为参与咨询消息与路由模块开发。Dify 运营自助答疑是独立项目，时间为 2025.05—2026.03。描述系统采用的技术机制时，不自动归为本人逐项独立实现。
 
-站长确认：营销触达日均量级约 300 万—500 万，大促期间日触达量级约 3,000 万—5,000 万；电销高峰期坐席规模 1,200+。不推断同时在线、送达成功或去重人数。
+站长确认：营销触达日均量级约 300 万—500 万，大促期间日触达量级约 3,000 万—5,000 万；电销高峰期坐席规模 1,200+。不推断同时在线、送达成功或去重人数。AI 客服模拟测试中的自助解决率为 65%；餐饮系统日均订单 3,000+；Dify 运营自助解决率为 90%。AIGC 与量化案例按站长要求不展示成果指标。
 
 公开文案直接介绍项目做了什么、使用哪些技术、解决什么问题；不添加身份或阶段标签，不补造客户、上线状态或业绩。中英文介绍、案例、SEO 与分享图一起维护。
 
 ## 项目合作入口
 
-首页提供招聘简历和项目咨询两个入口。联系区展示微信二维码（皮卡丘）、[Telegram @PiKaQiu82](https://t.me/PiKaQiu82)、[业务邮箱](mailto:chuangzaoxingfuvip@gmail.com)和 [GitHub](https://github.com/OwenPi-alt)。二维码展示 WebP，保留 `assets/wechat-qr.jpg` 及 `assets/wechat-qr.png` 备份。各案例的成果与规模待站长填写；具体位置见 `TODO-待填清单.md`。
+首页提供招聘简历和项目咨询两个入口。联系区展示微信二维码（皮卡丘）、[Telegram @PiKaQiu82](https://t.me/PiKaQiu82)、[业务邮箱](mailto:chuangzaoxingfuvip@gmail.com)和 [GitHub](https://github.com/OwenPi-alt)。二维码展示 WebP，保留 `assets/wechat-qr.jpg` 及 `assets/wechat-qr.png` 备份。尚未确认的成果与规模暂不展示；确认后按 `TODO-待填清单.md` 更新。
 
 [提交项目需求](https://github.com/OwenPi-alt/owenpi-alt.github.io/issues/new?template=project-inquiry.yml)
 

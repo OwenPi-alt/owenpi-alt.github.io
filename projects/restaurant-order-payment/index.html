@@ -8,7 +8,7 @@
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3e23a12e3d4c471d839a65e62f6dac20"}'></script>
   <!-- End Cloudflare Web Analytics -->
   <title>餐饮订单与支付系统：业务架构、消息通知与补偿｜王子</title>
-  <meta name="description" content="百味云餐饮系统案例：负责云小二、云掌柜架构与核心开发。介绍订单和支付处理，以及 RabbitMQ、Netty、极光 Push、应用回执和 Redis 重复通知控制。">
+  <meta name="description" content="百味云餐饮订单与支付系统：负责架构与核心开发，主导订单模块并开发支付网关；日均订单 3,000+。">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://owenpi-alt.github.io/projects/restaurant-order-payment/">
   <link rel="alternate" hreflang="zh-CN" href="https://owenpi-alt.github.io/projects/restaurant-order-payment/">
@@ -18,16 +18,16 @@
   <meta property="og:site_name" content="王子的技术作品集">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="餐饮订单与支付系统：业务架构、消息通知与补偿｜王子">
-  <meta property="og:description" content="百味云餐饮系统案例：负责云小二、云掌柜架构与核心开发。介绍订单和支付处理，以及 RabbitMQ、Netty、极光 Push、应用回执和 Redis 重复通知控制。">
+  <meta property="og:description" content="百味云餐饮订单与支付系统：负责架构与核心开发，主导订单模块并开发支付网关；日均订单 3,000+。">
   <meta property="og:url" content="https://owenpi-alt.github.io/projects/restaurant-order-payment/">
-  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-commerce.png?v=0006cb49c288">
+  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-commerce.png?v=23f3bc311788">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="餐饮订单与支付系统">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="餐饮订单与支付系统：业务架构、消息通知与补偿｜王子">
-  <meta name="twitter:description" content="百味云餐饮系统案例：负责云小二、云掌柜架构与核心开发。介绍订单和支付处理，以及 RabbitMQ、Netty、极光 Push、应用回执和 Redis 重复通知控制。">
-  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-commerce.png?v=0006cb49c288">
+  <meta name="twitter:description" content="百味云餐饮订单与支付系统：负责架构与核心开发，主导订单模块并开发支付网关；日均订单 3,000+。">
+  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-commerce.png?v=23f3bc311788">
   <meta name="twitter:image:alt" content="餐饮订单与支付系统">
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="stylesheet" href="../../styles.css?v=9fdc5794d01e">
@@ -42,11 +42,11 @@
       "@type": "Article",
       "@id": "https://owenpi-alt.github.io/projects/restaurant-order-payment/#article",
       "headline": "餐饮订单与支付系统",
-      "description": "百味云餐饮系统案例：负责云小二、云掌柜架构与核心开发。介绍订单和支付处理，以及 RabbitMQ、Netty、极光 Push、应用回执和 Redis 重复通知控制。",
+      "description": "百味云餐饮订单与支付系统：负责架构与核心开发，主导订单模块并开发支付网关；日均订单 3,000+。",
       "inLanguage": "zh-CN",
       "image": {
         "@type": "ImageObject",
-        "url": "https://owenpi-alt.github.io/assets/og-commerce.png?v=0006cb49c288",
+        "url": "https://owenpi-alt.github.io/assets/og-commerce.png?v=23f3bc311788",
         "width": 1200,
         "height": 630
       },
@@ -109,7 +109,7 @@
         <h1>餐饮订单与支付系统</h1>
         <p class="seo-thesis">订单已经处理，门店是否收到通知，要靠应用回执确认。</p>
         <p class="seo-meta">百味云 · 资深软件工程师 / 技术组长 · 2016.10 — 2018.04</p>
-        <p class="project-result" data-result-key="commerce"><strong>成果 / 规模：</strong> <span>【待填写】</span></p>
+        <p class="project-result is-confirmed" data-result-key="commerce"><strong>成果 / 规模：</strong> <span>日均订单 3,000+。</span></p>
       </header>
       <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">问题与约束</h2><p>云小二、云掌柜涉及餐饮订单、支付和门店通知。订单处理完成后，还要通知门店打印和服务员接单；终端断连或回执缺失时，服务端需要判断是否重推。我负责架构搭建与核心开发，这里重点说明订单、支付和通知的处理方式。</p></section>
       <section class="seo-section" aria-labelledby="flow-title">

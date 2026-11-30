@@ -10,7 +10,7 @@
     "commerce": {
       "slug": "restaurant-order-payment",
       "title": "餐饮订单与支付系统：业务架构、消息通知与补偿｜王子",
-      "description": "百味云餐饮系统案例：负责云小二、云掌柜架构与核心开发。介绍订单和支付处理，以及 RabbitMQ、Netty、极光 Push、应用回执和 Redis 重复通知控制。",
+      "description": "百味云餐饮订单与支付系统：负责架构与核心开发，主导订单模块并开发支付网关；日均订单 3,000+。",
       "image": "assets/og-commerce.png"
     },
     "aigc": {
@@ -34,7 +34,7 @@
     "customer-ai": {
       "slug": "ai-customer-service-rag",
       "title": "AI 客服与 RAG 知识检索：消息路由、上下文与引用追踪｜王子",
-      "description": "2026 年参与奇富科技 AI 客服的咨询消息与路由模块开发，结合业务上下文区分场景。案例介绍所在系统的 RabbitMQ 任务状态、失败重试、知识检索与引用记录。",
+      "description": "奇富科技 AI 客服：2026.02—2026.03 参与咨询消息与路由开发；模拟测试中自助解决率 65%，涉及业务上下文与知识检索。",
       "image": "assets/og-customer-ai.png"
     },
     "messaging": {
@@ -46,7 +46,7 @@
     "dify": {
       "slug": "dify-operations-assistant",
       "title": "Dify 运营自助答疑：意图识别、参数抽取与业务接口｜王子",
-      "description": "参与 Dify 运营自助答疑项目，通过意图识别、参数抽取和内部接口调用处理查询，由 360Teams 机器人返回数据、状态与规则信息。",
+      "description": "参与 Dify 运营自助答疑，通过意图识别、参数抽取和业务接口处理查询；运营自助解决率 90%。",
       "image": "assets/og-dify.png"
     }
   }

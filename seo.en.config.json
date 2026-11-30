@@ -10,7 +10,7 @@
     "commerce": {
       "slug": "restaurant-order-payment",
       "title": "Restaurant Orders and Payments: Messaging and Recovery | Wang Zi",
-      "description": "Restaurant order and payment work at Baiweiyun, with RabbitMQ, Netty, JPush, application acknowledgments, and Redis controls for repeated notifications.",
+      "description": "Baiweiyun restaurant order and payment systems: architecture and core development, Netty and JPush notifications; average daily orders of 3,000+.",
       "image": "assets/og-en-commerce.png"
     },
     "aigc": {
@@ -34,7 +34,7 @@
     "customer-ai": {
       "slug": "ai-customer-service-rag",
       "title": "AI Customer Support and RAG: Routing, Context, and Citations | Wang Zi",
-      "description": "Contributed to Qifu’s AI support messaging and routing in 2026. The case explains ticket context, RabbitMQ task states, knowledge retrieval, and citations.",
+      "description": "Qifu AI customer service, February–March 2026: contributed to message processing and routing. Simulated testing recorded a 65% self-service resolution rate.",
       "image": "assets/og-en-customer-ai.png"
     },
     "messaging": {
@@ -46,7 +46,7 @@
     "dify": {
       "slug": "dify-operations-assistant",
       "title": "Dify Operations Assistant: Intent, Parameters, and Business APIs | Wang Zi",
-      "description": "A Dify project I contributed to: intent recognition, parameter extraction, and internal API queries for operations through a 360Teams bot.",
+      "description": "Contributed to the Dify operations assistant, connecting intent recognition and business APIs through 360Teams; operations self-service resolution rate of 90%.",
       "image": "assets/og-en-dify.png"
     }
   }

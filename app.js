@@ -109,6 +109,7 @@
   const projects = {
     commerce: {
       title: '餐饮订单与支付系统', meta: '百味云 · 资深软件工程师 / 技术组长 · 2016.10 — 2018.04',
+      resultScale: '日均订单 3,000+。',
       context: '围绕云小二、云掌柜的餐饮业务，组织订单处理、支付接入和终端消息通知，让前台操作能够进入完整的业务流程。',
       decisions: ['以订单模块组织核心业务流程，梳理订单与支付网关之间的职责，并参与风控模块协作。', '使用 Netty 长连接与极光 Push 推送订单消息，将订单处理与终端触达分开考虑。', '系统通知链路结合应用回执、有限重推与重复控制处理未确认消息，区分服务端处理与终端反馈。'],
       responsibility: '负责云小二、云掌柜的架构搭建与核心开发，主导订单模块，承担支付网关开发并参与风控模块。',
@@ -139,7 +140,8 @@
       tags: ['Java', '微服务', 'JVM', 'MySQL', 'Redis', 'XXL-JOB', 'Apollo']
     },
     'customer-ai': {
-      title: 'AI 客服与知识检索平台', meta: '奇富科技 · 参与咨询消息与路由模块开发 · 2026',
+      title: 'AI 客服与知识检索平台', meta: '奇富科技 · 参与咨询消息与路由模块开发 · 2026.02—2026.03',
+      resultScale: '模拟测试中自助解决率 65%。',
       context: '面向用户咨询和运营客服，结合业务上下文与知识库生成建议答复，支持信息澄清、状态查询和人工分流。',
       decisions: ['通过 RabbitMQ 接收咨询消息，保存处理记录，再异步调用模型并写回回复。', '接入百炼知识库，结合检索得分与命中阈值组织答复。', '保存引用片段、Prompt 版本和模型调用信息，为问题追踪和运营反馈提供依据。'],
       responsibility: '参与咨询消息与路由模块开发，结合业务上下文区分咨询场景。',
@@ -155,6 +157,7 @@
     },
     dify: {
       title: 'Dify 运营自助答疑', meta: '奇富科技 · 参与项目建设 · 2025.05 — 2026.03',
+      resultScale: '运营自助解决率 90%。',
       context: '运营频繁请求研发查数据、查状态和查规则，项目通过问答入口连接已有业务接口，让查询进入自助流程。',
       decisions: ['使用 Dify 编排意图识别、参数抽取、内部接口调用和结果回复。', '接入 360Teams 机器人，供运营通过日常沟通工具直接提问。', '围绕数据、状态和规则查询组织问答流程。'],
       responsibility: '参与运营自助查询项目建设，围绕运营日常的数据、状态与规则查询场景协作推进。',
@@ -193,11 +196,12 @@
         focus.append(list);
         heading.append(focus);
       }
-      const result = appendText('p', '', 'project-result');
-      result.dataset.resultKey = button.dataset.project;
-      if (project.resultScale && !/【待填写】|\[TO BE CONFIRMED\]/.test(project.resultScale)) result.classList.add('is-confirmed');
-      result.append(appendText('strong', isEnglish ? 'Results / scale: ' : '成果 / 规模：'), appendText('span', project.resultScale || (isEnglish ? '[TO BE CONFIRMED]' : '【待填写】')));
-      heading.append(result);
+      if (project.resultScale && !/【待填写】|\[TO BE CONFIRMED\]/.test(project.resultScale)) {
+        const result = appendText('p', '', 'project-result is-confirmed');
+        result.dataset.resultKey = button.dataset.project;
+        result.append(appendText('strong', isEnglish ? 'Results / scale: ' : '成果 / 规模：'), appendText('span', project.resultScale));
+        heading.append(result);
+      }
       dialogContent.append(heading);
 
       const addSection = (label, content, className) => {

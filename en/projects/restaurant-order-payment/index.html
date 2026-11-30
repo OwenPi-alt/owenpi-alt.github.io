@@ -8,7 +8,7 @@
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3e23a12e3d4c471d839a65e62f6dac20"}'></script>
   <!-- End Cloudflare Web Analytics -->
   <title>Restaurant Orders and Payments: Messaging and Recovery | Wang Zi</title>
-  <meta name="description" content="Restaurant order and payment work at Baiweiyun, with RabbitMQ, Netty, JPush, application acknowledgments, and Redis controls for repeated notifications.">
+  <meta name="description" content="Baiweiyun restaurant order and payment systems: architecture and core development, Netty and JPush notifications; average daily orders of 3,000+.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://owenpi-alt.github.io/en/projects/restaurant-order-payment/">
   <link rel="alternate" hreflang="zh-CN" href="https://owenpi-alt.github.io/projects/restaurant-order-payment/">
@@ -18,16 +18,16 @@
   <meta property="og:site_name" content="Wang Zi — Software Engineering Portfolio">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Restaurant Orders and Payments: Messaging and Recovery | Wang Zi">
-  <meta property="og:description" content="Restaurant order and payment work at Baiweiyun, with RabbitMQ, Netty, JPush, application acknowledgments, and Redis controls for repeated notifications.">
+  <meta property="og:description" content="Baiweiyun restaurant order and payment systems: architecture and core development, Netty and JPush notifications; average daily orders of 3,000+.">
   <meta property="og:url" content="https://owenpi-alt.github.io/en/projects/restaurant-order-payment/">
-  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-en-commerce.png?v=648ca4615a29">
+  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-en-commerce.png?v=79dc638606fe">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Restaurant Orders &amp; Payments">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Restaurant Orders and Payments: Messaging and Recovery | Wang Zi">
-  <meta name="twitter:description" content="Restaurant order and payment work at Baiweiyun, with RabbitMQ, Netty, JPush, application acknowledgments, and Redis controls for repeated notifications.">
-  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-en-commerce.png?v=648ca4615a29">
+  <meta name="twitter:description" content="Baiweiyun restaurant order and payment systems: architecture and core development, Netty and JPush notifications; average daily orders of 3,000+.">
+  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-en-commerce.png?v=79dc638606fe">
   <meta name="twitter:image:alt" content="Restaurant Orders &amp; Payments">
   <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
   <link rel="stylesheet" href="../../../styles.css?v=9fdc5794d01e">
@@ -42,11 +42,11 @@
       "@type": "Article",
       "@id": "https://owenpi-alt.github.io/en/projects/restaurant-order-payment/#article",
       "headline": "Restaurant Orders & Payments",
-      "description": "Restaurant order and payment work at Baiweiyun, with RabbitMQ, Netty, JPush, application acknowledgments, and Redis controls for repeated notifications.",
+      "description": "Baiweiyun restaurant order and payment systems: architecture and core development, Netty and JPush notifications; average daily orders of 3,000+.",
       "inLanguage": "en",
       "image": {
         "@type": "ImageObject",
-        "url": "https://owenpi-alt.github.io/assets/og-en-commerce.png?v=648ca4615a29",
+        "url": "https://owenpi-alt.github.io/assets/og-en-commerce.png?v=79dc638606fe",
         "width": 1200,
         "height": 630
       },
@@ -109,7 +109,7 @@
         <h1>Restaurant Orders &amp; Payments</h1>
         <p class="seo-thesis">An order can be processed while its notification is still waiting for a device acknowledgment.</p>
         <p class="seo-meta">Baiweiyun (百味云) · Senior Software Engineer / Technical Team Lead · 2016.10 — 2018.04</p>
-        <p class="project-result" data-result-key="commerce"><strong>Results / scale:</strong> <span>[TO BE CONFIRMED]</span></p>
+        <p class="project-result is-confirmed" data-result-key="commerce"><strong>Results / scale:</strong> <span>Average daily orders: 3,000+.</span></p>
       </header>
       <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">Context and constraints</h2><p>Yunxiaoer and Yunzhanggui handled restaurant orders, payments, and store notifications. After an order was processed, store printers and staff still needed to be notified. Disconnections and missing acknowledgments required a decision about retries. I was responsible for architecture setup and core development; this case focuses on orders, payments, and notification handling.</p></section>
       <section class="seo-section" aria-labelledby="flow-title">

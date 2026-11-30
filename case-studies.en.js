@@ -4,7 +4,7 @@ window.PORTFOLIO_CASE_STUDIES = {
   commerce: {
     title: 'Restaurant Orders & Payments',
     meta: 'Baiweiyun (百味云) · Senior Software Engineer / Technical Team Lead · 2016.10 — 2018.04',
-    resultScale: '[TO BE CONFIRMED]',
+    resultScale: 'Average daily orders: 3,000+.',
     thesis: 'An order can be processed while its notification is still waiting for a device acknowledgment.',
     context: 'Yunxiaoer and Yunzhanggui handled restaurant orders, payments, and store notifications. After an order was processed, store printers and staff still needed to be notified. Disconnections and missing acknowledgments required a decision about retries. I was responsible for architecture setup and core development; this case focuses on orders, payments, and notification handling.',
     flow: [
@@ -45,7 +45,7 @@ window.PORTFOLIO_CASE_STUDIES = {
   aigc: {
     title: 'AIGC Production Workflow',
     meta: 'AIGC workflows · Python / SQLite / FFmpeg',
-    resultScale: '[TO BE CONFIRMED]',
+    resultScale: '',
     thesis: 'When a generation request times out, how can the task recover without reserving the same budget twice?',
     context: 'Content production involves repeated generation, retries, review and editing. SQLite WAL tracks shot tasks, budgets and asset versions. A mock provider exercises submission timeouts, interruptions and repeated attempts; local media checks compare asset versions, approval records and edit assembly.',
     flow: [
@@ -87,7 +87,7 @@ window.PORTFOLIO_CASE_STUDIES = {
   quant: {
     title: 'Quant Research & Backtesting',
     meta: 'Quantitative backtesting · LEAN / C# / Python',
-    resultScale: '[TO BE CONFIRMED]',
+    resultScale: '',
     thesis: 'Reconcile signals, costs, and cash movements before interpreting a backtest.',
     context: 'LEAN / C# calculates strategy signals, while an independent Python ledger simulates fills and cash movements. Transaction records check costs and risk rules. Inputs, parameters, code versions and trade details are retained to locate differences in signals, execution assumptions and capital accounting.',
     flow: [
@@ -169,8 +169,8 @@ window.PORTFOLIO_CASE_STUDIES = {
   },
   'customer-ai': {
     title: 'AI Customer Support & Knowledge Retrieval',
-    meta: 'Qifu Technology · Message & routing contributor · Employment 2018.04–2026.03 · Project 2026 (months: [TO BE CONFIRMED])',
-    resultScale: '[TO BE CONFIRMED]',
+    meta: 'Qifu Technology · Message & routing contributor · Employment 2018.04–2026.03 · Project 2026.02–2026.03',
+    resultScale: 'Simulated testing: 65% self-service resolution rate.',
     thesis: 'I contributed to support-message processing and routing based on business context.',
     context: 'Support inquiries need ticket context to choose among clarification, status queries, knowledge retrieval, and human handoff. The platform retains model calls and citations for answer investigation and operational feedback. My contributions were in message processing and routing; the following also describes the wider workflow those modules participate in.',
     flow: [
@@ -252,7 +252,7 @@ window.PORTFOLIO_CASE_STUDIES = {
   dify: {
     title: 'Dify Self-Service Assistant for Operations',
     meta: 'Qifu Technology · Project contributor · Employment 2018.04–2026.03 · Project 2025.05–2026.03',
-    resultScale: '[TO BE CONFIRMED]',
+    resultScale: 'Operations self-service resolution rate: 90%.',
     thesis: 'Let operations query internal systems from 360Teams by translating questions into API calls.',
     context: 'Operations staff regularly asked engineering to look up data, statuses, and business rules. I contributed to a project that used Dify to recognize intent, extract parameters, call existing internal APIs, and return results through a 360Teams bot. This case describes the project workflow; my role was as a contributor.',
     flow: [
