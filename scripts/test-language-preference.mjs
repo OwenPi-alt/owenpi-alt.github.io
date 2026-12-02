@@ -14,11 +14,14 @@ function run(options={}) {
     getItem: name => {if(storage==='read')throw new Error('blocked read');return values.get(name)??null;},
     setItem: (name,value) => {if(storage==='write')throw new Error('blocked write');values.set(name,value);}
   };
-  const window={location:{href:'https://portfolio.example'+path,replace:url=>redirects.push(url)}};
+  const url = new URL(path,'https://portfolio.example');
+  const windowListeners={};
+  const window={location:{href:url.href,hash:url.hash,replace:url=>redirects.push(url)},addEventListener:(name,fn)=>{windowListeners[name]=fn;}};
   Object.defineProperty(window,'localStorage',{get(){if(storage==='getter')throw new Error('blocked storage');return store;}});
-  const document={currentScript:{src:'https://portfolio.example'+mount+'language-preference.js?v=test'},addEventListener:(name,fn)=>{listeners[name]=fn;}};
+  const links=(options.links || []).map(href=>({href:new URL(href,url).href}));
+  const document={readyState:'interactive',querySelectorAll:()=>links,currentScript:{src:'https://portfolio.example'+mount+'language-preference.js?v=test'},addEventListener:(name,fn)=>{listeners[name]=fn;}};
   vm.runInNewContext(source,{window,document,navigator:{languages,language},URL},{timeout:1000});
-  return {redirects,listeners,values};
+  return {redirects,listeners,values,links,setHash(hash){window.location.hash=hash;windowListeners.hashchange?.();}};
 }
 
 for(const [name,languages,expected] of [
@@ -66,3 +69,31 @@ test('blocked writes do not intercept a language link',()=>{
   const result=run({path:'/zh/',storage:'write'});assert.equal(select(result),false);assert.equal(result.values.has(key),false);assert.deepEqual(result.redirects,[]);
 });
 test('automatic detection does not store a manual preference',()=>assert.equal(run({languages:['en-US']}).values.has(key),false));
+
+for (const [from,to] of [['en','zh'],['zh','en']]) {
+  test('homepage links retain a shared explicit section: '+from+' to '+to,()=>{
+    const mount='/site/';
+    const target='https://portfolio.example'+mount+to+'/';
+    const {links,setHash}=run({mount,path:mount+from+'/index.html#experience',links:['../'+to+'/', './', '../resume.html']});
+    assert.equal(links[0].href,target+'#experience');
+    assert.equal(links[1].href,'https://portfolio.example'+mount+from+'/');
+    assert.equal(links[2].href,'https://portfolio.example'+mount+'resume.html');
+    for (const section of ['home','projects','services','architecture','stack','about','experience','delivery','contact']) {
+      for (const locale of ['zh','en']) {
+        const html=fs.readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');
+        assert.match(html,new RegExp('<section\\b[^>]*\\bid="'+section+'"'));
+      }
+      setHash('#'+section);
+      assert.equal(links[0].href,target+'#'+section);
+    }
+    setHash('#%65xperience'); assert.equal(links[0].href,target+'#experience');
+    for(const fragment of ['#missing','#%','#about%2Fprojects','#projects:~:text=example','']){
+      setHash(fragment); assert.equal(links[0].href,target);
+    }
+  });
+}
+test('resume, project and unrelated targets keep their own links',()=>{
+  assert.equal(run({path:'/en/resume.html#experience',links:['/resume.html']}).links[0].href,'https://portfolio.example/resume.html');
+  assert.equal(run({path:'/projects/test/#contact',links:['/en/projects/test/']}).links[0].href,'https://portfolio.example/en/projects/test/');
+  assert.equal(run({path:'/en/#contact',links:['https://other.example/zh/']}).links[0].href,'https://other.example/zh/');
+});

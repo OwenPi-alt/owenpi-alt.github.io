@@ -50,7 +50,7 @@ for (const language of ['zh', 'en']) {
     if (!config.cases[key]?.image) throw new Error('Missing ' + language + ' image target: ' + key);
     const source = item.meta.split(' · ');
     const technicalProject = key === 'aigc' || key === 'quant';
-    const proof = item.resultScale
+    const proof = key === 'dify' ? source.slice(0, 2).join(' · ') : item.resultScale
       ? (key === 'customer-ai' ? (english ? 'Feb–Mar 2026 · ' : '2026.02—2026.03 · ') : '') + item.resultScale
       : technicalProject || key === 'customer-ai' ? item.meta : source.slice(0, 2).join(' · ');
     const stageNote = key === 'quant'

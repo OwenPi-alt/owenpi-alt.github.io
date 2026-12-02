@@ -45,7 +45,7 @@
     "dify": {
       "slug": "dify-operations-assistant",
       "title": "Dify 运营自助答疑：意图识别、参数抽取与业务接口｜王子",
-      "description": "参与 Dify 运营自助答疑，通过意图识别、参数抽取和业务接口处理查询；运营自助解决率 90%。",
+      "description": "参与 Dify 运营自助答疑项目。运营可在 360Teams 查询业务数据、状态和规则，工作流负责识别意图、抽取参数并调用内部接口。",
       "image": "assets/og-dify.png"
     }
   }

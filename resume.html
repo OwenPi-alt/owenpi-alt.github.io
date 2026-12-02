@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="./language-preference.js?v=378e2a6a7373" defer></script>
+  <script src="./language-preference.js?v=78333f505651" defer></script>
   <script src="./email-protection.js?v=219efb1e70f8" defer></script>
   <meta name="color-scheme" content="light">
-  <title>王子的技术简历｜Java、系统架构与全栈开发</title>
+  <title>王子｜资深 Java 后端与系统架构 · 技术简历</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <style>
     :root { color-scheme: light; --ink: #18251f; --muted: #58645e; --line: #dce4df; --accent: #24734b; }
@@ -72,17 +72,23 @@
       .contact { font-size: 8pt; }
       .intro { margin-top: 12px; }
       h2 { margin: 16px 0 7px; padding-bottom: 4px; font-size: 9.5pt; break-after: avoid; }
-      .skill-list { font-size: 8.5pt; gap: 3px 9px; }
+      .skill-list { display: block; font-size: 8.5pt; }
+      .skill-list dt, .skill-list dd { display: inline; }
+      .skill-list dt::after { content: " · "; }
+      .skill-list dd::after { content: "\a"; white-space: pre; }
+      .job-title { display: block; }
+      .job-title h3, .job-title time { display: inline; }
+      .job-title time::before { content: " · "; }
       .job { margin-bottom: 8px; }
       h3 { font-size: 9pt; }
       .job time, .date, .project .meta { font-size: 7.5pt; }
       .job p, .project p { font-size: 8.5pt; line-height: 1.55; color: #222; }
-      .projects { gap: 12px 20px; }
+      .projects { grid-template-columns: 1fr; gap: 9px; }
       .project .meta { margin: 2px 0 4px; }
       a { text-decoration: none; }
     }
   </style>
-  <meta name="description" content="王子公开技术简历：近 15 年软件研发、5 年技术组长经历，涵盖 Java 后端、系统架构、全栈开发、AI 客服与 Dify 工作流，支持打印及项目合作联系。">
+  <meta name="description" content="王子的公开简历。近 15 年软件研发经验，5 年技术组长经验，曾带领约 8 人团队。主导过电销系统微服务改造，负责过营销触达平台架构与订单支付开发。">
   <meta name="author" content="王子">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://owenpi-alt.github.io/resume.html">
@@ -91,23 +97,23 @@
   <link rel="alternate" hreflang="x-default" href="https://owenpi-alt.github.io/resume.html">
   <link rel="sitemap" type="application/xml" href="https://owenpi-alt.github.io/sitemap.xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="王子的技术简历｜Java、系统架构与全栈开发">
-  <meta property="og:description" content="王子公开技术简历：近 15 年软件研发、5 年技术组长经历，涵盖 Java 后端、系统架构、全栈开发、AI 客服与 Dify 工作流，支持打印及项目合作联系。">
+  <meta property="og:title" content="王子｜资深 Java 后端与系统架构 · 技术简历">
+  <meta property="og:description" content="王子的公开简历。近 15 年软件研发经验，5 年技术组长经验，曾带领约 8 人团队。主导过电销系统微服务改造，负责过营销触达平台架构与订单支付开发。">
   <meta property="og:url" content="https://owenpi-alt.github.io/resume.html">
   <meta property="og:site_name" content="王子的技术作品集">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-card.png?v=eed51bbacd40">
+  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-card.png?v=95402c8fed81">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="王子的系统架构、全栈开发与 AI 工程作品集">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="王子的技术简历｜Java、系统架构与全栈开发">
-  <meta name="twitter:description" content="王子公开技术简历：近 15 年软件研发、5 年技术组长经历，涵盖 Java 后端、系统架构、全栈开发、AI 客服与 Dify 工作流，支持打印及项目合作联系。">
-  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-card.png?v=eed51bbacd40">
+  <meta name="twitter:title" content="王子｜资深 Java 后端与系统架构 · 技术简历">
+  <meta name="twitter:description" content="王子的公开简历。近 15 年软件研发经验，5 年技术组长经验，曾带领约 8 人团队。主导过电销系统微服务改造，负责过营销触达平台架构与订单支付开发。">
+  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-card.png?v=95402c8fed81">
   <meta name="twitter:image:alt" content="王子的技术作品集">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://owenpi-alt.github.io/#website","url":"https://owenpi-alt.github.io/","name":"王子的技术作品集","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://owenpi-alt.github.io/#person"}},{"@type":"Person","@id":"https://owenpi-alt.github.io/#person","name":"王子","alternateName":"Wang Zi","url":"https://owenpi-alt.github.io/zh/","sameAs":["https://github.com/OwenPi-alt"],"jobTitle":"Java 技术专家与全栈开发者","knowsAbout":["Java","系统架构","微服务","全栈开发","AI 应用","RAG","Dify"]},{"@type":"ProfilePage","@id":"https://owenpi-alt.github.io/resume.html#webpage","url":"https://owenpi-alt.github.io/resume.html","name":"王子的技术简历｜Java、系统架构与全栈开发","description":"王子公开技术简历：近 15 年软件研发、5 年技术组长经历，涵盖 Java 后端、系统架构、全栈开发、AI 客服与 Dify 工作流，支持打印及项目合作联系。","inLanguage":"zh-CN","isPartOf":{"@id":"https://owenpi-alt.github.io/#website"},"mainEntity":{"@id":"https://owenpi-alt.github.io/#person"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://owenpi-alt.github.io/#website","url":"https://owenpi-alt.github.io/","name":"王子的技术作品集","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://owenpi-alt.github.io/#person"}},{"@type":"Person","@id":"https://owenpi-alt.github.io/#person","name":"王子","alternateName":"Wang Zi","url":"https://owenpi-alt.github.io/zh/","sameAs":["https://github.com/OwenPi-alt"],"jobTitle":"Java 技术专家与全栈开发者","knowsAbout":["Java","系统架构","微服务","全栈开发","AI 应用","RAG","Dify"]},{"@type":"ProfilePage","@id":"https://owenpi-alt.github.io/resume.html#webpage","url":"https://owenpi-alt.github.io/resume.html","name":"王子｜资深 Java 后端与系统架构 · 技术简历","description":"王子的公开简历。近 15 年软件研发经验，5 年技术组长经验，曾带领约 8 人团队。主导过电销系统微服务改造，负责过营销触达平台架构与订单支付开发。","inLanguage":"zh-CN","isPartOf":{"@id":"https://owenpi-alt.github.io/#website"},"mainEntity":{"@id":"https://owenpi-alt.github.io/#person"}}]}</script>
   <link rel="stylesheet" href="./bilingual.css?v=280c2246b661">
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3e23a12e3d4c471d839a65e62f6dac20"}'></script>
@@ -124,7 +130,7 @@
     <header class="masthead">
       <div>
         <h1>王子</h1>
-        <p class="role">Java 技术专家 · 架构设计 · 全栈开发 · AI 应用</p>
+        <p class="role">资深 Java 后端工程师 · 系统架构</p>
       </div>
       <div class="contact">
         <p>上海</p>
@@ -133,7 +139,7 @@
       </div>
     </header>
 
-    <p class="intro"><strong>近 15 年软件研发经验，5 年技术组长经验。</strong>主导电销系统微服务改造，负责营销触达和订单支付开发；处理异步消息、交易幂等及 JVM、SQL、缓存优化。参与 AI 客服消息与路由开发，带领约 8 人团队推进交付。</p>
+    <p class="intro"><strong>近 15 年软件研发经验，5 年技术组长经验，曾带领约 8 人团队。</strong>在奇富科技主导电销系统微服务改造，负责集团营销触达平台的架构与核心开发，平台日均触达约 300 万—500 万次。此前在百味云主导订单模块，开发支付网关。</p>
 
     <section aria-labelledby="skills-title">
       <h2 id="skills-title">技术栈</h2>
@@ -173,24 +179,24 @@
       <h2 id="projects-title">代表项目</h2>
       <div class="projects">
         <article class="project">
-          <h3>电销系统架构改造</h3>
+          <h3><a href="./projects/java-telemarketing-architecture/">电销系统架构改造</a></h3>
           <p class="meta">奇富科技 · 开发 Leader · 2018.04 — 2026.03</p>
           <p>主导单体应用向微服务拆分，引入 XXL-JOB 与 Apollo。针对锁竞争、超时和 OOM，调整 JVM 参数、优化 SQL 索引与 Redis 缓存，实施冷热数据分离；高峰期坐席规模 1,200+。</p>
         </article>
         <article class="project">
-          <h3>集团营销触达平台</h3>
-          <p class="meta">奇富科技 · 核心开发 · 2020.05 — 2024.07</p>
-          <p>负责平台架构与核心开发，以 Kafka 异步处理触达请求；主导责任链规则引擎，组织黑名单过滤、限流及模板校验，对接 IVR、短信、Push、机器人等渠道；日均触达量级约 300 万—500 万，大促期间日触达量级约 3,000 万—5,000 万。</p>
+          <h3><a href="./projects/marketing-messaging-platform/">集团营销触达平台</a></h3>
+          <p class="meta">奇富科技 · 架构与核心开发 · 2020.05 — 2024.07</p>
+          <p>用 Kafka 异步处理触达请求，主导责任链规则引擎，将黑名单过滤、限流和模板校验用于 IVR、短信、Push 和机器人渠道。大促期间，平台日触达约 3,000 万—5,000 万次。</p>
         </article>
         <article class="project">
-          <h3>AI 客服与知识检索平台</h3>
+          <h3><a href="./projects/ai-customer-service-rag/">AI 客服与知识检索平台</a></h3>
           <p class="meta">奇富科技 · 参与咨询消息与路由模块开发 · 2026.02 — 2026.03</p>
-          <p>系统通过 RabbitMQ 接收咨询，保存处理记录后异步调用模型，结合业务上下文与百炼知识库生成建议答复；保留引用、Prompt 版本及模型调用信息，支持人工分流；模拟测试中自助解决率 65%。</p>
+          <p>系统通过 RabbitMQ 接收咨询，结合业务上下文与百炼知识库生成建议答复，可转交人工处理。模拟测试中，系统自助解决率为 65%。</p>
         </article>
         <article class="project">
-          <h3>Dify 运营自助答疑</h3>
+          <h3><a href="./projects/dify-operations-assistant/">Dify 运营自助答疑</a></h3>
           <p class="meta">奇富科技 · 参与项目建设 · 2025.05 — 2026.03</p>
-          <p>面向运营查询数据、状态和业务规则的需求，系统用 Dify 编排意图识别、参数抽取、内部接口调用及结果回复，通过 360Teams 机器人提供查询入口；运营自助解决率 90%。</p>
+          <p>参与面向运营人员的查询助手建设。运营人员在 360Teams 机器人中提问，Dify 工作流识别意图、提取参数并调用内部接口，返回业务数据、状态或规则。</p>
         </article>
       </div>
     </section>

@@ -44,6 +44,30 @@
   document.addEventListener('click', rememberSelection);
   document.addEventListener('auxclick', rememberSelection);
 
+  const sharedSections = new Set(['home', 'projects', 'services', 'architecture', 'stack', 'about', 'experience', 'delivery', 'contact']);
+  const keepSectionOnLanguageSwitch = (siteRoot, current) => {
+    const home = ['zh', 'en'].find(lang => [lang + '/', lang + '/index.html']
+      .some(route => new URL(route, siteRoot).pathname === current.pathname));
+    if (!home) return;
+    const otherHome = new URL((home === 'zh' ? 'en' : 'zh') + '/', siteRoot);
+    const update = () => {
+      let section;
+      try { section = decodeURIComponent(window.location.hash.slice(1)); }
+      catch { /* A malformed fragment has no matching section. */ }
+      for (const link of document.querySelectorAll('.language-switch a[lang]')) {
+        const target = new URL(link.href);
+        if (target.origin !== otherHome.origin || target.pathname !== otherHome.pathname) continue;
+        target.hash = sharedSections.has(section) ? section : '';
+        link.href = target.href;
+      }
+    };
+    // Update the href itself so copying, middle-click and opening a new tab all work.
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', update, {once: true});
+    else update();
+    window.addEventListener('hashchange', update);
+    window.addEventListener('pageshow', update);
+  };
+
   // Only the neutral entry chooses a language. Explicit language/content URLs
   // always retain their meaning, including when opened from a shared link.
   try {
@@ -52,6 +76,7 @@
     const siteRoot = new URL('./', script.src);
     const current = new URL(window.location.href);
     if (!['http:', 'https:'].includes(current.protocol) || siteRoot.origin !== current.origin) return;
+    keepSectionOnLanguageSwitch(siteRoot, current);
     if (current.pathname !== siteRoot.pathname && current.pathname !== siteRoot.pathname + 'index.html') return;
     const language = storedPreference() || browserPreference();
     const destination = new URL(language + '/', siteRoot);

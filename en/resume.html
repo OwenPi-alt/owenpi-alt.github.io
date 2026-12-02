@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="../language-preference.js?v=378e2a6a7373" defer></script>
+  <script src="../language-preference.js?v=78333f505651" defer></script>
   <script src="../email-protection.js?v=219efb1e70f8" defer></script>
   <meta name="color-scheme" content="light">
-  <title>Wang Zi | Résumé — Java, Architecture &amp; Full-Stack Development</title>
+  <title>Wang Zi | Senior Java Backend Engineer · Résumé</title>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <style>
     :root { color-scheme: light; --ink: #18251f; --muted: #58645e; --line: #dce4df; --accent: #24734b; }
@@ -74,21 +74,24 @@
       .contact { font-size: 8pt; }
       .intro { margin-top: 12px; }
       h2 { margin: 12px 0 6px; padding-bottom: 4px; font-size: 9.5pt; break-after: avoid; }
-      .skill-list { font-size: 8.5pt; gap: 3px 9px; }
+      .skill-list { display: block; font-size: 8.5pt; }
+      .skill-list dt, .skill-list dd { display: inline; }
+      .skill-list dt::after { content: " · "; }
+      .skill-list dd::after { content: "\a"; white-space: pre; }
+      .job-title { display: block; }
+      .job-title h3, .job-title time { display: inline; }
+      .job-title time::before { content: " · "; }
       .job { margin-bottom: 6px; }
-      .job-title { flex-wrap: nowrap; align-items: flex-start; }
-      .job-title h3 { max-width: 78%; }
-      .skill-list { grid-template-columns: 94px 1fr; }
       h3 { font-size: 9pt; }
       .job time, .date, .project .meta { font-size: 7.5pt; }
       .job p, .project p { font-size: 8.5pt; line-height: 1.45; color: #222; }
-      .projects { gap: 12px 20px; }
+      .projects { grid-template-columns: 1fr; gap: 7px; }
       .project .meta { margin: 2px 0 4px; }
       a { text-decoration: none; }
     }
   </style>
   <link rel="stylesheet" href="../bilingual.css?v=280c2246b661">
-  <meta name="description" content="Wang Zi's résumé: nearly 15 years in software, five years as a technical team lead, and experience in Java, architecture, full-stack development and AI.">
+  <meta name="description" content="Wang Zi is a senior Java backend engineer based in Shanghai. Nearly 15 years in software development, including five years as a technical team lead. His work spans call center systems, marketing outreach, orders and payments.">
   <meta name="author" content="Wang Zi">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://owenpi-alt.github.io/en/resume.html">
@@ -97,23 +100,23 @@
   <link rel="alternate" hreflang="x-default" href="https://owenpi-alt.github.io/resume.html">
   <link rel="sitemap" type="application/xml" href="https://owenpi-alt.github.io/sitemap.xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Wang Zi | Résumé — Java, Architecture &amp; Full-Stack Development">
-  <meta property="og:description" content="Wang Zi's résumé: nearly 15 years in software, five years as a technical team lead, and experience in Java, architecture, full-stack development and AI.">
+  <meta property="og:title" content="Wang Zi | Senior Java Backend Engineer · Résumé">
+  <meta property="og:description" content="Wang Zi is a senior Java backend engineer based in Shanghai. Nearly 15 years in software development, including five years as a technical team lead. His work spans call center systems, marketing outreach, orders and payments.">
   <meta property="og:url" content="https://owenpi-alt.github.io/en/resume.html">
   <meta property="og:site_name" content="Wang Zi — Engineering Portfolio">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
-  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-en-card.png?v=a734cfd51e51">
+  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-en-card.png?v=323c2a0c1e9b">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Wang Zi — Java architecture, full-stack development, and AI applications">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Wang Zi | Résumé — Java, Architecture &amp; Full-Stack Development">
-  <meta name="twitter:description" content="Wang Zi's résumé: nearly 15 years in software, five years as a technical team lead, and experience in Java, architecture, full-stack development and AI.">
-  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-en-card.png?v=a734cfd51e51">
+  <meta name="twitter:title" content="Wang Zi | Senior Java Backend Engineer · Résumé">
+  <meta name="twitter:description" content="Wang Zi is a senior Java backend engineer based in Shanghai. Nearly 15 years in software development, including five years as a technical team lead. His work spans call center systems, marketing outreach, orders and payments.">
+  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-en-card.png?v=323c2a0c1e9b">
   <meta name="twitter:image:alt" content="Wang Zi — Engineering Portfolio">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://owenpi-alt.github.io/#website","url":"https://owenpi-alt.github.io/","name":"Wang Zi — Engineering Portfolio","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://owenpi-alt.github.io/#person"}},{"@type":"Person","@id":"https://owenpi-alt.github.io/#person","name":"Wang Zi","alternateName":"王子","url":"https://owenpi-alt.github.io/en/","sameAs":["https://github.com/OwenPi-alt"],"jobTitle":"Java Technical Expert & Full-Stack Developer","knowsAbout":["Java","System architecture","Microservices","Full-stack development","AI applications","RAG","Dify"]},{"@type":"ProfilePage","@id":"https://owenpi-alt.github.io/en/resume.html#webpage","url":"https://owenpi-alt.github.io/en/resume.html","name":"Wang Zi | Résumé — Java, Architecture & Full-Stack Development","description":"Wang Zi's résumé: nearly 15 years in software, five years as a technical team lead, and experience in Java, architecture, full-stack development and AI.","inLanguage":"en","isPartOf":{"@id":"https://owenpi-alt.github.io/#website"},"mainEntity":{"@id":"https://owenpi-alt.github.io/#person"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://owenpi-alt.github.io/#website","url":"https://owenpi-alt.github.io/","name":"Wang Zi — Engineering Portfolio","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://owenpi-alt.github.io/#person"}},{"@type":"Person","@id":"https://owenpi-alt.github.io/#person","name":"Wang Zi","alternateName":"王子","url":"https://owenpi-alt.github.io/en/","sameAs":["https://github.com/OwenPi-alt"],"jobTitle":"Java Technical Expert & Full-Stack Developer","knowsAbout":["Java","System architecture","Microservices","Full-stack development","AI applications","RAG","Dify"]},{"@type":"ProfilePage","@id":"https://owenpi-alt.github.io/en/resume.html#webpage","url":"https://owenpi-alt.github.io/en/resume.html","name":"Wang Zi | Senior Java Backend Engineer · Résumé","description":"Wang Zi is a senior Java backend engineer based in Shanghai. Nearly 15 years in software development, including five years as a technical team lead. His work spans call center systems, marketing outreach, orders and payments.","inLanguage":"en","isPartOf":{"@id":"https://owenpi-alt.github.io/#website"},"mainEntity":{"@id":"https://owenpi-alt.github.io/#person"}}]}</script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3e23a12e3d4c471d839a65e62f6dac20"}'></script>
   <!-- End Cloudflare Web Analytics -->
@@ -129,7 +132,7 @@
     <header class="masthead">
       <div>
         <h1>Wang Zi</h1>
-        <p class="role">Java · Architecture · Full-stack Development · AI Applications</p>
+        <p class="role">Senior Java Backend Engineer · Systems Architecture</p>
       </div>
       <div class="contact">
         <p>Shanghai</p>
@@ -138,7 +141,7 @@
       </div>
     </header>
 
-    <p class="intro"><strong>Nearly 15 years in software development, including 5 years as a technical team lead.</strong> Led telemarketing microservice modernization and developed messaging, order and payment systems. Worked on asynchronous messaging, transaction idempotency, JVM, SQL and caching. Contributed to AI customer-service messaging and routing, and led a team of around 8.</p>
+    <p class="intro"><strong>Nearly 15 years in software development, including five years as a technical lead. Led a team of about eight.</strong> At Qifu, led the migration of an outbound calling system to microservices and built core services for a marketing platform with a daily outreach volume of about 3–5 million. At Baiweiyun, led order development and built the payment gateway.</p>
 
     <section aria-labelledby="skills-title">
       <h2 id="skills-title">Technical skills</h2>
@@ -146,7 +149,7 @@
         <dt>Java backend</dt><dd>Java · Spring Boot · Spring Cloud · Dubbo · MyBatis · JVM tuning · SQL optimization</dd>
         <dt>Data &amp; messaging</dt><dd>MySQL · PostgreSQL · Redis · Elasticsearch · Kafka · RabbitMQ</dd>
         <dt>AI applications</dt><dd>LangChain4j · RAG · Dify · Alibaba Cloud Bailian knowledge bases · Codex · Claude · Copilot</dd>
-        <dt>Engineering</dt><dd>Docker · Linux · Git · Maven · Apollo · XXL-JOB; also work with Python, PHP and Vue</dd>
+        <dt>Engineering</dt><dd>Docker · Linux · Git · Maven · Apollo · XXL-JOB · Python · PHP · Vue</dd>
       </dl>
     </section>
 
@@ -154,23 +157,23 @@
       <h2 id="experience-title">Professional experience</h2>
       <article class="job">
         <div class="job-title"><h3>Qifu Technology · Java Technical Expert / Technical Team Lead</h3><time>2018.04 — 2026.03</time></div>
-        <p>Responsible for technical design and core development for telemarketing and messaging systems; contributed to AI customer service and operations self-service projects. Led a team of around 8, organizing requirements reviews, development iterations, and code reviews while coordinating delivery with product, QA, and operations.</p>
+        <p>Led technical design and core development for call center and messaging systems. Ran requirements and code reviews, coordinated releases with product, QA and operations, and contributed to two AI projects.</p>
       </article>
       <article class="job">
         <div class="job-title"><h3>Baiweiyun · Senior Software Engineer / Technical Team Lead</h3><time>2016.10 — 2018.04</time></div>
-        <p>Responsible for architecture and core development for Yun Xiao Er and Yun Zhang Gui. Led the order module, developed the payment gateway, and contributed to risk control. Delivered order notifications through persistent Netty connections and JPush; average daily orders: 3,000+.</p>
+        <p>Designed and developed core services for Yun Xiao Er and Yun Zhang Gui. Led the order module, built the payment gateway and contributed to risk controls. Used Netty and JPush for order notifications. The order system averaged 3,000+ orders a day.</p>
       </article>
       <article class="job">
         <div class="job-title"><h3>Shanghai Youle · Senior Software Engineer</h3><time>2015.04 — 2016.09</time></div>
-        <p>Contributed to frontend development for the Youle Wang, You Sheng Huo, and You E Dai apps. Improved initial loading through code splitting, lazy loading, image compression, and CDN delivery, and addressed list scrolling performance.</p>
+        <p>Contributed to frontend development for three Youle apps. Improved initial page loads with code splitting, lazy loading, image compression and CDN delivery, and fixed list scrolling issues.</p>
       </article>
       <article class="job">
         <div class="job-title"><h3>Neusoft · Senior Software Engineer</h3><time>2013.08 — 2015.04</time></div>
-        <p>Responsible for Alipay external escrow transaction and batch refund modules. Independently designed refund idempotency checks and distributed locking; used transaction compensation and retries to handle inconsistent transaction states.</p>
+        <p>Developed Alipay external escrow and batch refund modules. Designed idempotency checks and distributed locks for refunds, and used retries and compensation to reconcile transaction states.</p>
       </article>
       <article class="job">
         <div class="job-title"><h3>Shanghai Dijiesi · Software Engineer</h3><time>2011.11 — 2013.06</time></div>
-        <p>Maintained and developed frontend features for AstraZeneca's portal, improving page loading through lazy loading and image compression.</p>
+        <p>Maintained AstraZeneca’s web portal and improved page loads with lazy loading and image compression.</p>
       </article>
     </section>
 
@@ -178,24 +181,24 @@
       <h2 id="projects-title">Selected projects</h2>
       <div class="projects">
         <article class="project">
-          <h3>Telemarketing system modernization</h3>
+          <h3><a href="./projects/java-telemarketing-architecture/">Telemarketing system modernization</a></h3>
           <p class="meta">Qifu Technology · Development lead · 2018.04 — 2026.03</p>
-          <p>Led the migration from a monolith to microservices and introduced XXL-JOB and Apollo. Addressed lock contention, timeouts, and out-of-memory failures through JVM tuning, SQL index and Redis cache optimization, and hot/cold data separation. Peak-period agent count: 1,200+.</p>
+          <p>Led the move from a monolith to microservices. Tuned the JVM, SQL indexes and Redis caching to address lock contention, timeouts and out-of-memory errors. The platform supported 1,200+ call center seats at peak.</p>
         </article>
         <article class="project">
-          <h3>Multichannel marketing platform</h3>
-          <p class="meta">Qifu Technology · Core development · 2020.05 — 2024.07</p>
-          <p>Responsible for platform architecture and core development, using Kafka for asynchronous delivery requests. Led the chain-of-responsibility rule engine for blocklists, rate limits, and template checks, and integrated IVR, SMS, push, and bot channels. Typical daily outreach: approximately 3–5 million; major promotions: 30–50 million per day.</p>
+          <h3><a href="./projects/marketing-messaging-platform/">Multichannel marketing platform</a></h3>
+          <p class="meta">Qifu Technology · Architecture &amp; core development · 2020.05 — 2024.07</p>
+          <p>Used Kafka for asynchronous outreach. Led development of the rules engine for blocklists, rate limits and template checks across IVR, SMS, push and bot channels. During major promotions, daily outreach volume reached about 30–50 million.</p>
         </article>
         <article class="project">
-          <h3>AI customer service &amp; knowledge retrieval</h3>
+          <h3><a href="./projects/ai-customer-service-rag/">AI customer service &amp; knowledge retrieval</a></h3>
           <p class="meta">Qifu Technology · Contributor to inquiry messaging &amp; routing · 2026.02 — 2026.03</p>
-          <p>The system receives inquiries through RabbitMQ, saves processing records, then calls the model asynchronously. It combines business context and Bailian knowledge retrieval to draft replies, stores references, prompt versions and model-call details, and supports routing to human agents. Simulated testing: 65% self-service resolution.</p>
+          <p>The system used RabbitMQ for incoming inquiries and combined business context with Bailian knowledge retrieval to draft replies. Staff could take over when needed. In simulated tests, it resolved 65% of inquiries without human assistance.</p>
         </article>
         <article class="project">
-          <h3>Dify operations assistant</h3>
+          <h3><a href="./projects/dify-operations-assistant/">Dify operations assistant</a></h3>
           <p class="meta">Qifu Technology · Project contributor · 2025.05 — 2026.03</p>
-          <p>The assistant lets operations staff query business data, statuses and rules. Dify orchestrates intent recognition, parameter extraction, internal API calls and responses, with a 360Teams bot as the query interface. Operations self-service resolution: 90%.</p>
+          <p>Contributed to an operations lookup project. Staff use a 360Teams bot to query data, statuses and rules. Dify identifies the intent, extracts parameters and calls internal APIs.</p>
         </article>
       </div>
     </section>

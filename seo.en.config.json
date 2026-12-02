@@ -45,7 +45,7 @@
     "dify": {
       "slug": "dify-operations-assistant",
       "title": "Dify Operations Assistant: Intent, Parameters, and Business APIs | Wang Zi",
-      "description": "Contributed to the Dify operations assistant, connecting intent recognition and business APIs through 360Teams; operations self-service resolution rate of 90%.",
+      "description": "Contributed to a Dify assistant that lets operations staff look up business data, statuses and rules in 360Teams. The workflow identifies intent, extracts parameters and calls internal APIs.",
       "image": "assets/og-en-dify.png"
     }
   }

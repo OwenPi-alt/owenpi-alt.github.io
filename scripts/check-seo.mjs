@@ -117,7 +117,18 @@ for(const locale of locales){
   assert.match(locale.cases.dify.meta,/2025\.05[—–]2026\.03/,locale.home+' Dify retains its separate project dates');
   const aiCard=[...home.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m=>m[0]).find(article=>article.includes('data-project="customer-ai"'));
   assert.ok(aiCard&&/2026/.test(aiCard),locale.home+' AI project card carries the confirmed year');
-  const aiResume=[...read(locale.prefix+'resume.html').matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m=>m[0]).find(article=>/<h3>AI (?:客服|customer service)/.test(article));
+  const resumeUrl=new URL(locale.prefix+'resume.html',base);
+  const resumeCases=new Map();
+  for(const [article] of read(locale.prefix+'resume.html').matchAll(/<article class="project">[\s\S]*?<\/article>/g)){
+    const heading=article.match(/<h3>\s*(<a\b[^>]+>)([^<]+)<\/a>\s*<\/h3>/);
+    assert.ok(heading&&heading[2].trim(),resumeUrl+' project title links directly to a case');
+    const href=attrs(heading[1]).href;
+    assert.ok(href,resumeUrl+' case title has a link destination');
+    resumeCases.set(new URL(href,resumeUrl).href,article);
+  }
+  const resumeCaseUrl=key=>new URL(locale.prefix+'projects/'+locale.config.cases[key].slug+'/',base).href;
+  assert.deepEqual(new Set(resumeCases.keys()),new Set(['telemarketing','messaging','customer-ai','dify'].map(resumeCaseUrl)),resumeUrl+' four matching language case destinations');
+  const aiResume=resumeCases.get(resumeCaseUrl('customer-ai'));
   assert.ok(aiResume&&/class="meta">[^<]* · 2026\.02 — 2026\.03<\/p>/.test(aiResume),locale.home+' resume carries the confirmed AI project dates');
   for(const [key,meta] of Object.entries(locale.config.cases)){
     const tag=[...home.matchAll(/<a\b[^>]*>/g)].map(m=>attrs(m[0])).find(a=>a['data-project']===key);
@@ -126,7 +137,10 @@ for(const locale of locales){
     const card=[...home.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m=>decode(m[0])).find(a=>a.includes(`data-project="${key}"`));
     assert.ok(card,key+' homepage card exists');
     const resultScale=locale.cases[key].resultScale;
-    if(resultScale)assert.ok(card.includes(resultScale),key+' homepage results match confirmed case data');
+    if(key==='dify'){
+      assert.ok(!card.includes('90%'),key+' homepage focuses on the contribution; the confirmed metric is in the case');
+      assert.ok(!resumeCases.get(resumeCaseUrl(key)).includes('90%'),key+' résumé focuses on the contribution');
+    }else if(resultScale)assert.ok(card.includes(resultScale),key+' homepage results match confirmed case data');
     else assert.ok(!card.includes('data-result-key="'+key+'"'),key+' unconfirmed result remains absent');
   }
 }
