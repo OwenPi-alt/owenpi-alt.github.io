@@ -14,6 +14,7 @@ const cssVersions = new Map(['styles.css', 'seo-pages.css', 'bilingual.css', 'wo
   const asset = path.join(root, file);
   return [file, fs.existsSync(asset) ? `?v=${createHash('sha256').update(fs.readFileSync(asset)).digest('hex').slice(0, 12)}` : ''];
 }));
+const emailScriptVersion = `?v=${createHash('sha256').update(fs.readFileSync(path.join(root, 'email-protection.js'))).digest('hex').slice(0, 12)}`;
 const languageScriptVersion = `?v=${createHash('sha256').update(fs.readFileSync(path.join(root, 'language-preference.js'))).digest('hex').slice(0, 12)}`;
 
 function createLocale({ configFile, dataFile, base, english }) {
@@ -43,7 +44,7 @@ function requireAssetPath(value, label) {
   }
 }
 
-for (const field of ['siteUrl', 'name', 'email', 'github', 'siteName', 'language', 'ogImage']) {
+for (const field of ['siteUrl', 'name', 'github', 'siteName', 'language', 'ogImage']) {
   requireText(config[field], `${configFile}: ${field}`);
 }
 const siteUrl = new URL(config.siteUrl);
@@ -51,7 +52,6 @@ if (!['https:', 'http:'].includes(siteUrl.protocol) || siteUrl.search || siteUrl
   throw new Error('siteUrl must be an absolute HTTP(S) base URL without credentials, query, or fragment');
 }
 if (!siteUrl.pathname.endsWith('/')) throw new Error('siteUrl must end in /');
-if (!/^[^\s@<>?&#]+@[^\s@<>?&#]+\.[^\s@<>?&#]+$/.test(config.email)) throw new Error('email must be a plain email address');
 if (!/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(config.language)) throw new Error('language must be a language tag');
 requireAssetPath(config.ogImage, 'ogImage');
 if (!caseStudies || typeof caseStudies !== 'object' || Array.isArray(caseStudies)) throw new Error(`${dataFile} must define window.PORTFOLIO_CASE_STUDIES`);
@@ -93,7 +93,6 @@ const cases = keys.map((key, index) => {
 
 const absolute = route => new URL(route, siteUrl).href;
 const homeRoute = english ? base : 'zh/';
-const mailto = `mailto:${config.email}`;
 const versionedImage = imagePath => {
   const url = new URL(imagePath, siteUrl);
   url.searchParams.set('v', createHash('sha256').update(fs.readFileSync(path.join(root, imagePath))).digest('hex').slice(0, 12));
@@ -163,6 +162,7 @@ function head({ title, description, route, prefix, type, schema, shareImage = im
   <link rel="stylesheet" href="${prefix}bilingual.css${cssVersions.get('bilingual.css')}">
   <link rel="stylesheet" href="${prefix}workbench.css${cssVersions.get('workbench.css')}">
   <script src="${prefix}language-preference.js${languageScriptVersion}" defer></script>
+  <script src="${prefix}email-protection.js${emailScriptVersion}" defer></script>
   <script type="application/ld+json">${jsonLd({ '@context': 'https://schema.org', '@graph': schema })}</script>
 </head>`;
 }
@@ -172,7 +172,7 @@ function siteHeader(homeHref, route) {
   return `<a class="skip-link" href="#main">${label('跳到主要内容', 'Skip to main content')}</a>
   <header class="seo-header">
     <a class="seo-brand" href="${homeHref}" aria-label="${escapeHtml(label(`${config.name}，返回首页`, `${config.name}, home`))}"><span aria-hidden="true">w.</span><span>${escapeHtml(config.name)}</span></a>
-    <nav aria-label="${label('主导航', 'Main navigation')}"><a class="seo-home-link" href="${homeHref}">${label('返回作品集', 'Back to portfolio')}</a><span class="language-switch" role="group" aria-label="${label('选择语言', 'Language')}"><a href="${relativeRoute(route, alternates.zh)}" lang="zh-CN" hreflang="zh-CN"${english ? '' : ' aria-current="page"'}>中文</a><a href="${relativeRoute(route, alternates.en)}" lang="en" hreflang="en"${english ? ' aria-current="page"' : ''}>EN</a></span><a class="button button-primary" href="${escapeHtml(mailto)}">${label('聊聊合作 ↗', 'Email me ↗')}</a></nav>
+    <nav aria-label="${label('主导航', 'Main navigation')}"><a class="seo-home-link" href="${homeHref}">${label('返回作品集', 'Back to portfolio')}</a><span class="language-switch" role="group" aria-label="${label('选择语言', 'Language')}"><a href="${relativeRoute(route, alternates.zh)}" lang="zh-CN" hreflang="zh-CN"${english ? '' : ' aria-current="page"'}>中文</a><a href="${relativeRoute(route, alternates.en)}" lang="en" hreflang="en"${english ? ' aria-current="page"' : ''}>EN</a></span><a class="button button-primary" href="${homeHref}#contact" data-email-action="send">${label('聊聊合作 ↗', 'Email me ↗')}</a></nav>
   </header>`;
 }
 
@@ -180,10 +180,10 @@ function contactAndFooter(homeHref) {
   return `<section class="seo-contact" aria-labelledby="contact-title">
       <h2 id="contact-title">${label('聊聊你的技术需求。', 'Let’s talk about what you’re building.')}</h2>
       <p>${label('把业务目标、现有系统和交付范围发给我，一起梳理关键问题与实现路径。', 'Share your goals, current systems, and delivery scope. We can work through the key technical questions and a practical path forward.')}</p>
-      <a class="button button-primary" href="${escapeHtml(mailto)}">${label('发送合作邮件 ↗', 'Send an email ↗')}</a>
+      <a class="button button-primary" href="${homeHref}#contact" data-email-action="send">${label('发送合作邮件 ↗', 'Send an email ↗')}</a>
     </section>
   </main>
-  <footer class="seo-footer"><span>${escapeHtml(config.name)} · ${label('架构与工程', 'Architecture &amp; Engineering')}</span><nav aria-label="${label('页脚导航', 'Footer navigation')}"><a href="${homeHref}">${label('返回作品集', 'Back to portfolio')}</a><a href="${escapeHtml(mailto)}">${escapeHtml(config.email)}</a></nav></footer>
+  <footer class="seo-footer"><span>${escapeHtml(config.name)} · ${label('架构与工程', 'Architecture &amp; Engineering')}</span><nav aria-label="${label('页脚导航', 'Footer navigation')}"><a href="${homeHref}">${label('返回作品集', 'Back to portfolio')}</a><a href="${homeHref}${english ? 'resume.html' : '../resume.html'}">${label('查看简历', 'Résumé')}</a><a href="${homeHref}#contact" data-email-action="reveal">${label('点击查看邮箱', 'Click to show email')}</a></nav></footer>
 </body>
 </html>
 `;

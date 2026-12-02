@@ -259,7 +259,7 @@
       project.tags.forEach(tag => tags.append(appendText('span', tag)));
       dialogContent.append(tags);
       const caseContact = document.querySelector('#case-contact');
-      if (caseContact) caseContact.href = `mailto:chuangzaoxingfuvip@gmail.com?subject=${encodeURIComponent(ui.enquiry + project.title)}`;
+      if (caseContact) caseContact.dataset.emailSubject = ui.enquiry + project.title;
       const permalink = document.querySelector('#case-permalink');
       if (permalink) {
         permalink.hidden = button.tagName !== 'A';

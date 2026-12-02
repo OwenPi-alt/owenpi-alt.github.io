@@ -46,7 +46,7 @@
 
 ## 项目合作入口
 
-首页提供招聘简历和项目咨询两个入口。联系区展示微信二维码（皮卡丘）、[Telegram @PiKaQiu82](https://t.me/PiKaQiu82)、[业务邮箱](mailto:chuangzaoxingfuvip@gmail.com)和 [GitHub](https://github.com/OwenPi-alt)。二维码展示 WebP，保留 `assets/wechat-qr.jpg` 及 `assets/wechat-qr.png` 备份。尚未确认的成果与规模暂不展示；确认后按 `TODO-待填清单.md` 更新。
+首页提供招聘简历和项目咨询两个入口。联系区展示微信二维码（皮卡丘）、[Telegram @PiKaQiu82](https://t.me/PiKaQiu82)、业务邮箱（点击显示）和 [GitHub](https://github.com/OwenPi-alt)。二维码展示 WebP，保留 `assets/wechat-qr.jpg` 及 `assets/wechat-qr.png` 备份。尚未确认的成果与规模暂不展示；确认后按 `TODO-待填清单.md` 更新。
 
 [提交项目需求](https://github.com/OwenPi-alt/owenpi-alt.github.io/issues/new?template=project-inquiry.yml)
 

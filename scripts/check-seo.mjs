@@ -89,7 +89,7 @@ for(const url of urls){
     assert.ok(nodes.some(n=>n['@type']==='BreadcrumbList'));
     const uncommented=html.replace(/<!--[\s\S]*?-->/g,'');
     const executable=[...uncommented.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(m=>m[1]);
-    assert.ok(executable.every(src=>new URL(src,url).pathname.endsWith('/language-preference.js') || src==='https://static.cloudflareinsights.com/beacon.min.js'),'Case scripts are limited to language preference and the analytics beacon');
+    assert.ok(executable.every(src=>new URL(src,url).pathname.endsWith('/language-preference.js') || new URL(src,url).pathname.endsWith('/email-protection.js') || src==='https://static.cloudflareinsights.com/beacon.min.js'),'Case scripts are limited to language preference and the analytics beacon');
     const key=Object.keys(locale.config.cases).find(k=>localFile==='projects/'+locale.config.cases[k].slug+'/index.html');
     const data=locale.cases[key];const body=decode(html.slice(html.indexOf('<body')));
     for(const value of [data.context,data.responsibility,data.outcome,...data.decisions.flatMap(d=>[d.problem,d.choice,d.benefit]),...data.checks])assert.ok(body.includes(value),file+' preserves narrative');
