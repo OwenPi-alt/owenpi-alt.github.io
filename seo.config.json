@@ -47,6 +47,12 @@
       "title": "Dify 运营自助答疑：意图识别、参数抽取与业务接口｜王子",
       "description": "参与 Dify 运营自助答疑项目。运营可在 360Teams 查询业务数据、状态和规则，工作流负责识别意图、抽取参数并调用内部接口。",
       "image": "assets/og-dify.png"
+    },
+    "finance": {
+      "slug": "contract-receipts-reconciliation",
+      "title": "业财系统 · 合同收款与回单核对｜王子",
+      "description": "同步银行和支付宝流水，关联收款合同，拆分押金与订单款，并用 OCR 读取回单编号，与交易流水核对。",
+      "image": "assets/og-finance.png"
     }
   }
 }

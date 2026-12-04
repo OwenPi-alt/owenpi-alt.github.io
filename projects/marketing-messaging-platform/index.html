@@ -124,6 +124,7 @@
           <article class="seo-decision"><span>01</span><h3>Kafka 缓冲集中到达的请求</h3><p><strong>难点</strong>请求可能集中到达，而下游渠道有自己的处理节奏和接入限制。</p><p><strong>方案</strong>使用 Kafka 异步处理触达请求，将业务请求的受理与下游执行分开组织，缓解集中流量对后续链路的冲击。</p><p><strong>考虑</strong>请求受理与渠道发送可以按各自速度处理；队列只能暂存速度差，仍需结合积压和渠道配额检查消费能力。</p></article>
           <article class="seo-decision"><span>02</span><h3>用责任链组合校验规则</h3><p><strong>难点</strong>黑名单、流量限制、号码获取和模板要求混在一起，会让规则变化难以管理。</p><p><strong>方案</strong>主导规则引擎开发，用责任链组织黑名单过滤、流量限流、手机号获取、批次拆分和模板校验，按业务场景组合处理职责。</p><p><strong>考虑</strong>业务场景可选择需要的规则；调整组合时仍需检查先后顺序，以及号码获取、拆批和模板校验的数据依赖。</p></article>
           <article class="seo-decision"><span>03</span><h3>在渠道层处理供应商选择</h3><p><strong>难点</strong>不同渠道与短信供应商涉及运营商、权重、额度和不可用通道等差异。</p><p><strong>方案</strong>按渠道类别解析输入并通过渠道策略分发；短信供应商选择考虑运营商、权重和发送配额，无可用通道时进入配置对应的异常处理。</p><p><strong>考虑</strong>上层按渠道提交请求，运营商匹配、供应商权重和配额检查留在渠道实现中处理。</p></article>
+          <article class="seo-decision"><span>04</span><h3>按账期重算触达费用</h3><p><strong>难点</strong>财务需要按账期核对明细和部门费用。</p><p><strong>方案</strong>XXL-JOB 按时间段发起计费，分别汇总短信、IVR 等渠道费用并生成部门账单。月度重算会先清理对应区间的明细和汇总，再重新计算；任务异常留有标记，供重试任务处理。</p><p><strong>考虑</strong>出现异常时，可以针对相应时间段重新计算。</p></article>
         </div>
       </section>
       <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">这套设计解决了什么</h2><p>实现 Kafka 异步请求处理、责任链规则引擎和多渠道接入，短信分发按运营商、权重与配额选择供应商。</p></section>
@@ -132,7 +133,7 @@
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">技术与主题</h2><ul class="seo-tags" aria-label="技术与主题"><li>Java</li><li>Kafka</li><li>责任链</li><li>渠道策略</li><li>异步处理</li><li>多供应商接入</li></ul></section>
     </article>
-    <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">继续看其他案例</h2><div class="seo-related-grid"><a href="../ai-customer-service-rag/"><strong>AI 客服与知识检索平台</strong><span>参与咨询消息与路由开发，结合业务上下文区分咨询场景。</span></a><a href="../restaurant-order-payment/"><strong>餐饮订单与支付系统</strong><span>订单已经处理，门店是否收到通知，要靠应用回执确认。</span></a><a href="../dify-operations-assistant/"><strong>Dify 运营自助答疑</strong><span>把运营日常查询接入 360Teams：理解问题，再调用内部接口。</span></a></div><a href="../">查看全部项目案例 ↗</a></nav>
+    <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">继续看其他案例</h2><div class="seo-related-grid"><a href="../ai-customer-service-rag/"><strong>AI 客服与知识检索平台</strong><span>参与咨询消息与路由开发，结合业务上下文区分咨询场景。</span></a><a href="../restaurant-order-payment/"><strong>餐饮订单与支付系统</strong><span>订单已经处理，门店是否收到通知，要靠应用回执确认。</span></a><a href="../contract-receipts-reconciliation/"><strong>业财系统 · 合同收款与回单核对</strong><span>一笔到账款里，多少算押金，多少冲抵合同应收？</span></a></div><a href="../">查看全部项目案例 ↗</a></nav>
     <section class="seo-contact" aria-labelledby="contact-title">
       <h2 id="contact-title">聊聊你的技术需求。</h2>
       <p>把业务目标、现有系统和交付范围发给我，一起梳理关键问题与实现路径。</p>

@@ -31,7 +31,7 @@ const localPath=url=>{
 const sitemap=read('sitemap.xml');
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>decode(m[1]));
 const expected=locales.flatMap(locale=>[locale.home,locale.prefix+'resume.html',locale.prefix+'projects/',...Object.values(locale.config.cases).map(m=>locale.prefix+'projects/'+m.slug+'/')].map(route=>new URL(route,base).href));
-assert.equal(urls.length,20);assert.deepEqual(new Set(urls),new Set(expected));
+assert.equal(urls.length,expected.length);assert.deepEqual(new Set(urls),new Set(expected));
 assert.ok(!/<lastmod|<priority|<changefreq/.test(sitemap),'Avoid fabricated freshness or unsupported ranking hints');
 assert.ok(read('robots.txt').includes('Allow: /'));
 assert.ok(read('robots.txt').includes('Sitemap: '+new URL('sitemap.xml',base).href));
@@ -127,7 +127,7 @@ for(const locale of locales){
     resumeCases.set(new URL(href,resumeUrl).href,article);
   }
   const resumeCaseUrl=key=>new URL(locale.prefix+'projects/'+locale.config.cases[key].slug+'/',base).href;
-  assert.deepEqual(new Set(resumeCases.keys()),new Set(['telemarketing','messaging','customer-ai','dify'].map(resumeCaseUrl)),resumeUrl+' four matching language case destinations');
+  assert.deepEqual(new Set(resumeCases.keys()),new Set(['telemarketing','messaging','finance','customer-ai','dify'].map(resumeCaseUrl)),resumeUrl+' matching language case destinations');
   const aiResume=resumeCases.get(resumeCaseUrl('customer-ai'));
   assert.ok(aiResume&&/class="meta">[^<]* · 2026\.02 — 2026\.03<\/p>/.test(aiResume),locale.home+' resume carries the confirmed AI project dates');
   for(const [key,meta] of Object.entries(locale.config.cases)){

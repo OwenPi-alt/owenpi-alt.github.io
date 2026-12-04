@@ -47,6 +47,12 @@
       "title": "Dify Operations Assistant: Intent, Parameters, and Business APIs | Wang Zi",
       "description": "Contributed to a Dify assistant that lets operations staff look up business data, statuses and rules in 360Teams. The workflow identifies intent, extracts parameters and calls internal APIs.",
       "image": "assets/og-en-dify.png"
+    },
+    "finance": {
+      "slug": "contract-receipts-reconciliation",
+      "title": "Contract Receipts and Reconciliation | Wang Zi",
+      "description": "Imports bank and Alipay transactions, matches receipts to contracts, splits deposits from order payments, and checks receipt references using OCR.",
+      "image": "assets/og-en-finance.png"
     }
   }
 }

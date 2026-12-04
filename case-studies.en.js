@@ -84,6 +84,58 @@ window.PORTFOLIO_CASE_STUDIES = {
     responsibility: 'Developed with AI assistance: task scheduling and recovery, budget accounting, media checks, approval records and edit validation.',
     tags: ['Python', 'SQLite WAL', 'FFmpeg / ffprobe', 'State machines', 'Budget reservations', 'Task recovery']
   },
+  finance: {
+    "title": "Contract Receipts and Reconciliation",
+    "meta": "WellCee · Accounts receivable · Java backend",
+    "thesis": "How much of an incoming payment is a deposit, and how much settles the contract balance?",
+    "context": "Imports bank and Alipay transactions, matches receipts to contracts, splits deposits from order payments, and checks receipt references using OCR.",
+    "flow": [
+      {
+        "name": "Import transactions",
+        "detail": "Bank and Alipay"
+      },
+      {
+        "name": "Match contract",
+        "detail": "Check the payee"
+      },
+      {
+        "name": "Allocate receipt",
+        "detail": "Deposit and order payment"
+      },
+      {
+        "name": "Check evidence",
+        "detail": "Compare receipt references"
+      }
+    ],
+    "decisions": [
+      {
+        "title": "Matching cash to the right contract",
+        "problem": "A payment can include a deposit and an order payment, and the payee may differ from the company on the contract.",
+        "choice": "Check the legal entity and recalculate the allocation against the outstanding balance before accepting the match. Reject amounts above that balance.",
+        "benefit": "The transaction retains both amounts so finance can review the allocation."
+      },
+      {
+        "title": "Checking the supporting receipt",
+        "problem": "An uploaded receipt needs a reference that can be checked against the bank transaction.",
+        "choice": "Extract the reference with OCR, compare it with the transaction reference and store the reading and comparison flag.",
+        "benefit": "Reviewers can trace the reading back to the original receipt."
+      }
+    ],
+    "checks": [
+      "Does the payee match the contracting entity?",
+      "Does the allocation exceed the outstanding balance?",
+      "Does the receipt reference match the transaction?"
+    ],
+    "outcome": "Finance and operations can trace a receipt to its contract, allocation and supporting document.",
+    "responsibility": "Contributed to the Java services for contract receipts, transaction matching and allocation calculations.",
+    "tags": [
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "XXL-JOB",
+      "OCR"
+    ]
+  },
   quant: {
     title: 'Quant Research & Backtesting',
     meta: 'Quantitative backtesting · LEAN / C# / Python',
@@ -238,6 +290,12 @@ window.PORTFOLIO_CASE_STUDIES = {
         problem: 'Channels and SMS providers differed in carrier support, weights, quotas, and availability.',
         choice: 'The platform parses inputs by channel type and dispatches through channel strategies. SMS provider selection considers carrier, weight, and sending quota, with configured exception handling when no channel is available.',
         benefit: 'Business callers submit requests by channel. Carrier matching, provider weights, and quota checks stay within the channel implementation.'
+      },
+      {
+        "title": "Recalculating charges by billing period",
+        "problem": "Finance needs line items and department totals for the same period.",
+        "choice": "XXL-JOB runs billing for a defined period. The module aggregates SMS and IVR charges by department. A monthly rerun clears the selected period’s details and totals before recalculating them. A failure flag lets a retry job pick up an interrupted run.",
+        "benefit": "An affected billing window can be recalculated after a failed run."
       }
     ],
     checks: [

@@ -71,4 +71,4 @@ for (const language of ['zh', 'en']) {
     }));
   }
 }
-console.log('Wrote 16 Chinese/English HTML previews. Render at 1200×630 into the configured PNG asset paths.');
+console.log('Wrote bilingual HTML previews. Render at 1200×630 into the configured PNG asset paths.');
