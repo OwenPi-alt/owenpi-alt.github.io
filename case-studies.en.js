@@ -86,7 +86,7 @@ window.PORTFOLIO_CASE_STUDIES = {
   },
   finance: {
     "title": "Contract Receipts and Reconciliation",
-    "meta": "Accounts receivable · Cash application and reconciliation",
+    "meta": "Sole developer · Accounts receivable and reconciliation",
     "thesis": "How much of an incoming payment is a deposit, and how much settles the contract balance?",
     "context": "A contract can be paid in instalments, and a single receipt can cover both a deposit and an order. Applying cash requires checking which entity received it, how much is outstanding and how a later refund changes the balance.",
     "flow": [
@@ -133,7 +133,7 @@ window.PORTFOLIO_CASE_STUDIES = {
       "Does the receipt reference match the transaction?"
     ],
     "outcome": "Finance can see which receipts make up a contract balance, how each was allocated and what changed after a refund. Discrepancies can be checked against individual transactions and receipts.",
-    "responsibility": "Contributed to the Java services for contract receipts, transaction matching and allocation calculations.",
+    "responsibility": "I was the sole developer of the contract receipts and reconciliation system.",
     "tags": [
       "Java",
       "Spring Boot",

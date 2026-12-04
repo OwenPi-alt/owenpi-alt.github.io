@@ -60,12 +60,12 @@
       .skill-list { grid-template-columns: 72px 1fr; font-size: 12px; }
 
     }
-    @page { size: A4; margin: 13mm 14mm; }
+    @page { size: A4; margin: 10mm 13mm; }
     @media print {
       :root { --ink: #111; --muted: #444; --line: #bbb; --accent: #111; }
       body { background: #fff; font-size: 9pt; line-height: 1.5; }
       .toolbar { display: none; }
-      .sheet { width: 100%; margin: 0; padding: 0; border: 0; box-shadow: none; }
+      .sheet { width: 100%; margin: 0; padding: 0; border: 0; box-shadow: none; zoom: .96; }
       .masthead { padding-bottom: 11px; }
       h1 { font-size: 25pt; }
       .role { font-size: 10pt; }
@@ -139,7 +139,7 @@
       </div>
     </header>
 
-    <p class="intro"><strong>近 15 年软件研发经验，5 年技术组长经验，曾带领约 8 人团队。</strong>做过合同收款认领、押金分摊和回单核对，也负责过支付网关与支付宝批量退款。在奇富负责集团营销触达平台的架构与核心开发，平台按账期核算渠道费用，支持月度重算。</p>
+    <p class="intro"><strong>近 15 年软件研发经验，5 年技术组长经验，曾带领约 8 人团队。</strong>独立完成合同收款与回单核对系统，也负责过支付网关与支付宝批量退款。在奇富负责集团营销触达平台的架构与核心开发，平台按账期核算渠道费用，支持月度重算。</p>
 
     <section aria-labelledby="skills-title">
       <h2 id="skills-title">技术栈</h2>
@@ -189,7 +189,7 @@
           <p class="meta">奇富科技 · 架构与核心开发 · 2020.05 — 2024.07</p>
           <p>用 Kafka 异步处理触达请求，主导责任链规则引擎，将黑名单过滤、限流和模板校验用于 IVR、短信、Push 和机器人渠道。大促期间，平台日触达约 3,000 万—5,000 万次。计费模块按账期生成账单明细和部门汇总，支持月度重算和失败批次重试。</p>
         </article>
-        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">业财系统 · 合同收款与回单核对</a></h3><p class="meta">应收管理 · 流水认领与账务核对</p><p>参与合同收款的 Java 后端开发。认领前校验收款主体与剩余应收，拆分押金和订单款；已确认款项退款时调减合同已收金额。用 OCR 提取回单编号，与交易流水比对。</p></article>
+        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">业财系统 · 合同收款与回单核对</a></h3><p class="meta">独立开发 · 应收管理与账务核对</p><p>独立完成合同收款与回单核对系统。认领前校验收款主体与剩余应收，拆分押金和订单款；已确认款项退款时调减合同已收金额。用 OCR 提取回单编号，与交易流水比对。</p></article>
         <article class="project">
           <h3><a href="./projects/ai-customer-service-rag/">AI 客服与知识检索平台</a></h3>
           <p class="meta">奇富科技 · 参与咨询消息与路由模块开发 · 2026.02 — 2026.03</p>
