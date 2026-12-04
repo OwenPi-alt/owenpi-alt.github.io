@@ -106,7 +106,7 @@
   <meta property="og:site_name" content="Wang Zi — Engineering Portfolio">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
-  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-en-card.png?v=323c2a0c1e9b">
+  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-en-card.png?v=ec2d4ce7dcbe">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -114,7 +114,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Wang Zi | Senior Java Backend Engineer · Résumé">
   <meta name="twitter:description" content="Wang Zi is a senior Java backend engineer based in Shanghai. Nearly 15 years in software development, including five years as a technical team lead. His work covers contract receivables, outreach billing, batch processing and payments.">
-  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-en-card.png?v=323c2a0c1e9b">
+  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-en-card.png?v=ec2d4ce7dcbe">
   <meta name="twitter:image:alt" content="Wang Zi — Engineering Portfolio">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://owenpi-alt.github.io/#website","url":"https://owenpi-alt.github.io/","name":"Wang Zi — Engineering Portfolio","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://owenpi-alt.github.io/#person"}},{"@type":"Person","@id":"https://owenpi-alt.github.io/#person","name":"Wang Zi","alternateName":"王子","url":"https://owenpi-alt.github.io/en/","sameAs":["https://github.com/OwenPi-alt"],"jobTitle":"Java Technical Expert & Full-Stack Developer","knowsAbout":["Java","System architecture","Microservices","Full-stack development","AI applications","RAG","Dify"]},{"@type":"ProfilePage","@id":"https://owenpi-alt.github.io/en/resume.html#webpage","url":"https://owenpi-alt.github.io/en/resume.html","name":"Wang Zi | Senior Java Backend Engineer · Résumé","description":"Wang Zi is a senior Java backend engineer based in Shanghai. Nearly 15 years in software development, including five years as a technical team lead. His work covers contract receivables, outreach billing, batch processing and payments.","inLanguage":"en","isPartOf":{"@id":"https://owenpi-alt.github.io/#website"},"mainEntity":{"@id":"https://owenpi-alt.github.io/#person"}}]}</script>
   <!-- Cloudflare Web Analytics -->
@@ -141,11 +141,12 @@
       </div>
     </header>
 
-    <p class="intro"><strong>Nearly 15 years in software development, including five years as a technical lead. Led a team of about eight.</strong> Built Java services for contract receipts at WellCee. At Qifu, worked on the architecture and core services of a multichannel outreach platform that also bills by period. Earlier work at Baiweiyun included the order module and payment gateway.</p>
+    <p class="intro"><strong>Nearly 15 years in software development, including five years as a technical lead. Led a team of about eight.</strong> My work spans contract receipts, deposit allocation, payment gateways and batch refunds. At Qifu, I designed and built core services for a marketing platform that calculates channel charges by billing period and supports monthly reruns.</p>
 
     <section aria-labelledby="skills-title">
       <h2 id="skills-title">Technical skills</h2>
       <dl class="skill-list">
+        <dt>Payments</dt><dd>Worked on a China Smartpay project around early 2018. Other project experience includes cash application, channel billing and batch refunds.</dd>
         <dt>Java backend</dt><dd>Java · Spring Boot · Spring Cloud · Dubbo · MyBatis · JVM tuning · SQL optimization</dd>
         <dt>Data &amp; messaging</dt><dd>MySQL · PostgreSQL · Redis · Elasticsearch · Kafka · RabbitMQ</dd>
         <dt>AI applications</dt><dd>LangChain4j · RAG · Dify · Alibaba Cloud Bailian knowledge bases · Codex · Claude · Copilot</dd>
@@ -190,7 +191,7 @@
           <p class="meta">Qifu Technology · Architecture &amp; core development · 2020.05 — 2024.07</p>
           <p>Used Kafka for asynchronous outreach. Led development of the rules engine for blocklists, rate limits and template checks across IVR, SMS, push and bot channels. During major promotions, daily outreach volume reached about 30–50 million. The billing module generates line items and department totals by billing period, with monthly recalculation and retries for failed batches.</p>
         </article>
-        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">Contract Receipts and Reconciliation</a></h3><p class="meta">WellCee · Accounts receivable · Java backend</p><p>Imports bank and Alipay transactions, matches receipts to contracts, splits deposits from order payments, and checks receipt references using OCR.</p></article>
+        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">Contract Receipts and Reconciliation</a></h3><p class="meta">Accounts receivable · Cash application and reconciliation</p><p>Contributed to Java services for cash application. Receipts are checked against the payee and outstanding balance, then split between deposits and order payments. Refunding a confirmed receipt adjusts the contract balance. OCR extracts the receipt reference for comparison with the transaction.</p></article>
         <article class="project">
           <h3><a href="./projects/ai-customer-service-rag/">AI customer service &amp; knowledge retrieval</a></h3>
           <p class="meta">Qifu Technology · Contributor to inquiry messaging &amp; routing · 2026.02 — 2026.03</p>

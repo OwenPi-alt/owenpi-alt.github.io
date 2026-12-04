@@ -86,9 +86,9 @@ window.PORTFOLIO_CASE_STUDIES = {
   },
   finance: {
     "title": "Contract Receipts and Reconciliation",
-    "meta": "WellCee · Accounts receivable · Java backend",
+    "meta": "Accounts receivable · Cash application and reconciliation",
     "thesis": "How much of an incoming payment is a deposit, and how much settles the contract balance?",
-    "context": "Imports bank and Alipay transactions, matches receipts to contracts, splits deposits from order payments, and checks receipt references using OCR.",
+    "context": "A contract can be paid in instalments, and a single receipt can cover both a deposit and an order. Applying cash requires checking which entity received it, how much is outstanding and how a later refund changes the balance.",
     "flow": [
       {
         "name": "Import transactions",
@@ -115,6 +115,12 @@ window.PORTFOLIO_CASE_STUDIES = {
         "benefit": "The transaction retains both amounts so finance can review the allocation."
       },
       {
+        "title": "Keeping the contract balance in step with refunds",
+        "problem": "When a confirmed receipt is refunded, the balance on the contract has to change too.",
+        "choice": "Check the previous and new transaction states. When a confirmed receipt moves to refunded, reverse its contribution to the amount received and recalculate the contract status.",
+        "benefit": "Finance sees the revised balance and can check it against the transaction status."
+      },
+      {
         "title": "Checking the supporting receipt",
         "problem": "An uploaded receipt needs a reference that can be checked against the bank transaction.",
         "choice": "Extract the reference with OCR, compare it with the transaction reference and store the reading and comparison flag.",
@@ -126,7 +132,7 @@ window.PORTFOLIO_CASE_STUDIES = {
       "Does the allocation exceed the outstanding balance?",
       "Does the receipt reference match the transaction?"
     ],
-    "outcome": "Finance and operations can trace a receipt to its contract, allocation and supporting document.",
+    "outcome": "Finance can see which receipts make up a contract balance, how each was allocated and what changed after a refund. Discrepancies can be checked against individual transactions and receipts.",
     "responsibility": "Contributed to the Java services for contract receipts, transaction matching and allocation calculations.",
     "tags": [
       "Java",

@@ -103,7 +103,7 @@
   <meta property="og:site_name" content="王子的技术作品集">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-card.png?v=95402c8fed81">
+  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-card.png?v=60010362a250">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -111,7 +111,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="王子｜资深 Java 后端与系统架构 · 技术简历">
   <meta name="twitter:description" content="王子的公开简历。近 15 年软件研发经验，5 年技术组长经验，曾带领约 8 人团队。项目涵盖合同收款认领、渠道计费跑批、回单核对，以及电销架构与订单支付。">
-  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-card.png?v=95402c8fed81">
+  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-card.png?v=60010362a250">
   <meta name="twitter:image:alt" content="王子的技术作品集">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://owenpi-alt.github.io/#website","url":"https://owenpi-alt.github.io/","name":"王子的技术作品集","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://owenpi-alt.github.io/#person"}},{"@type":"Person","@id":"https://owenpi-alt.github.io/#person","name":"王子","alternateName":"Wang Zi","url":"https://owenpi-alt.github.io/zh/","sameAs":["https://github.com/OwenPi-alt"],"jobTitle":"Java 技术专家与全栈开发者","knowsAbout":["Java","系统架构","微服务","全栈开发","AI 应用","RAG","Dify"]},{"@type":"ProfilePage","@id":"https://owenpi-alt.github.io/resume.html#webpage","url":"https://owenpi-alt.github.io/resume.html","name":"王子｜资深 Java 后端与系统架构 · 技术简历","description":"王子的公开简历。近 15 年软件研发经验，5 年技术组长经验，曾带领约 8 人团队。项目涵盖合同收款认领、渠道计费跑批、回单核对，以及电销架构与订单支付。","inLanguage":"zh-CN","isPartOf":{"@id":"https://owenpi-alt.github.io/#website"},"mainEntity":{"@id":"https://owenpi-alt.github.io/#person"}}]}</script>
   <link rel="stylesheet" href="./bilingual.css?v=280c2246b661">
@@ -139,11 +139,12 @@
       </div>
     </header>
 
-    <p class="intro"><strong>近 15 年软件研发经验，5 年技术组长经验，曾带领约 8 人团队。</strong>在 WellCee 参与合同收款认领、押金拆分与回单核对。在奇富负责集团营销触达平台架构与核心开发，平台按账期核算渠道费用。此前在百味云主导订单模块，开发支付网关。</p>
+    <p class="intro"><strong>近 15 年软件研发经验，5 年技术组长经验，曾带领约 8 人团队。</strong>做过合同收款认领、押金分摊和回单核对，也负责过支付网关与支付宝批量退款。在奇富负责集团营销触达平台的架构与核心开发，平台按账期核算渠道费用，支持月度重算。</p>
 
     <section aria-labelledby="skills-title">
       <h2 id="skills-title">技术栈</h2>
       <dl class="skill-list">
+        <dt>财务与支付</dt><dd>2018 年初前后参与中国支付通相关支付系统项目。其他项目经验涵盖合同应收、渠道计费和批量退款。</dd>
         <dt>Java 后端</dt><dd>Java · Spring Boot · Spring Cloud · Dubbo · MyBatis · JVM 调优 · SQL 优化</dd>
         <dt>数据与消息</dt><dd>MySQL · PostgreSQL · Redis · Elasticsearch · Kafka · RabbitMQ</dd>
         <dt>AI 应用</dt><dd>LangChain4j · RAG · Dify · 百炼知识库 · Codex · Claude · Copilot</dd>
@@ -188,7 +189,7 @@
           <p class="meta">奇富科技 · 架构与核心开发 · 2020.05 — 2024.07</p>
           <p>用 Kafka 异步处理触达请求，主导责任链规则引擎，将黑名单过滤、限流和模板校验用于 IVR、短信、Push 和机器人渠道。大促期间，平台日触达约 3,000 万—5,000 万次。计费模块按账期生成账单明细和部门汇总，支持月度重算和失败批次重试。</p>
         </article>
-        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">业财系统 · 合同收款与回单核对</a></h3><p class="meta">WellCee · 应收账款 · Java 后端</p><p>同步银行和支付宝流水，关联收款合同，拆分押金与订单款，并用 OCR 读取回单编号，与交易流水核对。</p></article>
+        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">业财系统 · 合同收款与回单核对</a></h3><p class="meta">应收管理 · 流水认领与账务核对</p><p>参与合同收款的 Java 后端开发。认领前校验收款主体与剩余应收，拆分押金和订单款；已确认款项退款时调减合同已收金额。用 OCR 提取回单编号，与交易流水比对。</p></article>
         <article class="project">
           <h3><a href="./projects/ai-customer-service-rag/">AI 客服与知识检索平台</a></h3>
           <p class="meta">奇富科技 · 参与咨询消息与路由模块开发 · 2026.02 — 2026.03</p>

@@ -51,7 +51,7 @@
     "finance": {
       "slug": "contract-receipts-reconciliation",
       "title": "Contract Receipts and Reconciliation | Wang Zi",
-      "description": "Imports bank and Alipay transactions, matches receipts to contracts, splits deposits from order payments, and checks receipt references using OCR.",
+      "description": "Bank and Alipay receipts are matched to contracts and split between deposits and order payments. Finance can trace a contract balance back to the original transaction and its receipt.",
       "image": "assets/og-en-finance.png"
     }
   }
