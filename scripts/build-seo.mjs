@@ -77,17 +77,25 @@ const cases = keys.map((key, index) => {
   slugs.add(seo.slug);
   titles.add(seo.title);
   descriptions.add(seo.description);
-  for (const field of ['title', 'meta', 'thesis', 'context', 'outcome', 'responsibility']) requireText(data[field], `${key}: ${field}`);
+  for (const field of ['title', 'meta', 'thesis', 'responsibility']) requireText(data[field], `${key}: ${field}`);
   if (data.responsibilityLabel !== undefined) requireText(data.responsibilityLabel, `${key}: responsibilityLabel`);
   if (data.stage !== undefined) requireText(data.stage, `${key}: stage`);
   for (const [i, step] of requireArray(data.flow, `${key}: flow`).entries()) {
     requireText(step.name, `${key}: flow[${i}].name`);
     requireText(step.detail, `${key}: flow[${i}].detail`);
   }
-  for (const [i, decision] of requireArray(data.decisions, `${key}: decisions`).entries()) {
-    for (const field of ['title', 'problem', 'choice', 'benefit']) requireText(decision[field], `${key}: decisions[${i}].${field}`);
+  if (key === 'scrm') {
+    for (const field of ['context', 'outcome']) requireText(data[field], key + ': ' + field);
+    for (const item of requireArray(data.decisions, key + ': decisions')) {
+      for (const field of ['title', 'problem', 'choice']) requireText(item[field], key + ': ' + field);
+    }
+  } else {
+    for (const section of requireArray(data.sections, key + ': sections')) {
+      requireText(section.heading, key + ': section heading');
+      requireText(section.body, key + ': section body');
+    }
   }
-  for (const field of ['checks', 'tags']) requireArray(data[field], `${key}: ${field}`).forEach((value, i) => requireText(value, `${key}: ${field}[${i}]`));
+  requireArray(data.tags, key + ': tags').forEach(tag => requireText(tag, key + ': tag'));
   return { key, index, data, seo, route: `${base}projects/${seo.slug}/` };
 });
 
@@ -199,6 +207,22 @@ function resultScaleMarkup(entry) {
   return `<p class="project-result is-confirmed" data-result-key="${escapeHtml(entry.key)}"><strong>${label('成果 / 规模：', 'Results / scale:')}</strong> <span>${escapeHtml(value)}</span></p>`;
 }
 
+function renderScrmDetails(data) {
+  return `<section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">${label('消息与业务系统怎样衔接', 'Messaging and business integrations')}</h2><p>${escapeHtml(data.context)}</p></section>
+      <section class="seo-section" aria-labelledby="flow-title">
+        <h2 id="flow-title">${label('一条消息怎样发出去', 'Sending a message')}</h2>
+
+        <ol class="seo-case-flow">${data.flow.map((step, stepIndex) => `<li><b>${String(stepIndex + 1).padStart(2, '0')} / ${escapeHtml(step.name)}</b><span>${escapeHtml(step.detail)}</span></li>`).join('')}</ol>
+      </section>
+      <section class="seo-section" aria-labelledby="decisions-title">
+        <h2 id="decisions-title">${label('服务端的两个设计', 'Two backend decisions')}</h2>
+        <div class="seo-decision-grid">${data.decisions.map((decision, decisionIndex) => `
+          <article class="seo-decision"><span>${String(decisionIndex + 1).padStart(2, '0')}</span><h3>${escapeHtml(decision.title)}</h3><p>${escapeHtml(decision.problem)}</p><p>${escapeHtml(decision.choice)}</p></article>`).join('')}
+        </div>
+      </section>
+      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">${label('客户运营与权益', 'Customer operations and rewards')}</h2><p>${escapeHtml(data.outcome)}</p></section>`;
+}
+
 function renderCase(entry) {
   const { data, seo, route, index } = entry;
   const prefix = assetPrefix(route);
@@ -223,20 +247,9 @@ function renderCase(entry) {
         <p class="seo-meta">${escapeHtml(data.meta)}</p>
         ${resultScaleMarkup(entry)}
       </header>
-      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">${entry.key === 'scrm' ? label('消息与业务系统怎样衔接', 'Messaging and business integrations') : label('业务背景', 'Project context')}</h2><p>${escapeHtml(data.context)}</p></section>
-      <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">${entry.key === 'scrm' ? label('一条消息怎样发出去', 'Sending a message') : label('处理流程', 'Workflow')}</h2>
+      ${data.sections ? data.sections.map(section => `
+        <section class="seo-section"><h2>${escapeHtml(section.heading)}</h2><p>${escapeHtml(section.body)}</p></section>`).join('') : renderScrmDetails(data)}
 
-        <ol class="seo-case-flow">${data.flow.map((step, stepIndex) => `<li><b>${String(stepIndex + 1).padStart(2, '0')} / ${escapeHtml(step.name)}</b><span>${escapeHtml(step.detail)}</span></li>`).join('')}</ol>
-      </section>
-      <section class="seo-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">${entry.key === 'scrm' ? label('服务端的两个设计', 'Two backend decisions') : label('主要设计', 'Design decisions')}</h2>
-        <div class="seo-decision-grid">${data.decisions.map((decision, decisionIndex) => `
-          <article class="seo-decision"><span>${String(decisionIndex + 1).padStart(2, '0')}</span><h3>${escapeHtml(decision.title)}</h3><p>${escapeHtml(decision.problem)}</p><p>${escapeHtml(decision.choice)}</p>${entry.key === 'scrm' ? '' : `<p>${escapeHtml(decision.benefit)}</p>`}</article>`).join('')}
-        </div>
-      </section>
-      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">${entry.key === 'scrm' ? label('客户运营与权益', 'Customer operations and rewards') : label('实现结果', 'Result')}</h2><p>${escapeHtml(data.outcome)}</p></section>
-      ${entry.key === 'scrm' ? '' : `<section class="seo-section" aria-labelledby="checks-title"><h2 id="checks-title">${label('验证关注点', 'Validation focus')}</h2><ul class="seo-checklist">${data.checks.map(check => `<li>${escapeHtml(check)}</li>`).join('')}</ul></section>`}
 
       ${data.stage ? `<section class="seo-section seo-stage" aria-labelledby="stage-title"><h2 id="stage-title">${label('当前阶段', 'Current stage')}</h2><p>${escapeHtml(data.stage)}</p></section>` : ''}
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">${label('技术与主题', 'Technologies and topics')}</h2>${tags(data.tags)}</section>

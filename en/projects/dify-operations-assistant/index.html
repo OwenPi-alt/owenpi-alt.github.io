@@ -108,26 +108,14 @@
       <header class="seo-lede">
 
         <h1>Dify Self-Service Assistant for Operations</h1>
-        <p class="seo-thesis" id="role-title">Contributed to the operations self-service query project, working with the team on routine data, status, and business-rule lookup scenarios.</p>
+        <p class="seo-thesis" id="role-title">I contributed to a self-service lookup tool for operations staff. Questions about data, status or business rules often used to go to a developer. Staff can now ask the bot in 360Teams, where they already work.</p>
         <p class="seo-meta">Qifu Technology · Project contributor · Employment 2018.04–2026.03 · Project 2025.05–2026.03</p>
         <p class="project-result is-confirmed" data-result-key="dify"><strong>Results / scale:</strong> <span>Operations self-service resolution rate: 90%.</span></p>
       </header>
-      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">Project context</h2><p>Operations staff regularly asked engineering to look up data, statuses, and business rules. I contributed to a project that used Dify to recognize intent, extract parameters, call existing internal APIs, and return results through a 360Teams bot. This case describes the project workflow; my role was as a contributor.</p></section>
-      <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">Workflow</h2>
 
-        <ol class="seo-case-flow"><li><b>01 / Operations question</b><span>360Teams bot</span></li><li><b>02 / Question understanding</b><span>Intent recognition and parameter extraction</span></li><li><b>03 / Business query</b><span>Calls to existing internal APIs</span></li><li><b>04 / Response assembly</b><span>Answers based on query results</span></li></ol>
-      </section>
-      <section class="seo-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">Design decisions</h2>
-        <div class="seo-decision-grid">
-          <article class="seo-decision"><span>01</span><h3>Inspect intent, parameters, and API calls separately</h3><p>Operations staff describe a business question; internal APIs require a specific operation and explicit parameters.</p><p>The project used Dify to orchestrate intent recognition, parameter extraction, internal API calls, and response assembly as separate steps.</p><p>When a query fails, the intent and parameters can be checked before examining the API response.</p></article>
-          <article class="seo-decision"><span>02</span><h3>Build replies from internal API results</h3><p>Data, statuses, and rules each have their own sources. Language understanding must connect to those business facts.</p><p>Workflows pass extracted business parameters to existing internal APIs and compose replies from the returned results, covering routine operations queries.</p><p>Business data in a reply has a corresponding API response, making it possible to check for misread or omitted values.</p></article>
-          <article class="seo-decision"><span>03</span><h3>Provide the query entry point in 360Teams</h3><p>Even a usable query tool adds friction if staff must search across systems to find the right entry point.</p><p>The project integrated a 360Teams bot so operations staff could ask questions directly, bringing data lookups, status checks, and rule queries into their everyday communication tool.</p><p>Operations staff can initiate these queries in their existing communication tool without finding a separate system entry point.</p></article>
-        </div>
-      </section>
-      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">Result</h2><p>The project combined intent recognition, parameter extraction, and internal API calls in Dify workflows for data, status, and rule queries through 360Teams.</p></section>
-      <section class="seo-section" aria-labelledby="checks-title"><h2 id="checks-title">Validation focus</h2><ul class="seo-checklist"><li>Can the workflow identify information that needs clarification when a question or its parameters are incomplete?</li><li>Are API permissions, error responses, and empty results included in pre-release acceptance checks?</li><li>Does the answer agree with the business API response, and can that source be checked?</li></ul></section>
+        <section class="seo-section"><h2>Turning a question into an API request</h2><p>Dify identifies the lookup the user needs and extracts the parameters required by the internal API. The existing business service supplies the data, and the bot uses its response to compose the answer.</p></section>
+        <section class="seo-section"><h2>Tracing an incorrect answer</h2><p>Start with the original question: did the workflow select the right lookup and extract its arguments? Next, inspect the API response. If the data is correct there, compare the reply with the returned fields to find an omission or misreading.</p></section>
+
 
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">Technologies and topics</h2><ul class="seo-tags" aria-label="Technologies and topics"><li>Dify</li><li>Intent recognition</li><li>Parameter extraction</li><li>Business APIs</li><li>Workflow orchestration</li><li>360Teams</li></ul></section>

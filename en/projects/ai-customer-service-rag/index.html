@@ -108,26 +108,15 @@
       <header class="seo-lede">
 
         <h1>AI Customer Support &amp; Knowledge Retrieval</h1>
-        <p class="seo-thesis" id="role-title">Contributed to support-message processing and routing, using business context to distinguish support scenarios.</p>
+        <p class="seo-thesis" id="role-title">I contributed to inquiry processing and routing for the AI support system. A customer might be supplying missing information, asking for a status update or asking for help that needs a person. The current support ticket provides context for that decision.</p>
         <p class="seo-meta">Qifu Technology · Message &amp; routing contributor · Employment 2018.04–2026.03 · Project 2026.02–2026.03</p>
         <p class="project-result is-confirmed" data-result-key="customer-ai"><strong>Results / scale:</strong> <span>Simulated testing: 65% self-service resolution rate.</span></p>
       </header>
-      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">Project context</h2><p>Support inquiries need ticket context to choose among clarification, status queries, knowledge retrieval, and human handoff. The platform retains model calls and citations for answer investigation and operational feedback. My contributions were in message processing and routing; the following also describes the wider workflow those modules participate in.</p></section>
-      <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">Workflow</h2>
 
-        <ol class="seo-case-flow"><li><b>01 / Message intake</b><span>Receive inquiries and persist records</span></li><li><b>02 / Scenario routing</b><span>Rules, classification, and context</span></li><li><b>03 / Knowledge retrieval</b><span>Relevance scores and thresholds</span></li><li><b>04 / Reply &amp; feedback</b><span>Citations, calls, and operational records</span></li></ol>
-      </section>
-      <section class="seo-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">Design decisions</h2>
-        <div class="seo-decision-grid">
-          <article class="seo-decision"><span>01</span><h3>Persist processing records before calling the model</h3><p>Message intake and model calls run at different speeds. After a failure, the system also needs to know which state the task reached.</p><p>The system receives messages through RabbitMQ, persists processing records, and invokes the model asynchronously. Duplicate-message checks, state-conditioned retries, and timeout cleanup manage the task lifecycle.</p><p>After a model-call failure, task records help determine whether to retry or clear a timed-out state, beyond the response from a single request.</p></article>
-          <article class="seo-decision"><span>02</span><h3>Organize context and routing by support ticket</h3><p>Classifying only the latest sentence can miss the support ticket’s background and differences between business scenarios.</p><p>The routing pipeline combines rules, model classification, and knowledge retrieval in stages, with bounded context organized by support ticket. Routes support clarification, status queries, and human handoff.</p><p>Routing can use ticket history while retaining stage-by-stage decisions, helping locate classification or retrieval errors.</p></article>
-          <article class="seo-decision"><span>03</span><h3>Retain citations, prompts, and model-call details</h3><p>The final reply alone cannot explain its source or why a particular model call produced an unsuitable result.</p><p>The system integrates the Bailian knowledge base and uses retrieval scores and thresholds to inform replies. It retains routes, cited passages, prompt versions, model and token information, and operational feedback.</p><p>An answer can be checked against its cited passages, prompt, and model call to investigate whether an issue arose in retrieval or generation.</p></article>
-        </div>
-      </section>
-      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">Result</h2><p>Contributed to support-message processing and scenario routing. The system uses ticket context and task state to handle duplicate messages, failure retries, and timeout cleanup.</p></section>
-      <section class="seo-section" aria-labelledby="checks-title"><h2 id="checks-title">Validation focus</h2><ul class="seo-checklist"><li>Do duplicate messages, timed-out tasks, and failed retries follow the correct state-dependent paths?</li><li>Do missing knowledge, retrieval failures, and insufficient context lead to appropriate routing or feedback?</li><li>Can an answer be traced to its knowledge citations, prompt version, and model call?</li></ul></section>
+        <section class="seo-section"><h2>Persisting an inquiry before calling the model</h2><p>The system receives inquiries through RabbitMQ and saves a processing record before calling the model asynchronously. Message and task state guide duplicate detection, retries and timeout cleanup, leaving a record of where processing stopped.</p></section>
+        <section class="seo-section"><h2>Choosing the next step for a ticket</h2><p>The router keeps a bounded ticket history. Rules, model classification and retrieval are applied in stages to choose between clarification, a status lookup, a knowledge search and human handoff.</p></section>
+        <section class="seo-section"><h2>Tracing a reply to its sources</h2><p>Retrieval scores and thresholds from the Bailian knowledge base affect the reply. The platform records the route, retrieved passages, prompt version, model, token usage and operational feedback. Those records let reviewers check the material retrieved before examining the generated answer.</p></section>
+
 
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">Technologies and topics</h2><ul class="seo-tags" aria-label="Technologies and topics"><li>Java 17</li><li>Spring Boot 3</li><li>LangChain4j</li><li>RabbitMQ</li><li>PostgreSQL</li><li>RAG / Bailian</li></ul></section>

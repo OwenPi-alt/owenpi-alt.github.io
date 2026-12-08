@@ -108,26 +108,15 @@
       <header class="seo-lede">
 
         <h1>Outbound Calling Platform Modernization</h1>
-        <p class="seo-thesis" id="role-title">Led the monolith-to-microservices migration, covering technical design, core development, and team delivery. Worked with product, QA, and operations on releases and production issues.</p>
+        <p class="seo-thesis" id="role-title">I led the move from a monolith to microservices, designed and built core services, and coordinated releases with product, QA and operations. Both agent and automated calling continued to change during the migration.</p>
         <p class="seo-meta">Qifu Technology · Development lead · Employment 2018.04–2026.03 · Project 2018.04–2026.03</p>
         <p class="project-result is-confirmed" data-result-key="telemarketing"><strong>Results / scale:</strong> <span>Peak-period agent count: 1,200+.</span></p>
       </header>
-      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">Project context</h2><p>As manual and automated outbound calling evolved, the monolith encountered lock contention, timeouts, and out-of-memory failures. I led service decomposition and worked on JVM settings, SQL, caching, and hot/cold data separation. The system also uses parallel agent-tag queries. The migration had to preserve business rules and coordinate scheduling, configuration, and releases.</p></section>
-      <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">Workflow</h2>
 
-        <ol class="seo-case-flow"><li><b>01 / Calling requests</b><span>Manual and automated outbound calls</span></li><li><b>02 / Rule validation</b><span>Call restrictions, blocklists, and limits</span></li><li><b>03 / Service coordination</b><span>Business calls and task management</span></li><li><b>04 / Data access</b><span>Caching, queries, and hot/cold separation</span></li></ol>
-      </section>
-      <section class="seo-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">Design decisions</h2>
-        <div class="seo-decision-grid">
-          <article class="seo-decision"><span>01</span><h3>Split services while preserving business rules</h3><p>Responsibilities within the monolith affected one another, allowing pressure in one area to become a wider runtime problem.</p><p>Led the move from a monolith to microservices and introduced XXL-JOB and Apollo for scheduling and configuration. A dedicated outbound validation service handles call restrictions, blocklists, and phone-number and frequency limits.</p><p>Outbound validation and business execution can be maintained separately. Rules, error responses, and restrictions still need to be checked after the split.</p></article>
-          <article class="seo-decision"><span>02</span><h3>Query tags in parallel and retain partial results</h3><p>Agent-facing tag lookups depended on multiple downstream queries. Sequential waiting and individual failures could both affect result assembly.</p><p>The tag-query path uses a bounded thread pool and CompletableFuture to fetch downstream results in parallel, retaining available information when an individual query fails.</p><p>Queries can run together, and available information can survive an individual failure. Pool capacity limits concurrency; slow dependencies still need separate checks.</p></article>
-          <article class="seo-decision"><span>03</span><h3>Address memory, query access, and data volume separately</h3><p>Lock contention, slow queries, and memory pressure overlapped, so a single configuration adjustment could not address every cause.</p><p>Tuned JVM settings for concurrent access, improved SQL indexes and Redis caching, and separated hot and cold data to address runtime behavior, query access, and data volume individually.</p><p>JVM settings, indexes, caching, and data separation act in different places. Each needs observation under comparable loads; one faster response does not establish an overall improvement.</p></article>
-        </div>
-      </section>
-      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">Result</h2><p>Delivered service decomposition and scheduling and configuration integrations, with JVM, SQL, caching, and hot/cold data improvements.</p></section>
-      <section class="seo-section" aria-labelledby="checks-title"><h2 id="checks-title">Validation focus</h2><ul class="seo-checklist"><li>Do business rules, error responses, and restrictions retain their semantics after service decomposition?</li><li>Do thread usage and partial-result handling behave as intended when downstream services are slow or fail?</li><li>Are JVM, SQL, cache, and hot/cold data changes evaluated under comparable loads?</li></ul></section>
+        <section class="seo-section"><h2>Separating outbound call checks</h2><p>Before a call can go out, the system checks calling restrictions, blocklists, phone numbers and attempt limits. A dedicated service handles those checks. XXL-JOB runs scheduled tasks, and Apollo manages configuration.</p></section>
+        <section class="seo-section"><h2>Returning partial agent profiles</h2><p>Agent tags come from several downstream services. The system fetches them concurrently with CompletableFuture and bounds the work with a bounded thread pool. If one lookup fails, the caller still gets the tags that other services returned.</p></section>
+        <section class="seo-section"><h2>Investigating lock contention, timeouts and out-of-memory failures</h2><p>The monolith exhibited all three symptoms. My work included tuning the JVM, refining SQL indexes and Redis caching, and separating hot and cold data. A faster response alone could not tell us whether the query improved, less data reached the JVM, or a downstream service recovered.</p></section>
+
 
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">Technologies and topics</h2><ul class="seo-tags" aria-label="Technologies and topics"><li>Java / Dubbo</li><li>Microservices</li><li>CompletableFuture</li><li>JVM</li><li>MySQL / Redis</li><li>XXL-JOB / Apollo</li></ul></section>

@@ -22,7 +22,7 @@
 - `workbench.css`：浅色视觉主题；居中介绍、宽幅项目流程、紧凑案例列表，以及中英文移动端排版。
 - `portfolio.css`：服务列表、项目流程图示、交付流程与新版响应式样式。
 - `casebook.css`：架构交互面板、技术案例长页与更鲜明的内容层次。
-- `case-studies.js`：八个完整案例的数据，包含问题约束、链路、架构取舍、价值与验收关注点。
+- `case-studies.js`：八个案例的双语内容在对应的数据文件中维护。案例页保留个人职责、已确认规模和具体技术处理；七篇以各自的业务问题组织正文。
 - `case-studies.en.js`：对应英文案例，保持同样的案例 key、职责和研发阶段边界。
 - `architecture-lab.js`：两个可切换的设计场景、八个可探索的架构节点。
 - `architecture-lab.en.js`：英文设计场景与节点说明，供共享交互脚本使用。
@@ -33,7 +33,7 @@
 - `projects/` / `en/projects/`：中英文案例汇总及完整静态案例页，无需 JavaScript 即可阅读。
 - `seo-pages.css`：独立案例页的排版和打印样式。
 - `seo.config.json` / `seo.en.config.json`：两种语言的站点资料、同名案例 slug、搜索标题、摘要与分享图。
-- `robots.txt` / `sitemap.xml`：抓取说明与二十个主站规范网址。
+- `robots.txt` / `sitemap.xml`：抓取说明与二十二个主站规范网址。
 - `scripts/build-seo.mjs` / `scripts/check-seo.mjs`：生成静态案例并检查 SEO 结构。
 - `.nojekyll`：直接发布静态文件。
 - `.github/ISSUE_TEMPLATE/project-inquiry.yml` / `project-inquiry-en.yml`：中英文公开项目合作需求表单。

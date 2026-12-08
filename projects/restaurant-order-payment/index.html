@@ -108,26 +108,15 @@
       <header class="seo-lede">
 
         <h1>餐饮订单与支付系统</h1>
-        <p class="seo-thesis" id="role-title">负责云小二、云掌柜的架构搭建与核心开发，主导订单模块，承担支付网关开发并参与风控模块。</p>
+        <p class="seo-thesis" id="role-title">在百味云，我负责云小二、云掌柜的架构搭建和核心开发，主导订单模块、开发支付网关，并参与风控模块。门店最关心的一步，是新订单能不能及时送到打印端和服务员手里。</p>
         <p class="seo-meta">百味云 · 资深软件工程师 / 技术组长 · 2016.10 — 2018.04</p>
         <p class="project-result is-confirmed" data-result-key="commerce"><strong>成果 / 规模：</strong> <span>日均订单 3,000+。</span></p>
       </header>
-      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">业务背景</h2><p>云小二、云掌柜涉及餐饮订单、支付和门店通知。订单处理完成后，还要通知门店打印和服务员接单；终端断连或回执缺失时，服务端需要判断是否重推。我负责架构搭建与核心开发，这里重点说明订单、支付和通知的处理方式。</p></section>
-      <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">处理流程</h2>
 
-        <ol class="seo-case-flow"><li><b>01 / 业务入口</b><span>订单与门店操作</span></li><li><b>02 / 订单服务</b><span>组织核心业务流程</span></li><li><b>03 / 支付接入</b><span>对接支付网关</span></li><li><b>04 / 终端通知</b><span>长连接、推送与反馈</span></li></ol>
-      </section>
-      <section class="seo-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">主要设计</h2>
-        <div class="seo-decision-grid">
-          <article class="seo-decision"><span>01</span><h3>订单流程与支付接入分开处理</h3><p>订单、支付与风控彼此关联，混在一起会放大修改和联调的影响。</p><p>以订单模块组织核心业务，承担支付网关开发，并与风控模块协作，分别处理业务流程与外部渠道接入。</p><p>订单流程调整和支付渠道接入有各自的修改位置，联调时也能分别检查业务状态与渠道返回。</p></article>
-          <article class="seo-decision"><span>02</span><h3>长连接优先，Push 作为备用通道</h3><p>订单处理完成，并不等于门店或服务员已经收到通知。</p><p>系统通过 RabbitMQ 消费新订单通知，采用 Netty 长连接优先、极光 Push 兜底，串联门店打印与服务员推送。</p><p>长连接承担即时通知，Push 提供备用路径；两条通道仍需配合回执判断通知结果。</p></article>
-          <article class="seo-decision"><span>03</span><h3>按回执重推，并限制重复通知</h3><p>网络变化和终端状态会造成未确认通知，多节点重推又可能带来重复。</p><p>通知链路结合应用回执对未确认订单有限重推，并利用 Redis 计数限制多个节点重复发起极光通知。</p><p>缺少回执时可以有限重推，Redis 计数用于限制跨节点的重复 Push；通知发出仍不能当作打印完成。</p></article>
-        </div>
-      </section>
-      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">实现结果</h2><p>订单通知采用长连接优先、Push 兜底的方式，并结合应用回执和 Redis 计数处理未确认通知。</p></section>
-      <section class="seo-section" aria-labelledby="checks-title"><h2 id="checks-title">验证关注点</h2><ul class="seo-checklist"><li>订单处理成功与终端收到通知，是否有清晰的状态区分？</li><li>终端断连或回执缺失时，补偿次数和停止条件是否明确？</li><li>多个节点同时处理通知时，重复推送是否得到控制？</li></ul></section>
+        <section class="seo-section"><h2>订单状态和支付渠道各管什么</h2><p>订单模块组织餐饮业务流程，支付网关对接外部渠道。联调时可以分别查订单状态和渠道返回，也方便和风控模块一起排查问题。</p></section>
+        <section class="seo-section"><h2>门店断线时怎样通知</h2><p>通知服务从 RabbitMQ 消费新订单消息，优先走 Netty 长连接，极光 Push 作为备用通道，通知门店打印和服务员接单。服务端发出消息还不足以确认终端收到了订单。</p></section>
+        <section class="seo-section"><h2>缺少回执时，只做有限重推</h2><p>系统按应用回执判断哪些订单仍未确认，限制重推次数。多个节点都可能发起极光通知，因此用 Redis 计数约束重复 Push。回执用于判断通知结果，不能据此推断打印已经完成。</p></section>
+
 
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">技术与主题</h2><ul class="seo-tags" aria-label="技术与主题"><li>业务架构</li><li>订单 / 支付</li><li>RabbitMQ</li><li>Netty</li><li>Redis</li><li>极光 Push</li></ul></section>

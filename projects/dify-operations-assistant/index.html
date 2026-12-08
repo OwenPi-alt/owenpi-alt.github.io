@@ -108,26 +108,14 @@
       <header class="seo-lede">
 
         <h1>Dify 运营自助答疑</h1>
-        <p class="seo-thesis" id="role-title">参与运营自助查询项目建设，围绕运营日常的数据、状态与规则查询场景协作推进。</p>
+        <p class="seo-thesis" id="role-title">我参与了面向运营的自助查询项目。以前运营同事查数据、状态或业务规则，经常要请研发帮忙。现在可以在日常使用的 360Teams 机器人里直接提问。</p>
         <p class="seo-meta">奇富科技 · 参与项目建设 · 任职 2018.04—2026.03 · 项目周期 2025.05—2026.03</p>
         <p class="project-result is-confirmed" data-result-key="dify"><strong>成果 / 规模：</strong> <span>运营自助解决率 90%。</span></p>
       </header>
-      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">业务背景</h2><p>运营经常找研发协助查询数据、状态和业务规则。我参与的项目用 Dify 识别问题、提取参数并调用已有内部接口，再通过 360Teams 机器人返回结果。我的角色是参与项目建设，与团队协作完成相关查询场景。</p></section>
-      <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">处理流程</h2>
 
-        <ol class="seo-case-flow"><li><b>01 / 运营提问</b><span>360Teams 机器人</span></li><li><b>02 / 理解问题</b><span>意图识别与参数抽取</span></li><li><b>03 / 业务查询</b><span>调用已有内部接口</span></li><li><b>04 / 组织回复</b><span>返回业务查询结果</span></li></ol>
-      </section>
-      <section class="seo-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">主要设计</h2>
-        <div class="seo-decision-grid">
-          <article class="seo-decision"><span>01</span><h3>分开检查意图、参数和接口调用</h3><p>运营表达的是业务问题，内部接口需要的是明确的操作类型和参数。</p><p>项目使用 Dify 编排意图识别、参数抽取、内部接口调用与结果回复，分别处理提问到查询结果的各个步骤。</p><p>查询出错时，可以先确认意图和参数，再检查接口返回，缩小排查范围。</p></article>
-          <article class="seo-decision"><span>02</span><h3>根据内部接口结果组织回复</h3><p>数据、状态和规则有各自的来源，需要把语言理解和实际业务信息连接起来。</p><p>工作流将提取出的业务参数用于已有内部接口调用，再围绕返回结果组织回复，面向运营日常查询需求形成问答路径。</p><p>回复中的业务数据有对应的接口结果可查，便于检查模型是否误读或遗漏返回内容。</p></article>
-          <article class="seo-decision"><span>03</span><h3>通过 360Teams 提供查询入口</h3><p>查询工具即使可用，如果入口分散，运营仍需要在多个系统之间寻找操作路径。</p><p>项目接入 360Teams 机器人，供运营直接提问，将数据查询、状态确认和规则答疑的工作流带入日常沟通工具。</p><p>运营可在已有沟通工具中发起查询，无需为这些场景另找系统入口。</p></article>
-        </div>
-      </section>
-      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">实现结果</h2><p>项目将意图识别、参数抽取和内部接口调用编排为 Dify 工作流，供运营通过 360Teams 查询数据、状态与规则。</p></section>
-      <section class="seo-section" aria-labelledby="checks-title"><h2 id="checks-title">验证关注点</h2><ul class="seo-checklist"><li>问题表达不完整或参数缺失时，是否能够识别需要补充的信息？</li><li>接口权限、异常响应和空结果，是否纳入上线前的验收范围？</li><li>回复中的数据与业务接口返回值是否一致，能否回查对应来源？</li></ul></section>
+        <section class="seo-section"><h2>从一句问题到一个业务接口</h2><p>Dify 先识别查询意图，再提取内部接口需要的参数。实际数据从已有业务接口获取，机器人根据接口返回组织答复。</p></section>
+        <section class="seo-section"><h2>答复不对时，从哪里查</h2><p>先对照运营的原问题，看意图是否选对、参数是否取全，再看接口响应。若接口返回正确，最后核对机器人有没有遗漏或误读字段。</p></section>
+
 
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">技术与主题</h2><ul class="seo-tags" aria-label="技术与主题"><li>Dify</li><li>意图识别</li><li>参数抽取</li><li>业务 API</li><li>工作流编排</li><li>360Teams</li></ul></section>

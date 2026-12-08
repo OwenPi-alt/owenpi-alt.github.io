@@ -20,14 +20,14 @@
   <meta property="og:title" content="AIGC Production Workflow: Recovery, Budgets, and Media Review | Wang Zi">
   <meta property="og:description" content="AIGC workflow using Python, SQLite WAL, FFmpeg and a mock provider to handle task recovery, budget accounting, media checks and editing.">
   <meta property="og:url" content="https://owenpi-alt.github.io/en/projects/aigc-production-workflow/">
-  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-en-aigc.png?v=46ae4f9bbab0">
+  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-en-aigc.png?v=f7f0566347f9">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AIGC Production Workflow">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AIGC Production Workflow: Recovery, Budgets, and Media Review | Wang Zi">
   <meta name="twitter:description" content="AIGC workflow using Python, SQLite WAL, FFmpeg and a mock provider to handle task recovery, budget accounting, media checks and editing.">
-  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-en-aigc.png?v=46ae4f9bbab0">
+  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-en-aigc.png?v=f7f0566347f9">
   <meta name="twitter:image:alt" content="AIGC Production Workflow">
   <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
   <link rel="stylesheet" href="../../../styles.css?v=9fdc5794d01e">
@@ -47,7 +47,7 @@
       "inLanguage": "en",
       "image": {
         "@type": "ImageObject",
-        "url": "https://owenpi-alt.github.io/assets/og-en-aigc.png?v=46ae4f9bbab0",
+        "url": "https://owenpi-alt.github.io/assets/og-en-aigc.png?v=f7f0566347f9",
         "width": 1200,
         "height": 630
       },
@@ -108,26 +108,15 @@
       <header class="seo-lede">
 
         <h1>AIGC Production Workflow</h1>
-        <p class="seo-thesis" id="role-title">Developed with AI assistance: task scheduling and recovery, budget accounting, media checks, approval records and edit validation.</p>
-        <p class="seo-meta">AIGC workflows · Python / SQLite / FFmpeg</p>
+        <p class="seo-thesis" id="role-title">I built the shot-task ledger, budget accounting and media checks with AI coding assistance. One tricky case is a generation request that times out after submission. Before sending it again, the workflow needs to establish what happened to the previous attempt.</p>
+        <p class="seo-meta">Personal project · Built with AI coding assistance</p>
 
       </header>
-      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">Project context</h2><p>Content production involves repeated generation, retries, review and editing. SQLite WAL tracks shot tasks, budgets and asset versions. A mock provider exercises submission timeouts, interruptions and repeated attempts; local media checks compare asset versions, approval records and edit assembly.</p></section>
-      <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">Workflow</h2>
 
-        <ol class="seo-case-flow"><li><b>01 / Shot ledger</b><span>Versions, requests, and budgets</span></li><li><b>02 / Simulated execution</b><span>Submission, polling, and recovery</span></li><li><b>03 / Quality review</b><span>Technical checks tied to versions</span></li><li><b>04 / Edit assembly</b><span>Sequencing, mixing, and subtitles</span></li></ol>
-      </section>
-      <section class="seo-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">Design decisions</h2>
-        <div class="seo-decision-grid">
-          <article class="seo-decision"><span>01</span><h3>Record each attempt and handle unknown outcomes explicitly</h3><p>A request can time out after submission. Retrying immediately may execute the same task again.</p><p>Stored shot versions, request hashes, attempt records, and audit events in SQLite WAL. When a submission outcome is unknown, the workflow retains the budget reservation and enters recovery or reconciliation.</p><p>Recovery inspects existing attempts before polling, reconciling, or submitting again. An unresolved request keeps its budget reservation.</p></article>
-          <article class="seo-decision"><span>02</span><h3>Check and reserve budgets in one transaction</h3><p>Prompt changes, retries, and rejected media can leave cost reporting behind the actual number of attempts.</p><p>Checked project and episode budgets and reserved funds atomically within a transaction, using integer accounting. Retry counts span versions, and attempts rejected by quality checks retain their simulated costs.</p><p>Concurrent tasks cannot each spend the same remaining budget. Revising a prompt does not reset the accumulated attempt count.</p></article>
-          <article class="seo-decision"><span>03</span><h3>Recheck approvals when media changes</h3><p>Valid media files can still fail content review, and replacing an asset can invalidate an earlier approval.</p><p>Used FFmpeg / ffprobe to check dimensions, duration, audio tracks, black frames, and freezes. Content reviews are bound to the request, file, and acceptance context; changes require a new review.</p><p>Technical checks and content reviews have separate records. Version checks before assembly prevent a new file from inheriting an old file’s approval.</p></article>
-        </div>
-      </section>
-      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">Result</h2><p>Mock-provider scenarios cover unknown submissions, task recovery, budget reservations and invalidated reviews, alongside media checks and edit assembly.</p></section>
-      <section class="seo-section" aria-labelledby="checks-title"><h2 id="checks-title">Validation focus</h2><ul class="seo-checklist"><li>After an interruption, can recovery distinguish submitted tasks, unknown outcomes, and tasks never submitted?</li><li>Do prompt or media changes correctly affect retry limits and review validity?</li><li>Do the files, versions, and approvals used in an edit refer to the same valid attempt?</li></ul></section>
+        <section class="seo-section"><h2>Holding the reservation after a timeout</h2><p>A SQLite database in WAL mode records shot versions, request hashes, attempts and audit events. A submission with an unknown outcome keeps its budget reservation. On recovery, the workflow checks earlier attempts before querying the provider, reconciling a result or submitting again.</p></section>
+        <section class="seo-section"><h2>A new prompt does not reset the retry count</h2><p>Project and episode budget checks and reservations share a transaction, with costs stored as integers. Attempts count across prompt versions, and material rejected during quality checks retains the simulated cost of its generation attempt.</p></section>
+        <section class="seo-section"><h2>Checking the exact asset that goes into the edit</h2><p>FFmpeg and ffprobe check dimensions, duration, audio tracks, black frames and freezes. Content approval is tied to the request, file and review context, so a replacement asset needs a fresh review. I used a simulated provider to exercise timeouts, interruptions and repeat attempts, then checked local media to verify that shot assembly, audio mixing and subtitling used the approved asset versions.</p></section>
+
 
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">Technologies and topics</h2><ul class="seo-tags" aria-label="Technologies and topics"><li>Python</li><li>SQLite WAL</li><li>FFmpeg / ffprobe</li><li>State machines</li><li>Budget reservations</li><li>Task recovery</li></ul></section>

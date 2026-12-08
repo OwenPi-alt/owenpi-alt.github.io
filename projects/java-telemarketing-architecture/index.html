@@ -108,26 +108,15 @@
       <header class="seo-lede">
 
         <h1>电销系统架构改造</h1>
-        <p class="seo-thesis" id="role-title">主导单体向微服务拆分，承担技术方案、核心开发和团队交付，协同产品、测试与运维处理迭代和线上问题。</p>
+        <p class="seo-thesis" id="role-title">我主导了电销系统从单体到微服务的改造，负责技术方案和核心开发，也和产品、测试、运维一起推进发布。改造期间，人工和机器人外呼仍在迭代。</p>
         <p class="seo-meta">奇富科技 · 开发 Leader · 任职 2018.04—2026.03 · 项目周期 2018.04—2026.03</p>
         <p class="project-result is-confirmed" data-result-key="telemarketing"><strong>成果 / 规模：</strong> <span>高峰期坐席规模 1,200+。</span></p>
       </header>
-      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">业务背景</h2><p>人工和机器人外呼持续迭代，原单体系统出现锁竞争、超时和 OOM。我主导服务拆分，开展 JVM、SQL、缓存和冷热数据优化。系统还采用并行坐席标签查询等机制。拆分服务时，需要保留原有业务规则，协调任务调度、配置和发布。</p></section>
-      <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">处理流程</h2>
 
-        <ol class="seo-case-flow"><li><b>01 / 业务受理</b><span>人工与机器人外呼</span></li><li><b>02 / 规则校验</b><span>禁呼、黑名单与限制</span></li><li><b>03 / 服务协作</b><span>业务调用与任务管理</span></li><li><b>04 / 数据支撑</b><span>缓存、查询与冷热分离</span></li></ol>
-      </section>
-      <section class="seo-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">主要设计</h2>
-        <div class="seo-decision-grid">
-          <article class="seo-decision"><span>01</span><h3>拆分服务，保留原有业务规则</h3><p>单体中多类职责相互影响，局部压力容易变成整体运行问题。</p><p>主导单体向微服务拆分，引入 XXL-JOB 与 Apollo 管理任务和配置。系统设有独立外呼校验服务，处理禁呼、黑名单、号码与次数限制。</p><p>外呼校验与业务执行分别维护；服务拆分后的规则、异常返回和限制仍需逐项核对。</p></article>
-          <article class="seo-decision"><span>02</span><h3>并行查询标签，保留部分结果</h3><p>坐席标签依赖多个下游查询，串行等待与单项失败都会影响结果整理。</p><p>标签查询采用有界线程池和 CompletableFuture 并行获取下游结果；单项异常时，继续整理已有信息。</p><p>多个查询可以同时执行，单项失败仍可返回已有信息；线程池容量限制并发规模，下游慢响应仍需检查。</p></article>
-          <article class="seo-decision"><span>03</span><h3>分别处理内存、查询和数据量问题</h3><p>锁竞争、慢查询和内存压力交织，单一参数调整难以覆盖所有问题。</p><p>围绕并发访问调整 JVM 参数，优化 SQL 索引与 Redis 缓存，并进行冷热数据分离，分别处理运行时、查询和数据规模问题。</p><p>JVM、索引、缓存和数据拆分各有作用位置，需要在相近负载下分别观察，不能只凭一次响应变快判断整体效果。</p></article>
-        </div>
-      </section>
-      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">实现结果</h2><p>完成服务拆分及任务、配置接入，并开展 JVM、SQL、缓存和冷热数据优化。</p></section>
-      <section class="seo-section" aria-labelledby="checks-title"><h2 id="checks-title">验证关注点</h2><ul class="seo-checklist"><li>服务拆分前后的规则、异常返回和业务限制是否保持一致？</li><li>下游慢响应或单项失败时，线程资源与部分结果处理是否符合预期？</li><li>JVM、SQL、缓存和冷热分离的调整，是否在可比较负载下验证？</li></ul></section>
+        <section class="seo-section"><h2>先把外呼规则拆出来</h2><p>一次外呼能不能拨出，要看禁呼规则、黑名单、号码和次数限制。拆分后，这些判断集中在外呼校验服务。任务调度交给 XXL-JOB，配置用 Apollo 管理。</p></section>
+        <section class="seo-section"><h2>一个标签查询失败，其余结果仍然可用</h2><p>坐席标签来自多个下游服务。系统用 CompletableFuture 并行查询，有界线程池控制同时发出的任务数。某一项报错时，仍整理其他已经返回的标签。</p></section>
+        <section class="seo-section"><h2>锁竞争、超时和 OOM 分开排查</h2><p>原单体里这几类问题会同时出现。我参与调整 JVM 参数、优化 SQL 索引和 Redis 缓存，并做了冷热数据分离。看效果时要区分是查询变快、进入 JVM 的数据变少，还是下游响应恢复。</p></section>
+
 
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">技术与主题</h2><ul class="seo-tags" aria-label="技术与主题"><li>Java / Dubbo</li><li>微服务</li><li>CompletableFuture</li><li>JVM</li><li>MySQL / Redis</li><li>XXL-JOB / Apollo</li></ul></section>

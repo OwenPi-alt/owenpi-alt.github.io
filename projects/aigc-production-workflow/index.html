@@ -20,14 +20,14 @@
   <meta property="og:title" content="AIGC 内容生产工作流：任务恢复、预算与媒体质检｜王子">
   <meta property="og:description" content="AIGC 内容生产工作流：用 Python、SQLite WAL 和 FFmpeg 管理镜头任务、预算与素材版本，通过模拟供应商检查超时恢复，并核对媒体质检、审核记录和剪辑结果。">
   <meta property="og:url" content="https://owenpi-alt.github.io/projects/aigc-production-workflow/">
-  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-aigc.png?v=b13134d8ca44">
+  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-aigc.png?v=b6430a8e7558">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AIGC 内容生产工作流">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AIGC 内容生产工作流：任务恢复、预算与媒体质检｜王子">
   <meta name="twitter:description" content="AIGC 内容生产工作流：用 Python、SQLite WAL 和 FFmpeg 管理镜头任务、预算与素材版本，通过模拟供应商检查超时恢复，并核对媒体质检、审核记录和剪辑结果。">
-  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-aigc.png?v=b13134d8ca44">
+  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-aigc.png?v=b6430a8e7558">
   <meta name="twitter:image:alt" content="AIGC 内容生产工作流">
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="stylesheet" href="../../styles.css?v=9fdc5794d01e">
@@ -47,7 +47,7 @@
       "inLanguage": "zh-CN",
       "image": {
         "@type": "ImageObject",
-        "url": "https://owenpi-alt.github.io/assets/og-aigc.png?v=b13134d8ca44",
+        "url": "https://owenpi-alt.github.io/assets/og-aigc.png?v=b6430a8e7558",
         "width": 1200,
         "height": 630
       },
@@ -108,26 +108,15 @@
       <header class="seo-lede">
 
         <h1>AIGC 内容生产工作流</h1>
-        <p class="seo-thesis" id="role-title">与 AI 协作开发任务台账、恢复逻辑、预算记账和媒体质检，并检查剪辑素材、版本与审核记录的一致性。</p>
-        <p class="seo-meta">AIGC 工作流 · Python / SQLite / FFmpeg</p>
+        <p class="seo-thesis" id="role-title">我与 AI 协作开发了镜头任务台账、预算记账和媒体检查流程。一个棘手的情况是生成请求已经发出，程序却先超时了：重新提交之前，得先弄清上一次尝试的结果。</p>
+        <p class="seo-meta">个人技术实践 · 与 AI 协作开发</p>
 
       </header>
-      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">业务背景</h2><p>内容生产包含多轮生成、重试、审核和剪辑。使用 SQLite WAL 管理镜头任务、预算与素材版本，通过模拟供应商构造超时、中断和重复尝试，检查任务恢复与记账；用本地媒体核对审核记录和剪辑结果。</p></section>
-      <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">处理流程</h2>
 
-        <ol class="seo-case-flow"><li><b>01 / 镜头台账</b><span>版本、请求与预算</span></li><li><b>02 / 模拟执行</b><span>提交、查询与恢复</span></li><li><b>03 / 质检审核</b><span>技术检查与版本绑定</span></li><li><b>04 / 剪辑组装</b><span>拼接、混音与字幕</span></li></ol>
-      </section>
-      <section class="seo-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">主要设计</h2>
-        <div class="seo-decision-grid">
-          <article class="seo-decision"><span>01</span><h3>保存尝试记录，单独处理未知结果</h3><p>请求超时可能发生在提交之后，直接重试会让同一任务再次执行。</p><p>以 SQLite WAL 保存镜头版本、请求哈希、尝试记录和审计事件；提交结果未知时保留预算预占，进入恢复或对账状态。</p><p>恢复时先查看已有尝试，再决定查询、对账或重新提交；结果未知的请求继续占用预算。</p></article>
-          <article class="seo-decision"><span>02</span><h3>预算检查与预占放在同一事务</h3><p>反复改提示词、重试和淘汰素材，容易让费用统计落后于实际尝试。</p><p>在事务中检查项目与单集预算并原子预占，以整数记账；重试次数跨版本累计，质检淘汰的任务仍保留模拟费用。</p><p>并发任务不能各自重复使用同一份剩余预算；修改提示词也不会重置累计尝试次数。</p></article>
-          <article class="seo-decision"><span>03</span><h3>素材变化后，重新检查审核记录</h3><p>媒体格式正常，不代表内容通过审核；更换素材后旧结论可能失效。</p><p>通过 FFmpeg / ffprobe 检查尺寸、时长、音轨、黑帧和冻结；内容审核绑定请求、文件及验收上下文，变化后要求重新审核。</p><p>技术检测与内容审核分别记录，剪辑前核对素材版本，防止新文件沿用旧文件的审核结论。</p></article>
-        </div>
-      </section>
-      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">实现结果</h2><p>通过模拟供应商检查提交结果未知、任务恢复、预算预占和审核失效处理，并完成媒体质检与剪辑验证。</p></section>
-      <section class="seo-section" aria-labelledby="checks-title"><h2 id="checks-title">验证关注点</h2><ul class="seo-checklist"><li>中断后恢复任务，能否识别已提交、结果未知与尚未提交的状态？</li><li>修改提示词或替换素材，是否会正确影响重试上限和审核有效性？</li><li>剪辑使用的文件、版本与审核记录，是否指向同一次有效尝试？</li></ul></section>
+        <section class="seo-section"><h2>超时后，预算还留给原任务</h2><p>SQLite WAL 保存镜头版本、请求哈希、每次尝试和审计事件。提交结果未知时保留预算预占；恢复后先查已有记录，再决定查询供应商、核对结果或重提。</p></section>
+        <section class="seo-section"><h2>改了提示词，重试次数也要接着算</h2><p>项目和单集预算在同一事务中检查并预占，金额按整数记录。修改提示词后仍累计此前的尝试；即使素材在质检中被淘汰，该次尝试的模拟费用也保留。</p></section>
+        <section class="seo-section"><h2>进剪辑前，检查的是哪一版素材</h2><p>FFmpeg / ffprobe 检查尺寸、时长、音轨、黑帧和冻结。内容审核绑定请求、文件和验收上下文，换了素材就要重新审核。我用模拟供应商检查超时、中断和重复尝试，再用本地媒体验证：拼接镜头、混音和加字幕时，用到的文件是否和审核过的版本一致。</p></section>
+
 
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">技术与主题</h2><ul class="seo-tags" aria-label="技术与主题"><li>Python</li><li>SQLite WAL</li><li>FFmpeg / ffprobe</li><li>状态机</li><li>预算预占</li><li>任务恢复</li></ul></section>

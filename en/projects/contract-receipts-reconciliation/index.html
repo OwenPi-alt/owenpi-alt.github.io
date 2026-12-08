@@ -108,26 +108,15 @@
       <header class="seo-lede">
 
         <h1>Contract Receipts and Reconciliation</h1>
-        <p class="seo-thesis" id="role-title">I was the sole developer of the contract receipts and reconciliation system.</p>
+        <p class="seo-thesis" id="role-title">I independently built the contract receipts and reconciliation system. An XXL-JOB task imports bank and Alipay transactions. For each receipt, finance needs to identify the contract and split the payment between the deposit and the order.</p>
         <p class="seo-meta">Sole developer · Accounts receivable and reconciliation</p>
 
       </header>
-      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">Project context</h2><p>A contract can be paid in instalments, and a single receipt can cover both a deposit and an order. Applying cash requires checking which entity received it, how much is outstanding and how a later refund changes the balance.</p></section>
-      <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">Workflow</h2>
 
-        <ol class="seo-case-flow"><li><b>01 / Import transactions</b><span>Bank and Alipay</span></li><li><b>02 / Match contract</b><span>Check the payee</span></li><li><b>03 / Allocate receipt</b><span>Deposit and order payment</span></li><li><b>04 / Check evidence</b><span>Compare receipt references</span></li></ol>
-      </section>
-      <section class="seo-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">Design decisions</h2>
-        <div class="seo-decision-grid">
-          <article class="seo-decision"><span>01</span><h3>Matching cash to the right contract</h3><p>A payment can include a deposit and an order payment, and the payee may differ from the company on the contract.</p><p>Check the legal entity and recalculate the allocation against the outstanding balance before accepting the match. Reject amounts above that balance.</p><p>The transaction retains both amounts so finance can review the allocation.</p></article>
-          <article class="seo-decision"><span>02</span><h3>Keeping the contract balance in step with refunds</h3><p>When a confirmed receipt is refunded, the balance on the contract has to change too.</p><p>Check the previous and new transaction states. When a confirmed receipt moves to refunded, reverse its contribution to the amount received and recalculate the contract status.</p><p>Finance sees the revised balance and can check it against the transaction status.</p></article>
-          <article class="seo-decision"><span>03</span><h3>Checking the supporting receipt</h3><p>An uploaded receipt needs a reference that can be checked against the bank transaction.</p><p>Extract the reference with OCR, compare it with the transaction reference and store the reading and comparison flag.</p><p>Reviewers can trace the reading back to the original receipt.</p></article>
-        </div>
-      </section>
-      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">Result</h2><p>Finance can see which receipts make up a contract balance, how each was allocated and what changed after a refund. Discrepancies can be checked against individual transactions and receipts.</p></section>
-      <section class="seo-section" aria-labelledby="checks-title"><h2 id="checks-title">Validation focus</h2><ul class="seo-checklist"><li>Does the payee match the contracting entity?</li><li>Does the allocation exceed the outstanding balance?</li><li>Does the receipt reference match the transaction?</li></ul></section>
+        <section class="seo-section"><h2>Checking the balance when a receipt is applied</h2><p>A contract can be paid in instalments. When a receipt is matched, the system checks the payee against the contracting entity and recalculates the allocation against the outstanding receivable. It rejects an amount above that balance. For an accepted match, the transaction retains both the deposit and order amounts.</p></section>
+        <section class="seo-section"><h2>Reversing a confirmed receipt</h2><p>The previous transaction state determines whether the contract total needs adjusting. When a confirmed receipt is marked refunded, the system reverses that amount and updates the contract status.</p></section>
+        <section class="seo-section"><h2>Tracing the supporting receipt</h2><p>OCR reads the reference on the uploaded receipt and compares it with the transaction reference. Both the extracted value and the match flag are retained, so finance can check a discrepancy against the original document.</p></section>
+
 
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">Technologies and topics</h2><ul class="seo-tags" aria-label="Technologies and topics"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>XXL-JOB</li><li>OCR</li></ul></section>

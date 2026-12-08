@@ -108,27 +108,15 @@
       <header class="seo-lede">
 
         <h1>集团营销触达平台</h1>
-        <p class="seo-thesis" id="role-title">负责平台架构与核心开发，主导规则引擎开发，对接第三方消息服务并处理渠道接入和推送问题。</p>
+        <p class="seo-thesis" id="role-title">我负责集团营销触达平台的架构与核心开发，主导规则引擎，并对接第三方消息服务。平台处理 IVR、短信、Push 和机器人触达，也给财务生成渠道账单。</p>
         <p class="seo-meta">奇富科技 · 架构与核心开发 · 任职 2018.04—2026.03 · 项目周期 2020.05—2024.07</p>
         <p class="project-result is-confirmed" data-result-key="messaging"><strong>成果 / 规模：</strong> <span>日均触达量级约 300 万—500 万；大促期间日触达量级约 3,000 万—5,000 万。</span></p>
       </header>
-      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">业务背景</h2><p>集团业务通过 IVR、短信、Push 和机器人触达用户。请求可能集中到达，各渠道的配额和处理速度却不同。我负责平台架构与核心开发，重点处理异步请求、规则组合和供应商接入。</p></section>
-      <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">处理流程</h2>
 
-        <ol class="seo-case-flow"><li><b>01 / 请求承接</b><span>Kafka 异步处理</span></li><li><b>02 / 规则组织</b><span>过滤、限流与校验</span></li><li><b>03 / 渠道策略</b><span>渠道类别与供应商选择</span></li><li><b>04 / 发送处理</b><span>渠道接入与异常处理</span></li></ol>
-      </section>
-      <section class="seo-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">主要设计</h2>
-        <div class="seo-decision-grid">
-          <article class="seo-decision"><span>01</span><h3>Kafka 缓冲集中到达的请求</h3><p>请求可能集中到达，而下游渠道有自己的处理节奏和接入限制。</p><p>使用 Kafka 异步处理触达请求，将业务请求的受理与下游执行分开组织，缓解集中流量对后续链路的冲击。</p><p>请求受理与渠道发送可以按各自速度处理；队列只能暂存速度差，仍需结合积压和渠道配额检查消费能力。</p></article>
-          <article class="seo-decision"><span>02</span><h3>用责任链组合校验规则</h3><p>黑名单、流量限制、号码获取和模板要求混在一起，会让规则变化难以管理。</p><p>主导规则引擎开发，用责任链组织黑名单过滤、流量限流、手机号获取、批次拆分和模板校验，按业务场景组合处理职责。</p><p>业务场景可选择需要的规则；调整组合时仍需检查先后顺序，以及号码获取、拆批和模板校验的数据依赖。</p></article>
-          <article class="seo-decision"><span>03</span><h3>在渠道层处理供应商选择</h3><p>不同渠道与短信供应商涉及运营商、权重、额度和不可用通道等差异。</p><p>按渠道类别解析输入并通过渠道策略分发；短信供应商选择考虑运营商、权重和发送配额，无可用通道时进入配置对应的异常处理。</p><p>上层按渠道提交请求，运营商匹配、供应商权重和配额检查留在渠道实现中处理。</p></article>
-          <article class="seo-decision"><span>04</span><h3>按账期重算触达费用</h3><p>财务需要按账期核对明细和部门费用。</p><p>XXL-JOB 按时间段发起计费，分别汇总短信、IVR 等渠道费用并生成部门账单。月度重算会先清理对应区间的明细和汇总，再重新计算；任务异常留有标记，供重试任务处理。</p><p>出现异常时，可以针对相应时间段重新计算。</p></article>
-        </div>
-      </section>
-      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">实现结果</h2><p>实现 Kafka 异步请求处理、责任链规则引擎和多渠道接入，短信分发按运营商、权重与配额选择供应商。</p></section>
-      <section class="seo-section" aria-labelledby="checks-title"><h2 id="checks-title">验证关注点</h2><ul class="seo-checklist"><li>集中请求进入后，队列积压、消费速度与渠道配额是否能够对应检查？</li><li>规则组合改变时，过滤、批次拆分和模板校验是否保持预期语义？</li><li>供应商额度不足或无可用通道时，是否进入明确的异常处理路径？</li></ul></section>
+        <section class="seo-section"><h2>流量进了 Kafka，仍然要看渠道额度</h2><p>业务请求先进入 Kafka，渠道侧按自己的速度消费。排查延迟时，除了看积压，还要看限流、渠道额度和下游处理速度。</p></section>
+        <section class="seo-section"><h2>先过业务规则，再选供应商</h2><p>我用责任链组合黑名单过滤、限流、取手机号、拆批和模板校验。以短信为例，分发还要看运营商、供应商权重和剩余额度；没有可用通道时，按配置进入异常处理。</p></section>
+        <section class="seo-section"><h2>按账期重算渠道费用</h2><p>XXL-JOB 按时间段计算短信、IVR 等渠道费用，汇总到部门账单。月度重算先清理该区间的旧明细和汇总，再重新计算。任务异常会留下标记，重试任务据此处理。</p></section>
+
 
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">技术与主题</h2><ul class="seo-tags" aria-label="技术与主题"><li>Java</li><li>Kafka</li><li>责任链</li><li>渠道策略</li><li>异步处理</li><li>多供应商接入</li></ul></section>

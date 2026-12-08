@@ -108,26 +108,15 @@
       <header class="seo-lede">
 
         <h1>Restaurant Orders &amp; Payments</h1>
-        <p class="seo-thesis" id="role-title">Responsible for architecture setup and core development of Yunxiaoer and Yunzhanggui. Led the order module, developed the payment gateway, and contributed to the risk-control module.</p>
+        <p class="seo-thesis" id="role-title">At Baiweiyun, I was responsible for architecture and core development on Yun Xiao Er and Yun Zhang Gui. I led the order module, built the payment gateway and contributed to risk controls. For the restaurant, the next question after an order was accepted was whether its printer and staff had received it.</p>
         <p class="seo-meta">Baiweiyun (百味云) · Senior Software Engineer / Technical Team Lead · 2016.10 — 2018.04</p>
         <p class="project-result is-confirmed" data-result-key="commerce"><strong>Results / scale:</strong> <span>Average daily orders: 3,000+.</span></p>
       </header>
-      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">Project context</h2><p>Yunxiaoer and Yunzhanggui handled restaurant orders, payments, and store notifications. After an order was processed, store printers and staff still needed to be notified. Disconnections and missing acknowledgments required a decision about retries. I was responsible for architecture setup and core development; this case focuses on orders, payments, and notification handling.</p></section>
-      <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">Workflow</h2>
 
-        <ol class="seo-case-flow"><li><b>01 / Business entry</b><span>Orders and store operations</span></li><li><b>02 / Order service</b><span>Core business workflow</span></li><li><b>03 / Payment integration</b><span>Payment gateway connections</span></li><li><b>04 / Device notification</b><span>Persistent connections, push, and acknowledgments</span></li></ol>
-      </section>
-      <section class="seo-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">Design decisions</h2>
-        <div class="seo-decision-grid">
-          <article class="seo-decision"><span>01</span><h3>Separate order workflows from payment integration</h3><p>Orders, payments, and risk controls were closely connected. Mixing their responsibilities would make changes and integration work harder to contain.</p><p>Used the order module to coordinate the core workflow, developed the payment gateway, and worked with the risk-control module, keeping business orchestration distinct from external channel integration.</p><p>Order changes and payment integrations have separate implementation points. Integration checks can examine business state and channel responses independently.</p></article>
-          <article class="seo-decision"><span>02</span><h3>Use persistent connections first, with push as a fallback</h3><p>Completing an order did not establish whether the store or its staff had received the notification.</p><p>The notification path consumes new-order messages through RabbitMQ, prioritizes Netty persistent connections, and uses JPush as a fallback for store printing and staff notifications.</p><p>Persistent connections provide the immediate path and push provides a fallback. Both still need application acknowledgments to establish delivery.</p></article>
-          <article class="seo-decision"><span>03</span><h3>Retry unconfirmed notifications with duplicate controls</h3><p>Network changes and device availability could leave notifications unconfirmed, while retries from multiple nodes could create duplicates.</p><p>The notification path uses application acknowledgments to trigger limited retries for unconfirmed orders, with Redis counters restricting repeated JPush notifications across nodes.</p><p>Missing acknowledgments can trigger limited retries, while Redis counters restrict repeated push attempts across nodes. Sending a notification still does not establish that printing finished.</p></article>
-        </div>
-      </section>
-      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">Result</h2><p>Combined a persistent-connection-first notification path with push fallback, application acknowledgments, and Redis counters for unconfirmed orders.</p></section>
-      <section class="seo-section" aria-labelledby="checks-title"><h2 id="checks-title">Validation focus</h2><ul class="seo-checklist"><li>Are successful order processing and confirmed device delivery represented as distinct states?</li><li>Are retry limits and stopping conditions explicit when a device disconnects or an acknowledgment is missing?</li><li>Are duplicate notifications controlled when multiple nodes process the same event?</li></ul></section>
+        <section class="seo-section"><h2>Order state and payment integration</h2><p>The order module manages the restaurant workflow. The gateway handles external payment channels. During integration, we could inspect the order state and channel response separately and bring in the risk-control module when needed.</p></section>
+        <section class="seo-section"><h2>Notifying a disconnected terminal</h2><p>The notification service consumes new orders from RabbitMQ. It uses a Netty connection first and JPush as a fallback to notify store printers and restaurant staff. Sending the message does not confirm that a terminal received it.</p></section>
+        <section class="seo-section"><h2>Retrying an unacknowledged order</h2><p>Application acknowledgements identify outstanding notifications. Retries are bounded, and a Redis counter limits duplicate pushes across nodes. An acknowledgement tells us about notification delivery, not whether a printer finished the job.</p></section>
+
 
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">Technologies and topics</h2><ul class="seo-tags" aria-label="Technologies and topics"><li>Business architecture</li><li>Orders / Payments</li><li>RabbitMQ</li><li>Netty</li><li>Redis</li><li>JPush</li></ul></section>
