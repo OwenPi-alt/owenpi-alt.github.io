@@ -85,7 +85,7 @@
       h3 { font-size: 9pt; }
       .job time, .date, .project .meta { font-size: 7.5pt; }
       .job p, .project p { font-size: 8.5pt; line-height: 1.45; color: #222; }
-      .projects { grid-template-columns: 1fr; gap: 7px; }
+      .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
       .project .meta { margin: 2px 0 4px; }
       a { text-decoration: none; }
     }
@@ -191,6 +191,7 @@
           <p class="meta">Qifu Technology · Architecture &amp; core development · 2020.05 — 2024.07</p>
           <p>Used Kafka for asynchronous outreach. Led development of the rules engine for blocklists, rate limits and template checks across IVR, SMS, push and bot channels. During major promotions, daily outreach volume reached about 30–50 million. The billing module generates line items and department totals by billing period, with monthly recalculation and retries for failed batches.</p>
         </article>
+        <article class="project"><h3><a href="./projects/wecom-scrm-workbench/">WeCom SCRM · Multi-account workspace</a></h3><p class="meta">Qifu Technology · Platform architecture and core development · May 2021–Mar 2026</p><p>Around 50 agents handled conversations across multiple WeCom accounts. The platform tracked ownership by corpId, agent bindings and sign-in callbacks. The chat integration supplied conversation history. XXL-JOB synchronized contact IDs. The platform handled RPA contact feedback and cash gift claim links.</p></article>
         <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">Contract Receipts and Reconciliation</a></h3><p class="meta">Sole developer · Accounts receivable and reconciliation</p><p>I independently built the contract receipts and reconciliation system. Receipts are checked against the payee and outstanding balance, then split between deposits and order payments. Refunding a confirmed receipt adjusts the contract balance. OCR extracts the receipt reference for comparison with the transaction.</p></article>
         <article class="project">
           <h3><a href="./projects/ai-customer-service-rag/">AI customer service &amp; knowledge retrieval</a></h3>

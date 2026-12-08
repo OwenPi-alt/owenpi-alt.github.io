@@ -84,6 +84,64 @@ window.PORTFOLIO_CASE_STUDIES = {
     responsibility: 'Developed with AI assistance: task scheduling and recovery, budget accounting, media checks, approval records and edit validation.',
     tags: ['Python', 'SQLite WAL', 'FFmpeg / ffprobe', 'State machines', 'Budget reservations', 'Task recovery']
   },
+  scrm: {
+    "title": "WeCom SCRM · Multi-account workspace",
+    "meta": "Qifu Technology · Platform architecture and core development · May 2021–Mar 2026",
+    "resultScale": "Approximately 50 agents.",
+    "thesis": "One inbox for agents, with enterprise ownership and sign-in state tracked per account.",
+    "context": "Agents handle customers across multiple WeCom accounts in one workspace. Java services manage account bindings, look up customer assignments by enterprise, and query conversation history through the chat integration.",
+    "flow": [
+      {
+        "name": "Account binding",
+        "detail": "Associate accounts with an agent"
+      },
+      {
+        "name": "Account sign-in",
+        "detail": "Update status from callbacks"
+      },
+      {
+        "name": "Shared inbox",
+        "detail": "Query conversation history"
+      },
+      {
+        "name": "Contact sync",
+        "detail": "Synchronize external contact IDs"
+      }
+    ],
+    "decisions": [
+      {
+        "title": "Account ownership and status",
+        "problem": "Agents need to see which accounts they can use across enterprises.",
+        "choice": "Track enterprise ownership by corpId and maintain primary and linked accounts. Sign-in callbacks map the messaging account to its WeCom identity.",
+        "benefit": "The workspace can look up accounts by enterprise and show their sign-in state."
+      },
+      {
+        "title": "Adding and synchronizing contacts",
+        "problem": "Contact events and contact IDs need to reach other services.",
+        "choice": "Notify the RPA service of contact additions and schedule external contact ID synchronization with XXL-JOB.",
+        "benefit": "A contact event and an ID synchronization job can be investigated separately."
+      },
+      {
+        "title": "Generating a cash gift claim link",
+        "problem": "Agents need a claim link for the customer they are assisting.",
+        "choice": "Look up the customer within the enterprise, read the cash gift campaign configuration, and build the outgoing message with a short claim link.",
+        "benefit": "The agent receives a claim link for the selected customer and campaign."
+      }
+    ],
+    "checks": [
+      "Does the account belong to the enterprise making the query?",
+      "Does the sign-in callback identify the correct messaging and WeCom accounts?"
+    ],
+    "outcome": "Agents can handle conversations for multiple WeCom accounts and use contact requests and cash gifts in their customer workflow.",
+    "responsibility": "Responsible for the architecture and core development of the multi-account WeCom SCRM platform.",
+    "tags": [
+      "Java",
+      "Spring Boot",
+      "XXL-JOB",
+      "Apollo",
+      "RPA"
+    ]
+  },
   finance: {
     "title": "Contract Receipts and Reconciliation",
     "meta": "Sole developer · Accounts receivable and reconciliation",

@@ -47,6 +47,12 @@
       "title": "Contract Receipts and Reconciliation | Wang Zi",
       "description": "Bank and Alipay receipts are matched to contracts and split between deposits and order payments. Finance can trace a contract balance back to the original transaction and its receipt.",
       "image": "assets/og-en-finance.png"
+    },
+    "scrm": {
+      "slug": "wecom-scrm-workbench",
+      "title": "WeCom SCRM · Multi-account workspace | Wang Zi",
+      "description": "Agents handle customers across multiple WeCom accounts in one workspace. Java services manage account bindings, look up customer assignments by enterprise, and query conversation history through the chat integration.",
+      "image": "assets/og-en-scrm.png"
     }
   }
 }

@@ -47,6 +47,12 @@
       "title": "业财系统 · 合同收款与回单核对｜王子",
       "description": "银行和支付宝流水按合同认领，一笔到账可以拆成押金和订单款。财务可从合同查回原始流水，核对回单编号和已收金额。",
       "image": "assets/og-finance.png"
+    },
+    "scrm": {
+      "slug": "wecom-scrm-workbench",
+      "title": "企业微信 SCRM · 多账号聚合平台｜王子",
+      "description": "坐席在同一工作台接待多个企微账号的客户。Java 服务维护账号绑定，按企业查询客户跟进关系，并对接聚合聊天服务查询会话记录。",
+      "image": "assets/og-scrm.png"
     }
   }
 }
