@@ -50,8 +50,8 @@
     },
     "scrm": {
       "slug": "wecom-scrm-workbench",
-      "title": "WeCom SCRM · Multi-account workspace | Wang Zi",
-      "description": "Agents handle customers across multiple WeCom accounts in one workspace. Java services manage account bindings, look up customer assignments by enterprise, and query conversation history through the chat integration.",
+      "title": "360 Zhikexing · WeCom SCRM Platform | Wang Zi",
+      "description": "Led backend development from the ground up. A shared desktop inbox kept each enterprise’s data separate, exchanged messages through a WeCom gateway and connected customer and loan order data across TMK, ICS and CRM. About 50 agents managed 300–500 WeCom accounts.",
       "image": "assets/og-en-scrm.png"
     }
   }

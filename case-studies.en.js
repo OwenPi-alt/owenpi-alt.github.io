@@ -85,61 +85,68 @@ window.PORTFOLIO_CASE_STUDIES = {
     tags: ['Python', 'SQLite WAL', 'FFmpeg / ffprobe', 'State machines', 'Budget reservations', 'Task recovery']
   },
   scrm: {
-    "title": "WeCom SCRM · Multi-account workspace",
+    "title": "360 Zhikexing · WeCom SCRM Platform",
     "meta": "Qifu Technology · Platform architecture and core development · May 2021–Mar 2026",
-    "resultScale": "Approximately 50 agents.",
-    "thesis": "One inbox for agents, with enterprise ownership and sign-in state tracked per account.",
-    "context": "Agents handle customers across multiple WeCom accounts in one workspace. Java services manage account bindings, look up customer assignments by enterprise, and query conversation history through the chat integration.",
+    "resultScale": "About 50 agents managed 300–500 WeCom accounts.",
+    "thesis": "Built the backend for a shared WeCom workspace used by telesales and customer engagement teams to serve loan customers.",
+    "context": "Agents signed in to WeCom accounts through a shared desktop inbox. The management backend used Dubbo and a WeCom gateway for messaging. Integrations with telesales (TMK), intelligent customer service (ICS) and CRM connected customer and loan order data.",
     "flow": [
       {
-        "name": "Account binding",
-        "detail": "Associate accounts with an agent"
-      },
-      {
-        "name": "Account sign-in",
-        "detail": "Update status from callbacks"
+        "name": "Agent sign-in",
+        "detail": "Accounts by enterprise"
       },
       {
         "name": "Shared inbox",
-        "detail": "Query conversation history"
+        "detail": "Dubbo backend"
       },
       {
-        "name": "Contact sync",
-        "detail": "Synchronize external contact IDs"
+        "name": "Messaging",
+        "detail": "WeCom gateway"
+      },
+      {
+        "name": "Business systems",
+        "detail": "TMK / ICS / CRM"
       }
     ],
     "decisions": [
       {
-        "title": "Account ownership and status",
-        "problem": "Agents need to see which accounts they can use across enterprises.",
-        "choice": "Track enterprise ownership by corpId and maintain primary and linked accounts. Sign-in callbacks map the messaging account to its WeCom identity.",
-        "benefit": "The workspace can look up accounts by enterprise and show their sign-in state."
+        "title": "Tenant isolation",
+        "problem": "Account queries, cached entries and concurrent operations had to stay within the right enterprise.",
+        "choice": "Used corp_id for tenant context and prefixed cache keys and distributed locks with the tenant identifier.",
+        "benefit": "Each enterprise had its own account, cache and lock scope."
       },
       {
-        "title": "Adding and synchronizing contacts",
-        "problem": "Contact events and contact IDs need to reach other services.",
-        "choice": "Notify the RPA service of contact additions and schedule external contact ID synchronization with XXL-JOB.",
-        "benefit": "A contact event and an ID synchronization job can be investigated separately."
+        "title": "One inbox for multiple accounts",
+        "problem": "Agents needed access to their assigned accounts and the conversations associated with each.",
+        "choice": "Handled account sign-in, agent assignment and chat synchronization. The management backend connected to the WeCom gateway through Dubbo.",
+        "benefit": "Agents could send and receive customer messages across accounts from the desktop inbox."
       },
       {
-        "title": "Generating a cash gift claim link",
-        "problem": "Agents need a claim link for the customer they are assisting.",
-        "choice": "Look up the customer within the enterprise, read the cash gift campaign configuration, and build the outgoing message with a short claim link.",
-        "benefit": "The agent receives a claim link for the selected customer and campaign."
+        "title": "Contact requests and Moments",
+        "problem": "Operators needed to add customers, publish posts and track whether tasks had run.",
+        "choice": "Supported both DLL and RPA channels for contact requests. RPA managed account state, dispatched tasks, collected results and automated Moments publishing.",
+        "benefit": "Operators could schedule work and review feedback instead of repeating each action account by account."
+      },
+      {
+        "title": "Campaign rewards",
+        "problem": "Campaigns used coupons and cash gifts, and staff needed a record of what had been issued.",
+        "choice": "Integrated a third-party rewards service to configure and issue coupons and cash gifts and query issuance records.",
+        "benefit": "Operations staff could configure rewards for a campaign and look up its issuance history."
       }
     ],
     "checks": [
       "Does the account belong to the enterprise making the query?",
       "Does the sign-in callback identify the correct messaging and WeCom accounts?"
     ],
-    "outcome": "Agents can handle conversations for multiple WeCom accounts and use contact requests and cash gifts in their customer workflow.",
-    "responsibility": "Responsible for the architecture and core development of the multi-account WeCom SCRM platform.",
+    "outcome": "The workspace supported bulk Moments publishing, customer tags, customer transfers and reassignment, bulk group creation, conversation quality reviews and acquisition reporting.",
+    "responsibility": "Led backend development from the ground up, with responsibility for platform architecture and core services: tenant isolation, the shared inbox, DLL and RPA contact requests, and third-party rewards integration.",
     "tags": [
       "Java",
-      "Spring Boot",
+      "Dubbo",
       "XXL-JOB",
       "Apollo",
-      "RPA"
+      "RPA",
+      "Multi-tenancy"
     ]
   },
   finance: {
