@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="../../styles.css?v=9fdc5794d01e">
   <link rel="stylesheet" href="../../seo-pages.css?v=73f137b2ef8d">
   <link rel="stylesheet" href="../../bilingual.css?v=280c2246b661">
-  <link rel="stylesheet" href="../../workbench.css?v=b13b42becdb2">
+  <link rel="stylesheet" href="../../workbench.css?v=3d3ae3e5fa7a">
   <script src="../../language-preference.js?v=78333f505651" defer></script>
   <script src="../../email-protection.js?v=219efb1e70f8" defer></script>
   <script type="application/ld+json">{
@@ -106,33 +106,33 @@
     <nav class="seo-breadcrumbs" aria-label="面包屑导航"><a href="../../zh/">首页</a><span aria-hidden="true">/</span><a href="../">项目案例</a><span aria-hidden="true">/</span><span aria-current="page">电销系统架构改造</span></nav>
     <article class="seo-article">
       <header class="seo-lede">
-        <p class="seo-kicker">CASE 01 / ENGINEERING IN DETAIL</p>
+
         <h1>电销系统架构改造</h1>
-        <p class="seo-thesis">在拆分单体的同时，处理锁竞争、超时和 OOM。</p>
+        <p class="seo-thesis" id="role-title">主导单体向微服务拆分，承担技术方案、核心开发和团队交付，协同产品、测试与运维处理迭代和线上问题。</p>
         <p class="seo-meta">奇富科技 · 开发 Leader · 任职 2018.04—2026.03 · 项目周期 2018.04—2026.03</p>
         <p class="project-result is-confirmed" data-result-key="telemarketing"><strong>成果 / 规模：</strong> <span>高峰期坐席规模 1,200+。</span></p>
       </header>
-      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">问题与约束</h2><p>人工和机器人外呼持续迭代，原单体系统出现锁竞争、超时和 OOM。我主导服务拆分，开展 JVM、SQL、缓存和冷热数据优化。系统还采用并行坐席标签查询等机制。拆分服务时，需要保留原有业务规则，协调任务调度、配置和发布。</p></section>
+      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">业务背景</h2><p>人工和机器人外呼持续迭代，原单体系统出现锁竞争、超时和 OOM。我主导服务拆分，开展 JVM、SQL、缓存和冷热数据优化。系统还采用并行坐席标签查询等机制。拆分服务时，需要保留原有业务规则，协调任务调度、配置和发布。</p></section>
       <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">核心链路简化示意</h2>
-        <p>以下图示为技术思路的简化表达。</p>
+        <h2 id="flow-title">处理流程</h2>
+
         <ol class="seo-case-flow"><li><b>01 / 业务受理</b><span>人工与机器人外呼</span></li><li><b>02 / 规则校验</b><span>禁呼、黑名单与限制</span></li><li><b>03 / 服务协作</b><span>业务调用与任务管理</span></li><li><b>04 / 数据支撑</b><span>缓存、查询与冷热分离</span></li></ol>
       </section>
       <section class="seo-section" aria-labelledby="decisions-title">
         <h2 id="decisions-title">架构取舍与实现</h2>
         <div class="seo-decision-grid">
-          <article class="seo-decision"><span>01</span><h3>拆分服务，保留原有业务规则</h3><p><strong>难点</strong>单体中多类职责相互影响，局部压力容易变成整体运行问题。</p><p><strong>方案</strong>主导单体向微服务拆分，引入 XXL-JOB 与 Apollo 管理任务和配置。系统设有独立外呼校验服务，处理禁呼、黑名单、号码与次数限制。</p><p><strong>考虑</strong>外呼校验与业务执行分别维护；服务拆分后的规则、异常返回和限制仍需逐项核对。</p></article>
-          <article class="seo-decision"><span>02</span><h3>并行查询标签，保留部分结果</h3><p><strong>难点</strong>坐席标签依赖多个下游查询，串行等待与单项失败都会影响结果整理。</p><p><strong>方案</strong>标签查询采用有界线程池和 CompletableFuture 并行获取下游结果；单项异常时，继续整理已有信息。</p><p><strong>考虑</strong>多个查询可以同时执行，单项失败仍可返回已有信息；线程池容量限制并发规模，下游慢响应仍需检查。</p></article>
-          <article class="seo-decision"><span>03</span><h3>分别处理内存、查询和数据量问题</h3><p><strong>难点</strong>锁竞争、慢查询和内存压力交织，单一参数调整难以覆盖所有问题。</p><p><strong>方案</strong>围绕并发访问调整 JVM 参数，优化 SQL 索引与 Redis 缓存，并进行冷热数据分离，分别处理运行时、查询和数据规模问题。</p><p><strong>考虑</strong>JVM、索引、缓存和数据拆分各有作用位置，需要在相近负载下分别观察，不能只凭一次响应变快判断整体效果。</p></article>
+          <article class="seo-decision"><span>01</span><h3>拆分服务，保留原有业务规则</h3><p>单体中多类职责相互影响，局部压力容易变成整体运行问题。</p><p>主导单体向微服务拆分，引入 XXL-JOB 与 Apollo 管理任务和配置。系统设有独立外呼校验服务，处理禁呼、黑名单、号码与次数限制。</p><p>外呼校验与业务执行分别维护；服务拆分后的规则、异常返回和限制仍需逐项核对。</p></article>
+          <article class="seo-decision"><span>02</span><h3>并行查询标签，保留部分结果</h3><p>坐席标签依赖多个下游查询，串行等待与单项失败都会影响结果整理。</p><p>标签查询采用有界线程池和 CompletableFuture 并行获取下游结果；单项异常时，继续整理已有信息。</p><p>多个查询可以同时执行，单项失败仍可返回已有信息；线程池容量限制并发规模，下游慢响应仍需检查。</p></article>
+          <article class="seo-decision"><span>03</span><h3>分别处理内存、查询和数据量问题</h3><p>锁竞争、慢查询和内存压力交织，单一参数调整难以覆盖所有问题。</p><p>围绕并发访问调整 JVM 参数，优化 SQL 索引与 Redis 缓存，并进行冷热数据分离，分别处理运行时、查询和数据规模问题。</p><p>JVM、索引、缓存和数据拆分各有作用位置，需要在相近负载下分别观察，不能只凭一次响应变快判断整体效果。</p></article>
         </div>
       </section>
-      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">这套设计解决了什么</h2><p>完成服务拆分及任务、配置接入，并开展 JVM、SQL、缓存和冷热数据优化。</p></section>
+      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">实现结果</h2><p>完成服务拆分及任务、配置接入，并开展 JVM、SQL、缓存和冷热数据优化。</p></section>
       <section class="seo-section" aria-labelledby="checks-title"><h2 id="checks-title">验证关注点</h2><ul class="seo-checklist"><li>服务拆分前后的规则、异常返回和业务限制是否保持一致？</li><li>下游慢响应或单项失败时，线程资源与部分结果处理是否符合预期？</li><li>JVM、SQL、缓存和冷热分离的调整，是否在可比较负载下验证？</li></ul></section>
-      <section class="seo-section" aria-labelledby="role-title"><h2 id="role-title">我的职责</h2><p>主导单体向微服务拆分，承担技术方案、核心开发和团队交付，协同产品、测试与运维处理迭代和线上问题。</p></section>
+
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">技术与主题</h2><ul class="seo-tags" aria-label="技术与主题"><li>Java / Dubbo</li><li>微服务</li><li>CompletableFuture</li><li>JVM</li><li>MySQL / Redis</li><li>XXL-JOB / Apollo</li></ul></section>
     </article>
-    <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">继续看其他案例</h2><div class="seo-related-grid"><a href="../marketing-messaging-platform/"><strong>集团营销触达平台</strong><span>用 Kafka 承接请求，用规则链组织校验，再按渠道分发。</span></a><a href="../wecom-scrm-workbench/"><strong>企业微信 SCRM 平台（360 智客星）</strong><span>从零搭建企微 SCRM 服务端，让电销和私域运营团队在一个工作台上接待贷款客户。</span></a><a href="../ai-customer-service-rag/"><strong>AI 客服与知识检索平台</strong><span>参与咨询消息与路由开发，结合业务上下文区分咨询场景。</span></a></div><a href="../">查看全部项目案例 ↗</a></nav>
+    <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">继续看其他案例</h2><div class="seo-related-grid"><a href="../marketing-messaging-platform/"><strong>集团营销触达平台</strong><span>用 Kafka 承接请求，用规则链组织校验，再按渠道分发。</span></a><a href="../wecom-scrm-workbench/"><strong>360 智客星｜企业微信 SCRM 平台</strong><span>从零搭建企微 SCRM 服务端，让电销和私域运营团队在一个工作台上接待贷款客户。</span></a><a href="../ai-customer-service-rag/"><strong>AI 客服与知识检索平台</strong><span>参与咨询消息与路由开发，结合业务上下文区分咨询场景。</span></a></div><a href="../">查看全部项目案例 ↗</a></nav>
     <section class="seo-contact" aria-labelledby="contact-title">
       <h2 id="contact-title">聊聊你的技术需求。</h2>
       <p>把业务目标、现有系统和交付范围发给我，一起梳理关键问题与实现路径。</p>

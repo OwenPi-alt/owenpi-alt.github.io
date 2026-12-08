@@ -85,11 +85,11 @@ window.PORTFOLIO_CASE_STUDIES = {
     tags: ['Python', 'SQLite WAL', 'FFmpeg / ffprobe', 'State machines', 'Budget reservations', 'Task recovery']
   },
   scrm: {
-    "title": "360 Zhikexing · WeCom SCRM Platform",
+    "title": "360 Zhikexing | WeCom SCRM platform",
     "meta": "Qifu Technology · Platform architecture and core development · May 2021–Mar 2026",
     "resultScale": "About 50 agents managed 300–500 WeCom accounts.",
     "thesis": "Built the backend for a shared WeCom workspace used by telesales and customer engagement teams to serve loan customers.",
-    "context": "Agents signed in to WeCom accounts through a shared desktop inbox. The management backend used Dubbo and a WeCom gateway for messaging. Integrations with telesales (TMK), intelligent customer service (ICS) and CRM connected customer and loan order data.",
+    "context": "Telesales and customer engagement teams used WeCom to serve loan customers. Chat messages went through the management backend and WeCom gateway. Separate integrations shared customer and loan order data with TMK (telesales), ICS (customer service) and CRM.",
     "flow": [
       {
         "name": "Agent sign-in",
@@ -102,10 +102,6 @@ window.PORTFOLIO_CASE_STUDIES = {
       {
         "name": "Messaging",
         "detail": "WeCom gateway"
-      },
-      {
-        "name": "Business systems",
-        "detail": "TMK / ICS / CRM"
       }
     ],
     "decisions": [
@@ -116,30 +112,18 @@ window.PORTFOLIO_CASE_STUDIES = {
         "benefit": "Each enterprise had its own account, cache and lock scope."
       },
       {
-        "title": "One inbox for multiple accounts",
-        "problem": "Agents needed access to their assigned accounts and the conversations associated with each.",
-        "choice": "Handled account sign-in, agent assignment and chat synchronization. The management backend connected to the WeCom gateway through Dubbo.",
-        "benefit": "Agents could send and receive customer messages across accounts from the desktop inbox."
-      },
-      {
         "title": "Contact requests and Moments",
         "problem": "Operators needed to add customers, publish posts and track whether tasks had run.",
         "choice": "Supported both DLL and RPA channels for contact requests. RPA managed account state, dispatched tasks, collected results and automated Moments publishing.",
         "benefit": "Operators could schedule work and review feedback instead of repeating each action account by account."
-      },
-      {
-        "title": "Campaign rewards",
-        "problem": "Campaigns used coupons and cash gifts, and staff needed a record of what had been issued.",
-        "choice": "Integrated a third-party rewards service to configure and issue coupons and cash gifts and query issuance records.",
-        "benefit": "Operations staff could configure rewards for a campaign and look up its issuance history."
       }
     ],
     "checks": [
       "Does the account belong to the enterprise making the query?",
       "Does the sign-in callback identify the correct messaging and WeCom accounts?"
     ],
-    "outcome": "The workspace supported bulk Moments publishing, customer tags, customer transfers and reassignment, bulk group creation, conversation quality reviews and acquisition reporting.",
-    "responsibility": "Led backend development from the ground up, with responsibility for platform architecture and core services: tenant isolation, the shared inbox, DLL and RPA contact requests, and third-party rewards integration.",
+    "outcome": "Beyond messaging, the platform supported Moments campaigns, customer tags and reassignment, bulk group creation, conversation reviews and acquisition reporting. A third-party rewards service handled coupon and cash gift issuance, with campaign configuration and issuance records available to operations staff.",
+    "responsibility": "I led backend development from the ground up and designed the platform architecture. Agents handled conversations from multiple WeCom accounts in one desktop workspace.",
     "tags": [
       "Java",
       "Dubbo",

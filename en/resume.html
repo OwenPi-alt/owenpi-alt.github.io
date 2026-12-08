@@ -9,16 +9,16 @@
   <title>Wang Zi | Senior Java Backend Engineer · Résumé</title>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <style>
-    :root { color-scheme: light; --ink: #18251f; --muted: #58645e; --line: #dce4df; --accent: #24734b; }
+    :root { color-scheme: light; --ink: #1d1d1f; --muted: #515154; --line: #d2d2d7; --accent: #0066cc; }
     * { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); background: #eaf0ec; font: 14px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    body { margin: 0; color: var(--ink); background: #f5f5f7; font: 14px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
     a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
     a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
     .toolbar { max-width: 900px; margin: 24px auto 16px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .toolbar a { text-decoration: none; font-size: 13px; }
-    .toolbar button { border: 0; border-radius: 6px; background: #173f2b; color: #fff; padding: 11px 17px; font: inherit; font-size: 13px; cursor: pointer; }
-    .toolbar button:hover { background: #24613f; }
-    .sheet { width: min(900px, calc(100% - 32px)); margin: 0 auto 40px; padding: 44px 50px; background: #fff; border-top: 5px solid var(--accent); box-shadow: 0 8px 40px #18251f0a; }
+    .toolbar button { border: 0; border-radius: 6px; background: #0066cc; color: #fff; padding: 11px 17px; font: inherit; font-size: 13px; cursor: pointer; }
+    .toolbar button:hover { background: #0053aa; }
+    .sheet { width: min(900px, calc(100% - 32px)); margin: 0 auto 40px; padding: 44px 50px; background: #fff; border-top: 5px solid var(--accent); box-shadow: 0 8px 40px #1d1d1f0a; }
     .masthead { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
     .masthead > div { min-width: 0; }
     h1 { margin: 0 0 5px; font-size: 34px; line-height: 1.2; letter-spacing: .015em; }
@@ -31,16 +31,16 @@
     h2 { margin: 25px 0 11px; padding-bottom: 7px; border-bottom: 1px solid var(--line); color: var(--accent); font-size: 14px; font-weight: 700; letter-spacing: .04em; }
     .skill-list { display: grid; grid-template-columns: 120px 1fr; gap: 5px 10px; margin: 0; font-size: 13px; }
     .skill-list dt { font-weight: 650; }
-    .skill-list dd { margin: 0; color: #35453c; }
+    .skill-list dd { margin: 0; color: #343436; }
     .job { margin: 0 0 12px; break-inside: avoid; }
     .job-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
     h3 { margin: 0; font-size: 13px; line-height: 1.55; font-weight: 650; }
     .job time, .date { flex-shrink: 0; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
-    .job p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.65; color: #35453c; }
-    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 24px; }
+    .job p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.65; color: #343436; }
+    .projects { display: grid; grid-template-columns: 1fr; gap: 17px 24px; }
     .project { break-inside: avoid; }
     .project .meta { margin: 3px 0 6px; color: var(--muted); font-size: 11px; }
-    .project p { margin: 0; color: #35453c; font-size: 12.5px; line-height: 1.7; }
+    .project p { margin: 0; color: #343436; font-size: 12.5px; line-height: 1.7; }
 
 
 
@@ -85,10 +85,18 @@
       h3 { font-size: 9pt; }
       .job time, .date, .project .meta { font-size: 7.5pt; }
       .job p, .project p { font-size: 8.5pt; line-height: 1.45; color: #222; }
-      .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+      .projects { grid-template-columns: 1fr; gap: 8px 16px; }
       .project .meta { margin: 2px 0 4px; }
       a { text-decoration: none; }
     }
+  @media screen { .projects {gap:14px;} .toolbar {flex-wrap:wrap;justify-content:flex-start;gap:10px;} .toolbar button {margin-left:auto;border-radius:22px;} .sheet {border-top:0;} .project h3 a {color:#0066cc;} }
+    @media print { .project h3,.project .meta { display:inline; } .project .meta { margin-left:6px; } .projects {display:block;} .project {margin-bottom:5px;} h2 {margin:8px 0 4px;} .job {margin-bottom:4px;} .job p,.project p {line-height:1.35;} }
+  @media print {
+      .sheet { zoom:1; } .project p,.job p {font-size:9.3pt;line-height:1.45;}
+      .project {margin-bottom:8px;} .job {margin-bottom:6px;}
+      .project .meta,.job time {font-size:8pt;} h3 {font-size:9.7pt;}
+    }
+  @media screen { .toolbar .download-pdf {color:#0066cc;font-weight:600;} }
   </style>
   <link rel="stylesheet" href="../bilingual.css?v=280c2246b661">
   <meta name="description" content="Wang Zi is a senior Java backend engineer based in Shanghai. Nearly 15 years in software development, including five years as a technical team lead. His work covers contract receivables, outreach billing, batch processing and payments.">
@@ -126,7 +134,8 @@
     <a href="./">← Back to portfolio</a>
     <a href="./projects/">Projects</a>
     <span class="language-switch" role="group" aria-label="Language"><a href="../resume.html" lang="zh-CN" hreflang="zh-CN">中文</a><a href="./resume.html" lang="en" hreflang="en" aria-current="page">EN</a></span>
-    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    <a class="download-pdf" href="../assets/wang-zi-resume-en.pdf" download>Download PDF</a>
+    <button type="button" onclick="window.print()">Print</button>
   </nav>
   <main class="sheet">
     <header class="masthead">
@@ -141,69 +150,67 @@
       </div>
     </header>
 
-    <p class="intro"><strong>Nearly 15 years in software development, including five years as a technical lead. Led a team of about eight.</strong> I independently built a system for contract receipts and reconciliation. My other work includes payment gateways and batch refunds. At Qifu, I designed and built core services for a marketing platform that calculates channel charges by billing period and supports monthly reruns.</p>
+    <p class="intro"><strong>Nearly 15 years in software development, including five years as a technical lead. Led a team of about eight.</strong> Independently built a contract receipts system and worked on payment gateways and batch refunds. Contributed to a China Smartpay project around early 2018.</p>
 
-    <section aria-labelledby="skills-title">
+    <section aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected projects</h2>
+      <div class="projects">
+        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">Contract Receipts and Reconciliation</a></h3><p class="meta">Sole developer · Accounts receivable and reconciliation</p><p>Independently built cash application and receipt reconciliation. Checked the payee and outstanding balance before allocation, adjusted balances after refunds and matched receipt references using OCR.</p></article>
+<article class="project">
+          <h3><a href="./projects/marketing-messaging-platform/">Multichannel marketing platform</a></h3>
+          <p class="meta">Qifu Technology · Architecture &amp; core development · 2020.05 — 2024.07</p>
+          <p>Designed core services for 3–5 million daily outreach events. Billing produces department totals by period, with monthly recalculation and failed-batch retries.</p>
+        </article>
+<article class="project"><h3><a href="./projects/wecom-scrm-workbench/">360 Zhikexing · WeCom SCRM Platform</a></h3><p class="meta">Qifu Technology · Platform architecture and core development · May 2021–Mar 2026</p><p>Led backend development from the ground up. Scoped data, locks and caches by enterprise. About 50 agents managed 300–500 WeCom accounts.</p></article>
+<article class="project">
+          <h3><a href="./projects/java-telemarketing-architecture/">Telemarketing system modernization</a></h3>
+          <p class="meta">Qifu Technology · Development lead · 2018.04 — 2026.03</p>
+          <p>Led the migration to microservices. Tuned SQL, caching and the JVM to address lock contention, timeouts and JVM memory exhaustion. Peak scale: 1,200+ seats.</p>
+        </article>
+<article class="project">
+          <h3><a href="./projects/ai-customer-service-rag/">AI customer service &amp; knowledge retrieval</a></h3>
+          <p class="meta">Qifu Technology · Contributor to inquiry messaging &amp; routing · 2026.02 — 2026.03</p>
+          <p>Contributed to message handling and routing for a retrieval-based support assistant. In simulated tests, it resolved 65% of inquiries without human help.</p>
+        </article>
+<article class="project">
+          <h3><a href="./projects/dify-operations-assistant/">Dify operations assistant</a></h3>
+          <p class="meta">Qifu Technology · Project contributor · 2025.05 — 2026.03</p>
+          <p>Contributed to an operations assistant that uses Dify to identify intent, extract parameters and query business APIs.</p>
+        </article>
+      </div>
+    </section>
+<section aria-labelledby="experience-title">
+      <h2 id="experience-title">Professional experience</h2>
+      <article class="job">
+        <div class="job-title"><h3>Qifu Technology · Java Technical Expert / Technical Team Lead</h3><time>2018.04 — 2026.03</time></div>
+        <p>Designed core services for telesales and messaging. Led a team of about eight through planning, reviews and delivery.</p>
+      </article>
+      <article class="job">
+        <div class="job-title"><h3>Baiweiyun · Senior Software Engineer / Technical Team Lead</h3><time>2016.10 — 2018.04</time></div>
+        <p>Led order development and built the payment gateway for a restaurant system handling 3,000+ orders a day.</p>
+      </article>
+      <article class="job">
+        <div class="job-title"><h3>Shanghai Youle · Senior Software Engineer</h3><time>2015.04 — 2016.09</time></div>
+        <p>Developed e-commerce app interfaces and improved initial page loading.</p>
+      </article>
+      <article class="job">
+        <div class="job-title"><h3>Neusoft · Senior Software Engineer</h3><time>2013.08 — 2015.04</time></div>
+        <p>Owned escrow transactions and batch refunds. Designed refund idempotency checks and distributed locks, using compensation and retries to reconcile transaction states.</p>
+      </article>
+      <article class="job">
+        <div class="job-title"><h3>Shanghai Dijiesi · Software Engineer</h3><time>2011.11 — 2013.06</time></div>
+        <p>Maintained and developed business portal interfaces.</p>
+      </article>
+    </section>
+<section aria-labelledby="skills-title">
       <h2 id="skills-title">Technical skills</h2>
       <dl class="skill-list">
-        <dt>Payments</dt><dd>Worked on a China Smartpay project around early 2018. Other project experience includes cash application, channel billing and batch refunds.</dd>
+
         <dt>Java backend</dt><dd>Java · Spring Boot · Spring Cloud · Dubbo · MyBatis · JVM tuning · SQL optimization</dd>
         <dt>Data &amp; messaging</dt><dd>MySQL · PostgreSQL · Redis · Elasticsearch · Kafka · RabbitMQ</dd>
         <dt>AI applications</dt><dd>LangChain4j · RAG · Dify · Alibaba Cloud Bailian knowledge bases · Codex · Claude · Copilot</dd>
         <dt>Engineering</dt><dd>Docker · Linux · Git · Maven · Apollo · XXL-JOB · Python · PHP · Vue</dd>
       </dl>
-    </section>
-
-    <section aria-labelledby="experience-title">
-      <h2 id="experience-title">Professional experience</h2>
-      <article class="job">
-        <div class="job-title"><h3>Qifu Technology · Java Technical Expert / Technical Team Lead</h3><time>2018.04 — 2026.03</time></div>
-        <p>Led technical design and core development for call center and messaging systems. Ran requirements and code reviews, coordinated releases with product, QA and operations, and contributed to two AI projects.</p>
-      </article>
-      <article class="job">
-        <div class="job-title"><h3>Baiweiyun · Senior Software Engineer / Technical Team Lead</h3><time>2016.10 — 2018.04</time></div>
-        <p>Designed and developed core services for Yun Xiao Er and Yun Zhang Gui. Led the order module, built the payment gateway and contributed to risk controls. Used Netty and JPush for order notifications. The order system averaged 3,000+ orders a day.</p>
-      </article>
-      <article class="job">
-        <div class="job-title"><h3>Shanghai Youle · Senior Software Engineer</h3><time>2015.04 — 2016.09</time></div>
-        <p>Contributed to frontend development for three Youle apps. Improved initial page loads with code splitting, lazy loading, image compression and CDN delivery, and fixed list scrolling issues.</p>
-      </article>
-      <article class="job">
-        <div class="job-title"><h3>Neusoft · Senior Software Engineer</h3><time>2013.08 — 2015.04</time></div>
-        <p>Developed Alipay external escrow and batch refund modules. Designed idempotency checks and distributed locks for refunds, and used retries and compensation to reconcile transaction states.</p>
-      </article>
-      <article class="job">
-        <div class="job-title"><h3>Shanghai Dijiesi · Software Engineer</h3><time>2011.11 — 2013.06</time></div>
-        <p>Maintained AstraZeneca’s web portal and improved page loads with lazy loading and image compression.</p>
-      </article>
-    </section>
-
-    <section aria-labelledby="projects-title">
-      <h2 id="projects-title">Selected projects</h2>
-      <div class="projects">
-        <article class="project">
-          <h3><a href="./projects/java-telemarketing-architecture/">Telemarketing system modernization</a></h3>
-          <p class="meta">Qifu Technology · Development lead · 2018.04 — 2026.03</p>
-          <p>Led the move from a monolith to microservices. Tuned the JVM, SQL indexes and Redis caching to address lock contention, timeouts and out-of-memory errors. The platform supported 1,200+ call center seats at peak.</p>
-        </article>
-        <article class="project">
-          <h3><a href="./projects/marketing-messaging-platform/">Multichannel marketing platform</a></h3>
-          <p class="meta">Qifu Technology · Architecture &amp; core development · 2020.05 — 2024.07</p>
-          <p>Used Kafka for asynchronous outreach. Led development of the rules engine for blocklists, rate limits and template checks across IVR, SMS, push and bot channels. During major promotions, daily outreach volume reached about 30–50 million. The billing module generates line items and department totals by billing period, with monthly recalculation and retries for failed batches.</p>
-        </article>
-        <article class="project"><h3><a href="./projects/wecom-scrm-workbench/">360 Zhikexing · WeCom SCRM Platform</a></h3><p class="meta">Qifu Technology · Platform architecture and core development · May 2021–Mar 2026</p><p>Led backend development from the ground up. About 50 agents managed 300–500 WeCom accounts in one desktop inbox. Scoped data, locks and caches by corp_id. Integrated the WeCom gateway via Dubbo, DLL/RPA contact requests, TMK, ICS, CRM and third-party coupons and cash gifts.</p></article>
-        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">Contract Receipts and Reconciliation</a></h3><p class="meta">Sole developer · Accounts receivable and reconciliation</p><p>I independently built the contract receipts and reconciliation system. Receipts are checked against the payee and outstanding balance, then split between deposits and order payments. Refunding a confirmed receipt adjusts the contract balance. OCR extracts the receipt reference for comparison with the transaction.</p></article>
-        <article class="project">
-          <h3><a href="./projects/ai-customer-service-rag/">AI customer service &amp; knowledge retrieval</a></h3>
-          <p class="meta">Qifu Technology · Contributor to inquiry messaging &amp; routing · 2026.02 — 2026.03</p>
-          <p>The system used RabbitMQ for incoming inquiries and combined business context with Bailian knowledge retrieval to draft replies. Staff could take over when needed. In simulated tests, it resolved 65% of inquiries without human assistance.</p>
-        </article>
-        <article class="project">
-          <h3><a href="./projects/dify-operations-assistant/">Dify operations assistant</a></h3>
-          <p class="meta">Qifu Technology · Project contributor · 2025.05 — 2026.03</p>
-          <p>Contributed to an operations lookup project. Staff use a 360Teams bot to query data, statuses and rules. Dify identifies the intent, extracts parameters and calls internal APIs.</p>
-        </article>
-      </div>
     </section>
   </main>
 </body>

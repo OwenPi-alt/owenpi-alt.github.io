@@ -9,16 +9,16 @@
   <title>王子｜资深 Java 后端与系统架构 · 技术简历</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <style>
-    :root { color-scheme: light; --ink: #18251f; --muted: #58645e; --line: #dce4df; --accent: #24734b; }
+    :root { color-scheme: light; --ink: #1d1d1f; --muted: #515154; --line: #d2d2d7; --accent: #0066cc; }
     * { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); background: #eaf0ec; font: 14px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    body { margin: 0; color: var(--ink); background: #f5f5f7; font: 14px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
     a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
     a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
     .toolbar { max-width: 900px; margin: 24px auto 16px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .toolbar a { text-decoration: none; font-size: 13px; }
-    .toolbar button { border: 0; border-radius: 6px; background: #173f2b; color: #fff; padding: 11px 17px; font: inherit; font-size: 13px; cursor: pointer; }
-    .toolbar button:hover { background: #24613f; }
-    .sheet { width: min(900px, calc(100% - 32px)); margin: 0 auto 40px; padding: 44px 50px; background: #fff; border-top: 5px solid var(--accent); box-shadow: 0 8px 40px #18251f0a; }
+    .toolbar button { border: 0; border-radius: 6px; background: #0066cc; color: #fff; padding: 11px 17px; font: inherit; font-size: 13px; cursor: pointer; }
+    .toolbar button:hover { background: #0053aa; }
+    .sheet { width: min(900px, calc(100% - 32px)); margin: 0 auto 40px; padding: 44px 50px; background: #fff; border-top: 5px solid var(--accent); box-shadow: 0 8px 40px #1d1d1f0a; }
     .masthead { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
     .masthead > div { min-width: 0; }
     h1 { margin: 0 0 5px; font-size: 34px; line-height: 1.2; letter-spacing: 3px; }
@@ -31,16 +31,16 @@
     h2 { margin: 25px 0 11px; padding-bottom: 7px; border-bottom: 1px solid var(--line); color: var(--accent); font-size: 14px; font-weight: 700; letter-spacing: .12em; }
     .skill-list { display: grid; grid-template-columns: 84px 1fr; gap: 5px 10px; margin: 0; font-size: 13px; }
     .skill-list dt { font-weight: 650; }
-    .skill-list dd { margin: 0; color: #35453c; }
+    .skill-list dd { margin: 0; color: #343436; }
     .job { margin: 0 0 12px; break-inside: avoid; }
     .job-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
     h3 { margin: 0; font-size: 13px; line-height: 1.55; font-weight: 650; }
     .job time, .date { flex-shrink: 0; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
-    .job p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.65; color: #35453c; }
-    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 24px; }
+    .job p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.65; color: #343436; }
+    .projects { display: grid; grid-template-columns: 1fr; gap: 17px 24px; }
     .project { break-inside: avoid; }
     .project .meta { margin: 3px 0 6px; color: var(--muted); font-size: 11px; }
-    .project p { margin: 0; color: #35453c; font-size: 12.5px; line-height: 1.7; }
+    .project p { margin: 0; color: #343436; font-size: 12.5px; line-height: 1.7; }
 
 
 
@@ -83,10 +83,18 @@
       h3 { font-size: 9pt; }
       .job time, .date, .project .meta { font-size: 7.5pt; }
       .job p, .project p { font-size: 8.5pt; line-height: 1.55; color: #222; }
-      .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+      .projects { grid-template-columns: 1fr; gap: 8px 16px; }
       .project .meta { margin: 2px 0 4px; }
       a { text-decoration: none; }
     }
+  @media screen { .projects {gap:14px;} .toolbar {flex-wrap:wrap;justify-content:flex-start;gap:10px;} .toolbar button {margin-left:auto;border-radius:22px;} .sheet {border-top:0;} .project h3 a {color:#0066cc;} }
+    @media print { .project h3,.project .meta { display:inline; } .project .meta { margin-left:6px; } .projects {display:block;} .project {margin-bottom:5px;} h2 {margin:8px 0 4px;} .job {margin-bottom:4px;} .job p,.project p {line-height:1.35;} }
+  @media print {
+      .sheet { zoom:1; } .project p,.job p {font-size:9.3pt;line-height:1.45;}
+      .project {margin-bottom:8px;} .job {margin-bottom:6px;}
+      .project .meta,.job time {font-size:8pt;} h3 {font-size:9.7pt;}
+    }
+  @media screen { .toolbar .download-pdf {color:#0066cc;font-weight:600;} }
   </style>
   <meta name="description" content="王子的公开简历。近 15 年软件研发经验，5 年技术组长经验，曾带领约 8 人团队。项目涵盖合同收款认领、渠道计费跑批、回单核对，以及电销架构与订单支付。">
   <meta name="author" content="王子">
@@ -124,7 +132,8 @@
     <a href="./zh/">← 返回个人主页</a>
     <a href="./projects/">项目案例</a>
     <span class="language-switch" role="group" aria-label="选择语言"><a href="./resume.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a><a href="./en/resume.html" lang="en" hreflang="en">EN</a></span>
-    <button type="button" onclick="window.print()">打印 / 存为 PDF</button>
+    <a class="download-pdf" href="./assets/wang-zi-resume-zh.pdf" download>下载 PDF</a>
+    <button type="button" onclick="window.print()">打印</button>
   </nav>
   <main class="sheet">
     <header class="masthead">
@@ -139,69 +148,67 @@
       </div>
     </header>
 
-    <p class="intro"><strong>近 15 年软件研发经验，5 年技术组长经验，曾带领约 8 人团队。</strong>独立完成合同收款与回单核对系统，也负责过支付网关与支付宝批量退款。在奇富负责集团营销触达平台的架构与核心开发，平台按账期核算渠道费用，支持月度重算。</p>
+    <p class="intro"><strong>近 15 年软件研发经验，5 年技术组长经验，曾带领约 8 人团队。</strong> 独立开发合同收款与回单核对系统，负责过支付网关与批量退款。2018 年初前后参与中国支付通相关支付系统项目。</p>
 
-    <section aria-labelledby="skills-title">
+    <section aria-labelledby="projects-title">
+      <h2 id="projects-title">代表项目</h2>
+      <div class="projects">
+        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">业财系统 · 合同收款与回单核对</a></h3><p class="meta">独立开发 · 应收管理与账务核对</p><p>独立完成合同收款认领、押金分摊与回单核对。认领前校验收款主体和剩余应收，退款后调整余额，按流水追溯原始凭证。</p></article>
+<article class="project">
+          <h3><a href="./projects/marketing-messaging-platform/">集团营销触达平台</a></h3>
+          <p class="meta">奇富科技 · 架构与核心开发 · 2020.05 — 2024.07</p>
+          <p>负责架构与核心开发。Kafka 承接日均约 300 万–500 万次触达；计费按账期生成部门账单，支持月度重算和失败重试。</p>
+        </article>
+<article class="project"><h3><a href="./projects/wecom-scrm-workbench/">360 智客星｜企业微信 SCRM 平台</a></h3><p class="meta">奇富科技 · 平台架构与核心开发 · 项目周期 2021.05—2026.03</p><p>从零主导服务端建设，按企业隔离数据、缓存和锁。约 50 名座席通过 PC 工作台管理 300–500 个企微账号。</p></article>
+<article class="project">
+          <h3><a href="./projects/java-telemarketing-architecture/">电销系统架构改造</a></h3>
+          <p class="meta">奇富科技 · 开发 Leader · 2018.04 — 2026.03</p>
+          <p>主导单体向微服务迁移，处理锁竞争、超时与 OOM，优化 SQL 和缓存。高峰期坐席规模 1,200+。</p>
+        </article>
+<article class="project">
+          <h3><a href="./projects/ai-customer-service-rag/">AI 客服与知识检索平台</a></h3>
+          <p class="meta">奇富科技 · 参与咨询消息与路由模块开发 · 2026.02 — 2026.03</p>
+          <p>参与咨询消息与路由开发，结合业务上下文和知识检索生成答复。模拟测试中自助解决率为 65%。</p>
+        </article>
+<article class="project">
+          <h3><a href="./projects/dify-operations-assistant/">Dify 运营自助答疑</a></h3>
+          <p class="meta">奇富科技 · 参与项目建设 · 2025.05 — 2026.03</p>
+          <p>参与运营自助查询开发。Dify 识别查询意图、提取参数并调用内部业务接口。</p>
+        </article>
+      </div>
+    </section>
+<section aria-labelledby="experience-title">
+      <h2 id="experience-title">工作经历</h2>
+      <article class="job">
+        <div class="job-title"><h3>奇富科技 · Java 技术专家 / 技术组长</h3><time>2018.04 — 2026.03</time></div>
+        <p>负责电销与营销触达系统的技术方案和核心开发，带领约 8 人团队完成迭代、评审及交付。</p>
+      </article>
+      <article class="job">
+        <div class="job-title"><h3>百味云 · 资深软件工程师 / 技术组长</h3><time>2016.10 — 2018.04</time></div>
+        <p>主导餐饮订单模块，开发支付网关并参与风控，系统日均订单 3,000+。</p>
+      </article>
+      <article class="job">
+        <div class="job-title"><h3>上海邮乐网络技术有限公司 · 高级软件工程师</h3><time>2015.04 — 2016.09</time></div>
+        <p>参与电商 App 前端开发及首屏性能优化。</p>
+      </article>
+      <article class="job">
+        <div class="job-title"><h3>东软集团 · 高级软件工程师</h3><time>2013.08 — 2015.04</time></div>
+        <p>负责支付宝担保交易与批量退款，独立设计退款幂等校验和分布式锁，以补偿和重试处理交易状态不一致。</p>
+      </article>
+      <article class="job">
+        <div class="job-title"><h3>上海狄杰斯 · 软件工程师</h3><time>2011.11 — 2013.06</time></div>
+        <p>负责业务门户的前端维护与迭代。</p>
+      </article>
+    </section>
+<section aria-labelledby="skills-title">
       <h2 id="skills-title">技术栈</h2>
       <dl class="skill-list">
-        <dt>财务与支付</dt><dd>2018 年初前后参与中国支付通相关支付系统项目。其他项目经验涵盖合同应收、渠道计费和批量退款。</dd>
+
         <dt>Java 后端</dt><dd>Java · Spring Boot · Spring Cloud · Dubbo · MyBatis · JVM 调优 · SQL 优化</dd>
         <dt>数据与消息</dt><dd>MySQL · PostgreSQL · Redis · Elasticsearch · Kafka · RabbitMQ</dd>
         <dt>AI 应用</dt><dd>LangChain4j · RAG · Dify · 百炼知识库 · Codex · Claude · Copilot</dd>
         <dt>工程与协作</dt><dd>Docker · Linux · Git · Maven · Apollo · XXL-JOB；也使用 Python、PHP、Vue</dd>
       </dl>
-    </section>
-
-    <section aria-labelledby="experience-title">
-      <h2 id="experience-title">工作经历</h2>
-      <article class="job">
-        <div class="job-title"><h3>奇富科技 · Java 技术专家 / 技术组长</h3><time>2018.04 — 2026.03</time></div>
-        <p>负责电销、触达系统的技术方案与核心开发，参与 AI 客服及运营自助查询项目。带领约 8 人团队，组织需求评审、开发迭代和代码评审，协调产品、测试与运维完成交付。</p>
-      </article>
-      <article class="job">
-        <div class="job-title"><h3>百味云 · 资深软件工程师 / 技术组长</h3><time>2016.10 — 2018.04</time></div>
-        <p>负责云小二、云掌柜的架构搭建与核心开发，主导订单模块，承担支付网关开发并参与风控模块；通过 Netty 长连接与极光 Push 推送订单消息；日均订单 3,000+。</p>
-      </article>
-      <article class="job">
-        <div class="job-title"><h3>上海邮乐网络技术有限公司 · 高级软件工程师</h3><time>2015.04 — 2016.09</time></div>
-        <p>参与邮乐网、邮生活、邮 E 贷等 App 前端开发，采用分包、懒加载、图片压缩和 CDN 加速改善首屏加载，处理列表滚动卡顿。</p>
-      </article>
-      <article class="job">
-        <div class="job-title"><h3>东软集团 · 高级软件工程师</h3><time>2013.08 — 2015.04</time></div>
-        <p>负责支付宝外部担保交易与批量退款模块，独立设计退款幂等校验与分布式锁，通过事务补偿和重试处理交易状态不一致。</p>
-      </article>
-      <article class="job">
-        <div class="job-title"><h3>上海狄杰斯 · 软件工程师</h3><time>2011.11 — 2013.06</time></div>
-        <p>负责阿斯利康门户网站的前端维护和功能迭代，采用懒加载、图片压缩等方式改善页面加载。</p>
-      </article>
-    </section>
-
-    <section aria-labelledby="projects-title">
-      <h2 id="projects-title">代表项目</h2>
-      <div class="projects">
-        <article class="project">
-          <h3><a href="./projects/java-telemarketing-architecture/">电销系统架构改造</a></h3>
-          <p class="meta">奇富科技 · 开发 Leader · 2018.04 — 2026.03</p>
-          <p>主导单体应用向微服务拆分，引入 XXL-JOB 与 Apollo。针对锁竞争、超时和 OOM，调整 JVM 参数、优化 SQL 索引与 Redis 缓存，实施冷热数据分离；高峰期坐席规模 1,200+。</p>
-        </article>
-        <article class="project">
-          <h3><a href="./projects/marketing-messaging-platform/">集团营销触达平台</a></h3>
-          <p class="meta">奇富科技 · 架构与核心开发 · 2020.05 — 2024.07</p>
-          <p>用 Kafka 异步处理触达请求，主导责任链规则引擎，将黑名单过滤、限流和模板校验用于 IVR、短信、Push 和机器人渠道。大促期间，平台日触达约 3,000 万—5,000 万次。计费模块按账期生成账单明细和部门汇总，支持月度重算和失败批次重试。</p>
-        </article>
-        <article class="project"><h3><a href="./projects/wecom-scrm-workbench/">企业微信 SCRM 平台（360 智客星）</a></h3><p class="meta">奇富科技 · 平台架构与核心开发 · 项目周期 2021.05—2026.03</p><p>主导服务端从 0 到 1 搭建，约 50 名座席通过 PC 工作台管理 300–500 个企微账号。以 corp_id 隔离数据、锁与缓存，基于 Dubbo 对接企微网关。建设 DLL / RPA 双通道加微，打通 TMK、ICS、CRM，接入第三方优惠券和现金红包。</p></article>
-        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">业财系统 · 合同收款与回单核对</a></h3><p class="meta">独立开发 · 应收管理与账务核对</p><p>独立完成合同收款与回单核对系统。认领前校验收款主体与剩余应收，拆分押金和订单款；已确认款项退款时调减合同已收金额。用 OCR 提取回单编号，与交易流水比对。</p></article>
-        <article class="project">
-          <h3><a href="./projects/ai-customer-service-rag/">AI 客服与知识检索平台</a></h3>
-          <p class="meta">奇富科技 · 参与咨询消息与路由模块开发 · 2026.02 — 2026.03</p>
-          <p>系统通过 RabbitMQ 接收咨询，结合业务上下文与百炼知识库生成建议答复，可转交人工处理。模拟测试中，系统自助解决率为 65%。</p>
-        </article>
-        <article class="project">
-          <h3><a href="./projects/dify-operations-assistant/">Dify 运营自助答疑</a></h3>
-          <p class="meta">奇富科技 · 参与项目建设 · 2025.05 — 2026.03</p>
-          <p>参与面向运营人员的查询助手建设。运营人员在 360Teams 机器人中提问，Dify 工作流识别意图、提取参数并调用内部接口，返回业务数据、状态或规则。</p>
-        </article>
-      </div>
     </section>
   </main>
 </body>

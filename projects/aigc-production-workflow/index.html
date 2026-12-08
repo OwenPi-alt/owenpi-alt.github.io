@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="../../styles.css?v=9fdc5794d01e">
   <link rel="stylesheet" href="../../seo-pages.css?v=73f137b2ef8d">
   <link rel="stylesheet" href="../../bilingual.css?v=280c2246b661">
-  <link rel="stylesheet" href="../../workbench.css?v=b13b42becdb2">
+  <link rel="stylesheet" href="../../workbench.css?v=3d3ae3e5fa7a">
   <script src="../../language-preference.js?v=78333f505651" defer></script>
   <script src="../../email-protection.js?v=219efb1e70f8" defer></script>
   <script type="application/ld+json">{
@@ -106,33 +106,33 @@
     <nav class="seo-breadcrumbs" aria-label="面包屑导航"><a href="../../zh/">首页</a><span aria-hidden="true">/</span><a href="../">项目案例</a><span aria-hidden="true">/</span><span aria-current="page">AIGC 内容生产工作流</span></nav>
     <article class="seo-article">
       <header class="seo-lede">
-        <p class="seo-kicker">CASE 08 / ENGINEERING IN DETAIL</p>
+
         <h1>AIGC 内容生产工作流</h1>
-        <p class="seo-thesis">生成请求超时后，怎样恢复任务，又不重复占用预算？</p>
+        <p class="seo-thesis" id="role-title">与 AI 协作开发任务台账、恢复逻辑、预算记账和媒体质检，并检查剪辑素材、版本与审核记录的一致性。</p>
         <p class="seo-meta">AIGC 工作流 · Python / SQLite / FFmpeg</p>
 
       </header>
-      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">问题与约束</h2><p>内容生产包含多轮生成、重试、审核和剪辑。使用 SQLite WAL 管理镜头任务、预算与素材版本，通过模拟供应商构造超时、中断和重复尝试，检查任务恢复与记账；用本地媒体核对审核记录和剪辑结果。</p></section>
+      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">业务背景</h2><p>内容生产包含多轮生成、重试、审核和剪辑。使用 SQLite WAL 管理镜头任务、预算与素材版本，通过模拟供应商构造超时、中断和重复尝试，检查任务恢复与记账；用本地媒体核对审核记录和剪辑结果。</p></section>
       <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">核心链路简化示意</h2>
-        <p>以下图示为技术思路的简化表达。</p>
+        <h2 id="flow-title">处理流程</h2>
+
         <ol class="seo-case-flow"><li><b>01 / 镜头台账</b><span>版本、请求与预算</span></li><li><b>02 / 模拟执行</b><span>提交、查询与恢复</span></li><li><b>03 / 质检审核</b><span>技术检查与版本绑定</span></li><li><b>04 / 剪辑组装</b><span>拼接、混音与字幕</span></li></ol>
       </section>
       <section class="seo-section" aria-labelledby="decisions-title">
         <h2 id="decisions-title">架构取舍与实现</h2>
         <div class="seo-decision-grid">
-          <article class="seo-decision"><span>01</span><h3>保存尝试记录，单独处理未知结果</h3><p><strong>难点</strong>请求超时可能发生在提交之后，直接重试会让同一任务再次执行。</p><p><strong>方案</strong>以 SQLite WAL 保存镜头版本、请求哈希、尝试记录和审计事件；提交结果未知时保留预算预占，进入恢复或对账状态。</p><p><strong>考虑</strong>恢复时先查看已有尝试，再决定查询、对账或重新提交；结果未知的请求继续占用预算。</p></article>
-          <article class="seo-decision"><span>02</span><h3>预算检查与预占放在同一事务</h3><p><strong>难点</strong>反复改提示词、重试和淘汰素材，容易让费用统计落后于实际尝试。</p><p><strong>方案</strong>在事务中检查项目与单集预算并原子预占，以整数记账；重试次数跨版本累计，质检淘汰的任务仍保留模拟费用。</p><p><strong>考虑</strong>并发任务不能各自重复使用同一份剩余预算；修改提示词也不会重置累计尝试次数。</p></article>
-          <article class="seo-decision"><span>03</span><h3>素材变化后，重新检查审核记录</h3><p><strong>难点</strong>媒体格式正常，不代表内容通过审核；更换素材后旧结论可能失效。</p><p><strong>方案</strong>通过 FFmpeg / ffprobe 检查尺寸、时长、音轨、黑帧和冻结；内容审核绑定请求、文件及验收上下文，变化后要求重新审核。</p><p><strong>考虑</strong>技术检测与内容审核分别记录，剪辑前核对素材版本，防止新文件沿用旧文件的审核结论。</p></article>
+          <article class="seo-decision"><span>01</span><h3>保存尝试记录，单独处理未知结果</h3><p>请求超时可能发生在提交之后，直接重试会让同一任务再次执行。</p><p>以 SQLite WAL 保存镜头版本、请求哈希、尝试记录和审计事件；提交结果未知时保留预算预占，进入恢复或对账状态。</p><p>恢复时先查看已有尝试，再决定查询、对账或重新提交；结果未知的请求继续占用预算。</p></article>
+          <article class="seo-decision"><span>02</span><h3>预算检查与预占放在同一事务</h3><p>反复改提示词、重试和淘汰素材，容易让费用统计落后于实际尝试。</p><p>在事务中检查项目与单集预算并原子预占，以整数记账；重试次数跨版本累计，质检淘汰的任务仍保留模拟费用。</p><p>并发任务不能各自重复使用同一份剩余预算；修改提示词也不会重置累计尝试次数。</p></article>
+          <article class="seo-decision"><span>03</span><h3>素材变化后，重新检查审核记录</h3><p>媒体格式正常，不代表内容通过审核；更换素材后旧结论可能失效。</p><p>通过 FFmpeg / ffprobe 检查尺寸、时长、音轨、黑帧和冻结；内容审核绑定请求、文件及验收上下文，变化后要求重新审核。</p><p>技术检测与内容审核分别记录，剪辑前核对素材版本，防止新文件沿用旧文件的审核结论。</p></article>
         </div>
       </section>
-      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">这套设计解决了什么</h2><p>通过模拟供应商检查提交结果未知、任务恢复、预算预占和审核失效处理，并完成媒体质检与剪辑验证。</p></section>
+      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">实现结果</h2><p>通过模拟供应商检查提交结果未知、任务恢复、预算预占和审核失效处理，并完成媒体质检与剪辑验证。</p></section>
       <section class="seo-section" aria-labelledby="checks-title"><h2 id="checks-title">验证关注点</h2><ul class="seo-checklist"><li>中断后恢复任务，能否识别已提交、结果未知与尚未提交的状态？</li><li>修改提示词或替换素材，是否会正确影响重试上限和审核有效性？</li><li>剪辑使用的文件、版本与审核记录，是否指向同一次有效尝试？</li></ul></section>
-      <section class="seo-section" aria-labelledby="role-title"><h2 id="role-title">实现内容</h2><p>与 AI 协作开发任务台账、恢复逻辑、预算记账和媒体质检，并检查剪辑素材、版本与审核记录的一致性。</p></section>
+
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">技术与主题</h2><ul class="seo-tags" aria-label="技术与主题"><li>Python</li><li>SQLite WAL</li><li>FFmpeg / ffprobe</li><li>状态机</li><li>预算预占</li><li>任务恢复</li></ul></section>
     </article>
-    <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">继续看其他案例</h2><div class="seo-related-grid"><a href="../java-telemarketing-architecture/"><strong>电销系统架构改造</strong><span>在拆分单体的同时，处理锁竞争、超时和 OOM。</span></a><a href="../marketing-messaging-platform/"><strong>集团营销触达平台</strong><span>用 Kafka 承接请求，用规则链组织校验，再按渠道分发。</span></a><a href="../wecom-scrm-workbench/"><strong>企业微信 SCRM 平台（360 智客星）</strong><span>从零搭建企微 SCRM 服务端，让电销和私域运营团队在一个工作台上接待贷款客户。</span></a></div><a href="../">查看全部项目案例 ↗</a></nav>
+    <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">继续看其他案例</h2><div class="seo-related-grid"><a href="../java-telemarketing-architecture/"><strong>电销系统架构改造</strong><span>在拆分单体的同时，处理锁竞争、超时和 OOM。</span></a><a href="../marketing-messaging-platform/"><strong>集团营销触达平台</strong><span>用 Kafka 承接请求，用规则链组织校验，再按渠道分发。</span></a><a href="../wecom-scrm-workbench/"><strong>360 智客星｜企业微信 SCRM 平台</strong><span>从零搭建企微 SCRM 服务端，让电销和私域运营团队在一个工作台上接待贷款客户。</span></a></div><a href="../">查看全部项目案例 ↗</a></nav>
     <section class="seo-contact" aria-labelledby="contact-title">
       <h2 id="contact-title">聊聊你的技术需求。</h2>
       <p>把业务目标、现有系统和交付范围发给我，一起梳理关键问题与实现路径。</p>

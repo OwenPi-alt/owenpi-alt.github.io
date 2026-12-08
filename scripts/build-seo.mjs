@@ -217,27 +217,27 @@ function renderCase(entry) {
     <nav class="seo-breadcrumbs" aria-label="${label('面包屑导航', 'Breadcrumbs')}"><a href="${homeHref}">${label('首页', 'Home')}</a><span aria-hidden="true">/</span><a href="../">${label('项目案例', 'Projects')}</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(data.title)}</span></nav>
     <article class="seo-article">
       <header class="seo-lede">
-        <p class="seo-kicker">CASE ${String(index + 1).padStart(2, '0')} / ENGINEERING IN DETAIL</p>
+
         <h1>${escapeHtml(data.title)}</h1>
-        <p class="seo-thesis">${escapeHtml(data.thesis)}</p>
+        <p class="seo-thesis" id="role-title">${escapeHtml(data.responsibility)}</p>
         <p class="seo-meta">${escapeHtml(data.meta)}</p>
         ${resultScaleMarkup(entry)}
       </header>
-      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">${label('问题与约束', 'Context and constraints')}</h2><p>${escapeHtml(data.context)}</p></section>
+      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">${entry.key === 'scrm' ? label('消息与业务系统怎样衔接', 'Messaging and business integrations') : label('业务背景', 'Project context')}</h2><p>${escapeHtml(data.context)}</p></section>
       <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">${label('核心链路简化示意', 'Core workflow')}</h2>
-        <p>${label('以下图示为技术思路的简化表达。', 'This diagram is a simplified view of the technical approach.')}</p>
+        <h2 id="flow-title">${label('处理流程', 'Workflow')}</h2>
+
         <ol class="seo-case-flow">${data.flow.map((step, stepIndex) => `<li><b>${String(stepIndex + 1).padStart(2, '0')} / ${escapeHtml(step.name)}</b><span>${escapeHtml(step.detail)}</span></li>`).join('')}</ol>
       </section>
       <section class="seo-section" aria-labelledby="decisions-title">
         <h2 id="decisions-title">${label('架构取舍与实现', 'Design decisions and implementation')}</h2>
         <div class="seo-decision-grid">${data.decisions.map((decision, decisionIndex) => `
-          <article class="seo-decision"><span>${String(decisionIndex + 1).padStart(2, '0')}</span><h3>${escapeHtml(decision.title)}</h3><p><strong>${label('难点', 'Challenge')}</strong>${escapeHtml(decision.problem)}</p><p><strong>${label('方案', 'Approach')}</strong>${escapeHtml(decision.choice)}</p><p><strong>${label('考虑', 'Reasoning')}</strong>${escapeHtml(decision.benefit)}</p></article>`).join('')}
+          <article class="seo-decision"><span>${String(decisionIndex + 1).padStart(2, '0')}</span><h3>${escapeHtml(decision.title)}</h3><p>${escapeHtml(decision.problem)}</p><p>${escapeHtml(decision.choice)}</p>${entry.key === 'scrm' ? '' : `<p>${escapeHtml(decision.benefit)}</p>`}</article>`).join('')}
         </div>
       </section>
-      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">${label('这套设计解决了什么', 'What the design addresses')}</h2><p>${escapeHtml(data.outcome)}</p></section>
-      <section class="seo-section" aria-labelledby="checks-title"><h2 id="checks-title">${label('验证关注点', 'Validation focus')}</h2><ul class="seo-checklist">${data.checks.map(check => `<li>${escapeHtml(check)}</li>`).join('')}</ul></section>
-      <section class="seo-section" aria-labelledby="role-title"><h2 id="role-title">${escapeHtml(data.responsibilityLabel || label('我的职责', 'My contribution'))}</h2><p>${escapeHtml(data.responsibility)}</p></section>
+      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">${entry.key === 'scrm' ? label('客户运营与权益', 'Customer operations and rewards') : label('实现结果', 'Result')}</h2><p>${escapeHtml(data.outcome)}</p></section>
+      ${entry.key === 'scrm' ? '' : `<section class="seo-section" aria-labelledby="checks-title"><h2 id="checks-title">${label('验证关注点', 'Validation focus')}</h2><ul class="seo-checklist">${data.checks.map(check => `<li>${escapeHtml(check)}</li>`).join('')}</ul></section>`}
+
       ${data.stage ? `<section class="seo-section seo-stage" aria-labelledby="stage-title"><h2 id="stage-title">${label('当前阶段', 'Current stage')}</h2><p>${escapeHtml(data.stage)}</p></section>` : ''}
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">${label('技术与主题', 'Technologies and topics')}</h2>${tags(data.tags)}</section>
     </article>
@@ -262,10 +262,11 @@ function renderHub() {
   ${siteHeader(homeHref, route)}
   <main id="main" class="seo-main">
     <nav class="seo-breadcrumbs" aria-label="${label('面包屑导航', 'Breadcrumbs')}"><a href="${homeHref}">${label('首页', 'Home')}</a><span aria-hidden="true">/</span><span aria-current="page">${label('项目案例', 'Projects')}</span></nav>
-    <header class="seo-lede"><p class="seo-kicker">PROJECTS / ENGINEERING IN DETAIL</p><h1>${label('项目案例与技术实践', 'Projects and engineering details')}</h1><p class="seo-thesis">${label('从业务问题，到架构取舍与实现。', 'From business problems to design decisions and implementation.')}</p><p class="seo-meta">${label('这里记录业务系统、AI 应用、AIGC 工作流的设计与实现。图示经过简化。', 'Design and implementation across business systems, AI applications and AIGC workflows. Diagrams are simplified.')}</p></header>
-    <section class="seo-section" aria-labelledby="cases-title"><h2 id="cases-title">${label('八个案例，展开看工程细节。', 'Eight case studies, with the engineering details.')}</h2><div class="seo-hub-grid">${cases.map(entry => `
-      <article class="seo-hub-card"><p class="seo-kicker">CASE ${String(entry.index + 1).padStart(2, '0')}</p><h2><a href="./${escapeHtml(entry.seo.slug)}/">${escapeHtml(entry.data.title)}</a></h2><p class="seo-meta">${escapeHtml(entry.data.meta)}</p><p>${escapeHtml(entry.data.thesis)}</p><p>${escapeHtml(entry.seo.description)}</p>${resultScaleMarkup(entry)}${entry.data.stage ? `<p class="seo-stage">${escapeHtml(entry.data.stage)}</p>` : ''}${tags(entry.data.tags)}<a href="./${escapeHtml(entry.seo.slug)}/">${label('阅读完整案例 ↗', 'Read the full case study ↗')}</a></article>`).join('')}
-    </div></section>
+    <header class="hub-title"><h1>${label('项目案例', 'Projects')}</h1></header>
+    <div class="hub-index">${cases.map(({data,seo}) => `
+      <article><a href="./${escapeHtml(seo.slug)}/"><h2>${escapeHtml(data.title)}</h2><span aria-hidden="true">↗</span></a>
+      <p class="hub-role">${escapeHtml(data.meta.split(' · ').slice(0,2).join(' · '))}</p><p>${escapeHtml(data.resultScale || data.thesis)}</p></article>`).join('')}
+    </div>
     ${contactAndFooter(homeHref)}`;
 }
 

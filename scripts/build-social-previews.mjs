@@ -62,7 +62,7 @@ for (const language of ['zh', 'en']) {
       heading: escape(item.title),
       skills: escape(item.thesis),
       proof: escape(proof),
-      nodes: nodes([item.flow[0].name, item.flow[1].name, item.flow[3].name]),
+      nodes: nodes([item.flow[0].name, item.flow[1].name, item.flow.at(-1).name]),
       diagramNote: technicalProject ? stageNote : (english ? 'A simplified view of the project' : '项目流程简图'),
       domain: 'owenpi-alt.github.io/' + (english ? 'en/' : '') + 'projects/' + escape(config.cases[key].slug) + '/',
       foot: english ? 'Project notes' : '项目记录'

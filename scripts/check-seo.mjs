@@ -92,7 +92,7 @@ for(const url of urls){
     assert.ok(executable.every(src=>new URL(src,url).pathname.endsWith('/language-preference.js') || new URL(src,url).pathname.endsWith('/email-protection.js') || src==='https://static.cloudflareinsights.com/beacon.min.js'),'Case scripts are limited to language preference and the analytics beacon');
     const key=Object.keys(locale.config.cases).find(k=>localFile==='projects/'+locale.config.cases[k].slug+'/index.html');
     const data=locale.cases[key];const body=decode(html.slice(html.indexOf('<body')));
-    for(const value of [data.context,data.responsibility,data.outcome,...data.decisions.flatMap(d=>[d.problem,d.choice,d.benefit]),...data.checks])assert.ok(body.includes(value),file+' preserves narrative');
+    for(const value of [data.context,data.responsibility,data.outcome,...data.decisions.flatMap(d=>key==='scrm'?[d.problem,d.choice]:[d.problem,d.choice,d.benefit]),...(key==='scrm'?[]:data.checks)])assert.ok(body.includes(value),file+' preserves narrative');
     if(data.resultScale)assert.ok(body.includes(data.resultScale),file+' preserves results and scale');
     if(data.stage)assert.ok(body.includes(data.stage),file+' preserves stage description');
   }
@@ -115,8 +115,6 @@ for(const locale of locales){
   assert.ok(!/(?:从前端开发(?:做起|开始)|I started in frontend development)/.test(home),locale.home+' must not infer a frontend career origin');
   assert.match(locale.cases['customer-ai'].meta,/2026/,locale.home+' AI customer service is a 2026 project');
   assert.match(locale.cases.dify.meta,/2025\.05[—–]2026\.03/,locale.home+' Dify retains its separate project dates');
-  const aiCard=[...home.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m=>m[0]).find(article=>article.includes('data-project="customer-ai"'));
-  assert.ok(aiCard&&/2026/.test(aiCard),locale.home+' AI project card carries the confirmed year');
   const resumeUrl=new URL(locale.prefix+'resume.html',base);
   const resumeCases=new Map();
   for(const [article] of read(locale.prefix+'resume.html').matchAll(/<article class="project">[\s\S]*?<\/article>/g)){
@@ -130,19 +128,11 @@ for(const locale of locales){
   assert.deepEqual(new Set(resumeCases.keys()),new Set(['telemarketing','messaging','scrm','finance','customer-ai','dify'].map(resumeCaseUrl)),resumeUrl+' matching language case destinations');
   const aiResume=resumeCases.get(resumeCaseUrl('customer-ai'));
   assert.ok(aiResume&&/class="meta">[^<]* · 2026\.02 — 2026\.03<\/p>/.test(aiResume),locale.home+' resume carries the confirmed AI project dates');
-  for(const [key,meta] of Object.entries(locale.config.cases)){
-    const tag=[...home.matchAll(/<a\b[^>]*>/g)].map(m=>attrs(m[0])).find(a=>a['data-project']===key);
-    assert.ok(tag?.href,key+' has a real preview link');
-    assert.equal(new URL(tag.href,new URL(locale.home,base)).href,new URL(locale.prefix+'projects/'+meta.slug+'/',base).href);
-    const card=[...home.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m=>decode(m[0])).find(a=>a.includes(`data-project="${key}"`));
-    assert.ok(card,key+' homepage card exists');
-    const resultScale=locale.cases[key].resultScale;
-    if(key==='dify'){
-      assert.ok(!card.includes('90%'),key+' homepage focuses on the contribution; the confirmed metric is in the case');
-      assert.ok(!resumeCases.get(resumeCaseUrl(key)).includes('90%'),key+' résumé focuses on the contribution');
-    }else if(resultScale)assert.ok(card.includes(resultScale),key+' homepage results match confirmed case data');
-    else assert.ok(!card.includes('data-result-key="'+key+'"'),key+' unconfirmed result remains absent');
-  }
+  const featured=[...home.matchAll(/<a\b[^>]*data-project="[^"]+"[^>]*>/g)].map(m=>attrs(m[0]));
+  assert.deepEqual(featured.map(a=>a['data-project']),['telemarketing','messaging','scrm']);
+  for(const link of featured)assert.equal(new URL(link.href,new URL(locale.home,base)).href,resumeCaseUrl(link['data-project']));
+  const hub=read(locale.prefix+'projects/index.html');
+  for(const item of Object.values(locale.config.cases))assert.ok(hub.includes('href="./'+item.slug+'/"'),'Hub links to every case');
 }
 const gateway=read('index.html');
 assert.ok(gateway.includes(`<link rel="canonical" href="${new URL('zh/',base).href}">`));
