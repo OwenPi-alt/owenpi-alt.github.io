@@ -48,7 +48,7 @@
 
 ## 项目合作入口
 
-首页提供招聘简历和项目咨询两个入口。联系区展示微信二维码（皮卡丘）、业务邮箱（点击显示）和 [GitHub](https://github.com/OwenPi-alt)。二维码展示 WebP，保留 `assets/wechat-qr.jpg` 及 `assets/wechat-qr.png` 备份。尚未确认的成果与规模暂不展示；确认后按 `TODO-待填清单.md` 更新。
+首页提供招聘简历和项目咨询两个入口。联系区展示微信二维码（皮卡丘）、[Telegram @PiKaQiu82](https://t.me/PiKaQiu82)、业务邮箱（点击显示）和 [GitHub](https://github.com/OwenPi-alt)。二维码展示 WebP，保留 `assets/wechat-qr.jpg` 及 `assets/wechat-qr.png` 备份。尚未确认的成果与规模暂不展示；确认后按 `TODO-待填清单.md` 更新。
 
 [提交项目需求](https://github.com/OwenPi-alt/owenpi-alt.github.io/issues/new?template=project-inquiry.yml)
 
@@ -104,7 +104,7 @@ Google Search Console 的站点所有权验证、站点地图提交及收录监�
 
 Cloudflare Web Analytics 脚本已部署至中英文首页、简历与案例页；数据需在 Cloudflare 后台核对。后续域名同步项见 `TODO-待填清单.md`。分享图保留 PNG 并提供 WebP 版本。
 
-项目图为技术思路示意。职业案例使用本人提供的事实；AIGC 案例按已有功能、技术和实现展开，不补造客户交付或未经确认的吞吐、性能及业务效果指标。服务方向说明合作范围，不代表每类服务均已有客户案例。联系方式仅公开本人授权的业务邮箱与 GitHub；页面不包含其他私人联系方式、内部源码或源简历文件。
+项目图为技术思路示意。职业案例使用本人提供的事实；AIGC 案例按已有功能、技术和实现展开，不补造客户交付或未经确认的吞吐、性能及业务效果指标。服务方向说明合作范围，不代表每类服务均已有客户案例。联系方式为站长确认公开的微信、Telegram、业务邮箱和 GitHub；页面不包含其他私人联系方式、内部源码或源简历文件。
 
 ## 后续绑定独立域名
 
