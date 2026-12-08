@@ -639,3 +639,53 @@
     .hero-description {text-wrap:pretty;}
   }
 }
+
+/* The portfolio has two entry points: employment and independent project work. */
+@media screen {
+  .audience-hero { padding-block:clamp(28px,5vw,72px) 30px; }
+  .audience-hero .hero-copy { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr); column-gap:clamp(28px,6vw,88px); align-items:start; text-align:left; }
+  .audience-hero .hero-copy > .intro,.audience-hero h1,.audience-hero .hero-description,.audience-hero .hero-proofline { grid-column:1; margin-inline:0; }
+  .audience-hero .intro { grid-row:1; justify-content:flex-start; }
+  .audience-hero h1 { grid-row:2; text-align:left; }
+  @media(min-width:1001px) { .audience-hero h1,html[lang="en"] .audience-hero h1 { font-size:clamp(42px,4.15vw,64px); } }
+  .audience-hero .hero-description { grid-row:3; text-align:left; max-width:44ch; }
+  .audience-hero .hero-proofline { grid-row:4; justify-content:flex-start; align-self:end; }
+  .audience-hero .audience-routes { grid-column:2;grid-row:1/5;display:grid;gap:12px;width:100%;margin:0;align-self:center; }
+  .audience-route { display:grid; gap:4px; border:1px solid #d2d2d7; border-radius:14px; padding:18px 20px; text-decoration:none; background:#fff; color:#1d1d1f; }
+  .audience-route:first-child { background:#f5f8fc; border-color:#c7d7eb; }
+  .audience-route:hover,.audience-route:focus-visible { border-color:#0066cc; }
+  .route-label { font-size:13px;color:#515154;font-weight:600; }
+  .audience-route strong { font-size:clamp(17px,1.55vw,22px);line-height:1.38;letter-spacing:-.02em; }
+  .audience-route small { color:#515154;font-size:14px;line-height:1.5; }
+  .route-action,.engagement a,.case-next a { color:#0066cc;font-weight:600; }
+  .route-action { margin-top:4px;font-size:15px; }
+  .engagement { padding-block:clamp(24px,4vw,48px); }
+  .engagement-heading h2 { font-size:clamp(27px,3vw,38px);letter-spacing:-.035em; }
+  .engagement-heading p,.engagement article p,.engagement-start p,.case-next p { color:#515154;line-height:1.65;margin:6px 0 12px; }
+  .service-options { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-block:18px 24px; }
+  .service-options article { border-top:1px solid #ccc;padding-top:16px;display:flex;flex-direction:column;align-items:flex-start; }
+  .service-options h3,.engagement-start h3,.case-next h2 { font-size:20px;letter-spacing:-.025em;line-height:1.4;margin:0; }
+  .service-options a { margin-top:auto; }
+  .engagement-start { background:#f5f5f7;padding:20px 24px;border-radius:12px;display:flex;align-items:center;gap:24px;justify-content:space-between; }
+  .engagement-start div {max-width:72ch;} .engagement-start a {flex:none;}
+  .case-group { margin-block:24px; }
+  .case-group > h2 {color:#585860;font-size:15px;font-weight:600;margin:0;border-bottom:1px solid #d2d2d7;padding-bottom:8px;}
+  .hub-index h3 {font-size:clamp(19px,2.4vw,26px);margin:0;}
+  .hub-index a:hover h3,.hub-index a:focus-visible h3 {text-decoration:underline;}
+  .case-next {display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px;padding:24px;background:#f5f5f7;border-radius:14px;}
+  .case-next div+div {border-left:1px solid #d2d2d7;padding-left:24px;}
+  @media(max-width:1000px) {
+    .audience-hero .hero-copy {display:flex;align-items:stretch;}
+    .audience-hero h1,.audience-hero .hero-description,.audience-hero .intro {text-align:left;}
+    .audience-hero .hero-description {margin-top:12px;}
+    .audience-hero .hero-proofline {align-self:stretch;margin-block:20px;}
+    .audience-hero .audience-routes {grid-template-columns:1fr 1fr;align-self:stretch;gap:8px;}
+    .audience-route {padding:12px 10px;align-content:start;}
+    .audience-route strong {display:none;}
+    .route-label {color:#1d1d1f;font-size:16px;}
+    .audience-route small {font-size:13px;}
+    .service-options,.case-next {grid-template-columns:1fr;}
+    .engagement-start {display:block;padding:18px;}
+    .case-next div+div {border-left:0;padding:16px 0 0;border-top:1px solid #d2d2d7;}
+  }
+}

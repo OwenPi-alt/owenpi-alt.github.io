@@ -180,16 +180,27 @@ function siteHeader(homeHref, route) {
   return `<a class="skip-link" href="#main">${label('跳到主要内容', 'Skip to main content')}</a>
   <header class="seo-header">
     <a class="seo-brand" href="${homeHref}" aria-label="${escapeHtml(label(`${config.name}，返回首页`, `${config.name}, home`))}"><span aria-hidden="true">w.</span><span>${escapeHtml(config.name)}</span></a>
-    <nav aria-label="${label('主导航', 'Main navigation')}"><a class="seo-home-link" href="${homeHref}">${label('返回作品集', 'Back to portfolio')}</a><span class="language-switch" role="group" aria-label="${label('选择语言', 'Language')}"><a href="${relativeRoute(route, alternates.zh)}" lang="zh-CN" hreflang="zh-CN"${english ? '' : ' aria-current="page"'}>中文</a><a href="${relativeRoute(route, alternates.en)}" lang="en" hreflang="en"${english ? ' aria-current="page"' : ''}>EN</a></span><a class="button button-primary" href="${homeHref}#contact" data-email-action="send">${label('聊聊合作 ↗', 'Email me ↗')}</a></nav>
+    <nav aria-label="${label('主导航', 'Main navigation')}"><a class="seo-home-link" href="${homeHref}">${label('返回作品集', 'Back to portfolio')}</a><span class="language-switch" role="group" aria-label="${label('选择语言', 'Language')}"><a href="${relativeRoute(route, alternates.zh)}" lang="zh-CN" hreflang="zh-CN"${english ? '' : ' aria-current="page"'}>中文</a><a href="${relativeRoute(route, alternates.en)}" lang="en" hreflang="en"${english ? ' aria-current="page"' : ''}>EN</a></span><a class="button button-primary" href="${homeHref}#contact">${label('联系我 ↗', 'Contact ↗')}</a></nav>
   </header>`;
 }
 
-function contactAndFooter(homeHref) {
-  return `<section class="seo-contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">${label('有类似的项目？', 'Working on something similar?')}</h2>
-      <p>${label('可以发一封邮件，简单写明要做什么、已有的系统和时间要求。', 'Email me a short description of the work, what you already have and your timeline.')}</p>
-      <a class="button button-primary" href="${homeHref}#contact" data-email-action="send">${label('发送合作邮件 ↗', 'Send an email ↗')}</a>
-    </section>
+function contactAndFooter(homeHref, entry) {
+  const resumeHref = homeHref + (english ? 'resume.html' : '../resume.html');
+  const prompts = {
+    commerce: label('订单已经成功，门店却没接到通知？可以从订单状态和终端回执查起。', 'Order accepted, but the store never saw it? Start with the order state and the terminal acknowledgement.'),
+    finance: label('如果合同余额和流水对不上，可以先描述一笔差异是怎样出现的。', 'If receipts and contract balances disagree, describe one discrepancy and how you found it.'),
+    telemarketing: label('遇到慢查询、超时或拆分难题，可以先说明哪个操作变慢、在什么负载下发生。', 'For timeouts or a difficult migration, start with the affected operation and the load at which it slows down.'),
+    messaging: label('消息积压或账单重算出了问题？可以先说明渠道、批次及预期结果。', 'If messages are backing up or a bill needs recalculation, describe the channel, batch and expected result.'),
+    scrm: label('需要多账号接待或业务系统对接？先说有哪些系统、座席要完成哪一步操作。', 'For a shared inbox or CRM integration, describe your existing systems and the task an agent needs to complete.'),
+    'customer-ai': label('想把知识库接入客服？可以先选一类咨询，约定何时答复、何时转人工。', 'For a support assistant, start with one inquiry type and decide when it should answer or hand off.'),
+    dify: label('选一个最常问的问题，说明数据从哪里查、什么样的答复算正确。', 'Pick one recurring question, its source of truth and what a correct answer should contain.'),
+    aigc: label('生成任务容易中断？可以从一次失败任务说起，看哪些记录能帮助恢复。', 'If a generation job stalls, start with one failed attempt and the records available for recovery.')
+  };
+  return `<section class="case-next" aria-label="${label('下一步','Next steps')}">
+      <div><h2>${label('招聘沟通','Hiring')}</h2><p>${label('查看我的完整工作经历、职责和单页简历。','Review my experience, responsibilities and one-page résumé.')}</p>
+      <a href="${resumeHref}">${label('查看简历','View résumé')} →</a></div>
+      <div><h2>${label('项目合作','Project work')}</h2><p>${entry ? prompts[entry.key] : label('看看可以合作的范围，以及第一阶段能交付什么。','See where I can help and what we can deliver in the first stage.')}</p>
+      <a href="${homeHref}${entry ? '#contact' : '#services'}">${entry ? label('联系我聊需求','Discuss a project') : label('了解合作方式','Explore project work')} →</a></div></section>
   </main>
   <footer class="seo-footer"><span>${escapeHtml(config.name)} · ${label('架构与工程', 'Architecture &amp; Engineering')}</span><nav aria-label="${label('页脚导航', 'Footer navigation')}"><a href="${homeHref}">${label('返回作品集', 'Back to portfolio')}</a><a href="${homeHref}${english ? 'resume.html' : '../resume.html'}">${label('查看简历', 'Résumé')}</a><a href="${homeHref}#contact" data-email-action="reveal">${label('点击查看邮箱', 'Click to show email')}</a></nav></footer>
 </body>
@@ -255,7 +266,7 @@ function renderCase(entry) {
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">${label('技术与主题', 'Technologies and topics')}</h2>${tags(data.tags)}</section>
     </article>
     <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">${label('继续看其他案例', 'Explore more projects')}</h2><div class="seo-related-grid">${related.map(other => `<a href="../${escapeHtml(other.seo.slug)}/"><strong>${escapeHtml(other.data.title)}</strong><span>${escapeHtml(other.data.thesis)}</span></a>`).join('')}</div><a href="../">${label('查看全部项目案例 ↗', 'View all projects ↗')}</a></nav>
-    ${contactAndFooter(homeHref)}`;
+    ${contactAndFooter(homeHref, entry)}`;
 }
 
 function renderHub() {
@@ -276,10 +287,10 @@ function renderHub() {
   <main id="main" class="seo-main">
     <nav class="seo-breadcrumbs" aria-label="${label('面包屑导航', 'Breadcrumbs')}"><a href="${homeHref}">${label('首页', 'Home')}</a><span aria-hidden="true">/</span><span aria-current="page">${label('项目案例', 'Projects')}</span></nav>
     <header class="hub-title"><h1>${label('项目案例', 'Projects')}</h1></header>
-    <div class="hub-index">${cases.map(({data,seo}) => `
-      <article><a href="./${escapeHtml(seo.slug)}/"><h2>${escapeHtml(data.title)}</h2><span aria-hidden="true">↗</span></a>
-      <p class="hub-role">${escapeHtml(data.meta.split(' · ').slice(0,2).join(' · '))}</p><p>${escapeHtml(data.resultScale || data.thesis)}</p></article>`).join('')}
-    </div>
+    ${[[label('业务系统','Business systems'),cases.filter(entry=>entry.key!=='aigc')],[label('个人技术实践','Personal engineering work'),cases.filter(entry=>entry.key==='aigc')]].map(([heading,entries])=>`
+      <section class="case-group"><h2>${heading}</h2><div class="hub-index">${entries.map(({data,seo})=>`
+        <article><a href="./${escapeHtml(seo.slug)}/"><h3>${escapeHtml(data.title)}</h3><span aria-hidden="true">↗</span></a>
+        <p class="hub-role">${escapeHtml(data.meta.split(' · ').slice(0,2).join(' · '))}</p><p>${escapeHtml(data.resultScale || data.thesis)}</p></article>`).join('')}</div></section>`).join('')}
     ${contactAndFooter(homeHref)}`;
 }
 
