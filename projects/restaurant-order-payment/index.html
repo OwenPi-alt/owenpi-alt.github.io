@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="../../styles.css?v=9fdc5794d01e">
   <link rel="stylesheet" href="../../seo-pages.css?v=73f137b2ef8d">
   <link rel="stylesheet" href="../../bilingual.css?v=280c2246b661">
-  <link rel="stylesheet" href="../../workbench.css?v=3d3ae3e5fa7a">
+  <link rel="stylesheet" href="../../workbench.css?v=f233605c2052">
   <script src="../../language-preference.js?v=78333f505651" defer></script>
   <script src="../../email-protection.js?v=219efb1e70f8" defer></script>
   <script type="application/ld+json">{
@@ -104,7 +104,7 @@
   </header>
   <main id="main" class="seo-main">
     <nav class="seo-breadcrumbs" aria-label="面包屑导航"><a href="../../zh/">首页</a><span aria-hidden="true">/</span><a href="../">项目案例</a><span aria-hidden="true">/</span><span aria-current="page">餐饮订单与支付系统</span></nav>
-    <article class="seo-article">
+    <article class="seo-article" data-case="commerce">
       <header class="seo-lede">
 
         <h1>餐饮订单与支付系统</h1>
@@ -119,7 +119,7 @@
         <ol class="seo-case-flow"><li><b>01 / 业务入口</b><span>订单与门店操作</span></li><li><b>02 / 订单服务</b><span>组织核心业务流程</span></li><li><b>03 / 支付接入</b><span>对接支付网关</span></li><li><b>04 / 终端通知</b><span>长连接、推送与反馈</span></li></ol>
       </section>
       <section class="seo-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">架构取舍与实现</h2>
+        <h2 id="decisions-title">主要设计</h2>
         <div class="seo-decision-grid">
           <article class="seo-decision"><span>01</span><h3>订单流程与支付接入分开处理</h3><p>订单、支付与风控彼此关联，混在一起会放大修改和联调的影响。</p><p>以订单模块组织核心业务，承担支付网关开发，并与风控模块协作，分别处理业务流程与外部渠道接入。</p><p>订单流程调整和支付渠道接入有各自的修改位置，联调时也能分别检查业务状态与渠道返回。</p></article>
           <article class="seo-decision"><span>02</span><h3>长连接优先，Push 作为备用通道</h3><p>订单处理完成，并不等于门店或服务员已经收到通知。</p><p>系统通过 RabbitMQ 消费新订单通知，采用 Netty 长连接优先、极光 Push 兜底，串联门店打印与服务员推送。</p><p>长连接承担即时通知，Push 提供备用路径；两条通道仍需配合回执判断通知结果。</p></article>
@@ -134,8 +134,8 @@
     </article>
     <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">继续看其他案例</h2><div class="seo-related-grid"><a href="../contract-receipts-reconciliation/"><strong>业财系统 · 合同收款与回单核对</strong><span>一笔到账款里，多少算押金，多少冲抵合同应收？</span></a><a href="../dify-operations-assistant/"><strong>Dify 运营自助答疑</strong><span>把运营日常查询接入 360Teams：理解问题，再调用内部接口。</span></a><a href="../aigc-production-workflow/"><strong>AIGC 内容生产工作流</strong><span>生成请求超时后，怎样恢复任务，又不重复占用预算？</span></a></div><a href="../">查看全部项目案例 ↗</a></nav>
     <section class="seo-contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">聊聊你的技术需求。</h2>
-      <p>把业务目标、现有系统和交付范围发给我，一起梳理关键问题与实现路径。</p>
+      <h2 id="contact-title">有类似的项目？</h2>
+      <p>可以发一封邮件，简单写明要做什么、已有的系统和时间要求。</p>
       <a class="button button-primary" href="../../zh/#contact" data-email-action="send">发送合作邮件 ↗</a>
     </section>
   </main>

@@ -89,7 +89,7 @@ window.PORTFOLIO_CASE_STUDIES = {
     "meta": "Qifu Technology · Platform architecture and core development · May 2021–Mar 2026",
     "resultScale": "About 50 agents managed 300–500 WeCom accounts.",
     "thesis": "Built the backend for a shared WeCom workspace used by telesales and customer engagement teams to serve loan customers.",
-    "context": "Telesales and customer engagement teams used WeCom to serve loan customers. Chat messages went through the management backend and WeCom gateway. Separate integrations shared customer and loan order data with TMK (telesales), ICS (customer service) and CRM.",
+    "context": "When an agent replies, the management backend sends the message through Dubbo to the WeCom gateway. Customer records and loan orders follow a separate path between the platform, the telesales system (TMK), customer service (ICS) and CRM.",
     "flow": [
       {
         "name": "Agent sign-in",
@@ -106,15 +106,15 @@ window.PORTFOLIO_CASE_STUDIES = {
     ],
     "decisions": [
       {
-        "title": "Tenant isolation",
-        "problem": "Account queries, cached entries and concurrent operations had to stay within the right enterprise.",
-        "choice": "Used corp_id for tenant context and prefixed cache keys and distributed locks with the tenant identifier.",
+        "title": "Keeping accounts separate by enterprise",
+        "problem": "Several enterprises share the same service. Account lookups, cache reads and locks all need the same enterprise identifier.",
+        "choice": "I used corp_id to identify the current tenant and included it in cache keys and lock names. Two enterprises using the same business key therefore access separate cache entries and locks.",
         "benefit": "Each enterprise had its own account, cache and lock scope."
       },
       {
-        "title": "Contact requests and Moments",
-        "problem": "Operators needed to add customers, publish posts and track whether tasks had run.",
-        "choice": "Supported both DLL and RPA channels for contact requests. RPA managed account state, dispatched tasks, collected results and automated Moments publishing.",
+        "title": "Getting the result of a contact request",
+        "problem": "Agents could add a customer through either the DLL or the RPA integration. For RPA requests, the workspace needed both the account status and the result of the task.",
+        "choice": "RPA tracked account status, accepted tasks and reported their results. The same workflow let operators schedule Moments posts centrally.",
         "benefit": "Operators could schedule work and review feedback instead of repeating each action account by account."
       }
     ],
@@ -122,8 +122,8 @@ window.PORTFOLIO_CASE_STUDIES = {
       "Does the account belong to the enterprise making the query?",
       "Does the sign-in callback identify the correct messaging and WeCom accounts?"
     ],
-    "outcome": "Beyond messaging, the platform supported Moments campaigns, customer tags and reassignment, bulk group creation, conversation reviews and acquisition reporting. A third-party rewards service handled coupon and cash gift issuance, with campaign configuration and issuance records available to operations staff.",
-    "responsibility": "I led backend development from the ground up and designed the platform architecture. Agents handled conversations from multiple WeCom accounts in one desktop workspace.",
+    "outcome": "Operators can tag and reassign customers, create groups in bulk, review conversations and track customer acquisition. For campaigns, they configure coupons and cash gifts in the workspace. A third-party service issues the rewards, and staff can look up each issuance record.",
+    "responsibility": "At Qifu, I led backend development for Zhikexing from the ground up. I designed and built the core services for a desktop inbox where agents could read and reply across WeCom accounts.",
     "tags": [
       "Java",
       "Dubbo",

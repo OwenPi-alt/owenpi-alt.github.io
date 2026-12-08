@@ -178,8 +178,8 @@ function siteHeader(homeHref, route) {
 
 function contactAndFooter(homeHref) {
   return `<section class="seo-contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">${label('聊聊你的技术需求。', 'Let’s talk about what you’re building.')}</h2>
-      <p>${label('把业务目标、现有系统和交付范围发给我，一起梳理关键问题与实现路径。', 'Share your goals, current systems, and delivery scope. We can work through the key technical questions and a practical path forward.')}</p>
+      <h2 id="contact-title">${label('有类似的项目？', 'Working on something similar?')}</h2>
+      <p>${label('可以发一封邮件，简单写明要做什么、已有的系统和时间要求。', 'Email me a short description of the work, what you already have and your timeline.')}</p>
       <a class="button button-primary" href="${homeHref}#contact" data-email-action="send">${label('发送合作邮件 ↗', 'Send an email ↗')}</a>
     </section>
   </main>
@@ -215,22 +215,22 @@ function renderCase(entry) {
   ${siteHeader(homeHref, route)}
   <main id="main" class="seo-main">
     <nav class="seo-breadcrumbs" aria-label="${label('面包屑导航', 'Breadcrumbs')}"><a href="${homeHref}">${label('首页', 'Home')}</a><span aria-hidden="true">/</span><a href="../">${label('项目案例', 'Projects')}</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(data.title)}</span></nav>
-    <article class="seo-article">
+    <article class="seo-article" data-case="${entry.key}">
       <header class="seo-lede">
 
-        <h1>${escapeHtml(data.title)}</h1>
+        <h1>${entry.key === 'scrm' ? data.title.split(english ? ' | ' : '｜').map(part => '<span class="case-name-part">'+escapeHtml(part)+'</span>').join(' ') : escapeHtml(data.title)}</h1>
         <p class="seo-thesis" id="role-title">${escapeHtml(data.responsibility)}</p>
         <p class="seo-meta">${escapeHtml(data.meta)}</p>
         ${resultScaleMarkup(entry)}
       </header>
       <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">${entry.key === 'scrm' ? label('消息与业务系统怎样衔接', 'Messaging and business integrations') : label('业务背景', 'Project context')}</h2><p>${escapeHtml(data.context)}</p></section>
       <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">${label('处理流程', 'Workflow')}</h2>
+        <h2 id="flow-title">${entry.key === 'scrm' ? label('一条消息怎样发出去', 'Sending a message') : label('处理流程', 'Workflow')}</h2>
 
         <ol class="seo-case-flow">${data.flow.map((step, stepIndex) => `<li><b>${String(stepIndex + 1).padStart(2, '0')} / ${escapeHtml(step.name)}</b><span>${escapeHtml(step.detail)}</span></li>`).join('')}</ol>
       </section>
       <section class="seo-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">${label('架构取舍与实现', 'Design decisions and implementation')}</h2>
+        <h2 id="decisions-title">${entry.key === 'scrm' ? label('服务端的两个设计', 'Two backend decisions') : label('主要设计', 'Design decisions')}</h2>
         <div class="seo-decision-grid">${data.decisions.map((decision, decisionIndex) => `
           <article class="seo-decision"><span>${String(decisionIndex + 1).padStart(2, '0')}</span><h3>${escapeHtml(decision.title)}</h3><p>${escapeHtml(decision.problem)}</p><p>${escapeHtml(decision.choice)}</p>${entry.key === 'scrm' ? '' : `<p>${escapeHtml(decision.benefit)}</p>`}</article>`).join('')}
         </div>

@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="../../../styles.css?v=9fdc5794d01e">
   <link rel="stylesheet" href="../../../seo-pages.css?v=73f137b2ef8d">
   <link rel="stylesheet" href="../../../bilingual.css?v=280c2246b661">
-  <link rel="stylesheet" href="../../../workbench.css?v=3d3ae3e5fa7a">
+  <link rel="stylesheet" href="../../../workbench.css?v=f233605c2052">
   <script src="../../../language-preference.js?v=78333f505651" defer></script>
   <script src="../../../email-protection.js?v=219efb1e70f8" defer></script>
   <script type="application/ld+json">{
@@ -104,28 +104,28 @@
   </header>
   <main id="main" class="seo-main">
     <nav class="seo-breadcrumbs" aria-label="Breadcrumbs"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../">Projects</a><span aria-hidden="true">/</span><span aria-current="page">360 Zhikexing | WeCom SCRM platform</span></nav>
-    <article class="seo-article">
+    <article class="seo-article" data-case="scrm">
       <header class="seo-lede">
 
-        <h1>360 Zhikexing | WeCom SCRM platform</h1>
-        <p class="seo-thesis" id="role-title">I led backend development from the ground up and designed the platform architecture. Agents handled conversations from multiple WeCom accounts in one desktop workspace.</p>
+        <h1><span class="case-name-part">360 Zhikexing</span> <span class="case-name-part">WeCom SCRM platform</span></h1>
+        <p class="seo-thesis" id="role-title">At Qifu, I led backend development for Zhikexing from the ground up. I designed and built the core services for a desktop inbox where agents could read and reply across WeCom accounts.</p>
         <p class="seo-meta">Qifu Technology · Platform architecture and core development · May 2021–Mar 2026</p>
         <p class="project-result is-confirmed" data-result-key="scrm"><strong>Results / scale:</strong> <span>About 50 agents managed 300–500 WeCom accounts.</span></p>
       </header>
-      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">Messaging and business integrations</h2><p>Telesales and customer engagement teams used WeCom to serve loan customers. Chat messages went through the management backend and WeCom gateway. Separate integrations shared customer and loan order data with TMK (telesales), ICS (customer service) and CRM.</p></section>
+      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">Messaging and business integrations</h2><p>When an agent replies, the management backend sends the message through Dubbo to the WeCom gateway. Customer records and loan orders follow a separate path between the platform, the telesales system (TMK), customer service (ICS) and CRM.</p></section>
       <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">Workflow</h2>
+        <h2 id="flow-title">Sending a message</h2>
 
         <ol class="seo-case-flow"><li><b>01 / Agent sign-in</b><span>Accounts by enterprise</span></li><li><b>02 / Shared inbox</b><span>Dubbo backend</span></li><li><b>03 / Messaging</b><span>WeCom gateway</span></li></ol>
       </section>
       <section class="seo-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">Design decisions and implementation</h2>
+        <h2 id="decisions-title">Two backend decisions</h2>
         <div class="seo-decision-grid">
-          <article class="seo-decision"><span>01</span><h3>Tenant isolation</h3><p>Account queries, cached entries and concurrent operations had to stay within the right enterprise.</p><p>Used corp_id for tenant context and prefixed cache keys and distributed locks with the tenant identifier.</p></article>
-          <article class="seo-decision"><span>02</span><h3>Contact requests and Moments</h3><p>Operators needed to add customers, publish posts and track whether tasks had run.</p><p>Supported both DLL and RPA channels for contact requests. RPA managed account state, dispatched tasks, collected results and automated Moments publishing.</p></article>
+          <article class="seo-decision"><span>01</span><h3>Keeping accounts separate by enterprise</h3><p>Several enterprises share the same service. Account lookups, cache reads and locks all need the same enterprise identifier.</p><p>I used corp_id to identify the current tenant and included it in cache keys and lock names. Two enterprises using the same business key therefore access separate cache entries and locks.</p></article>
+          <article class="seo-decision"><span>02</span><h3>Getting the result of a contact request</h3><p>Agents could add a customer through either the DLL or the RPA integration. For RPA requests, the workspace needed both the account status and the result of the task.</p><p>RPA tracked account status, accepted tasks and reported their results. The same workflow let operators schedule Moments posts centrally.</p></article>
         </div>
       </section>
-      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">Customer operations and rewards</h2><p>Beyond messaging, the platform supported Moments campaigns, customer tags and reassignment, bulk group creation, conversation reviews and acquisition reporting. A third-party rewards service handled coupon and cash gift issuance, with campaign configuration and issuance records available to operations staff.</p></section>
+      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">Customer operations and rewards</h2><p>Operators can tag and reassign customers, create groups in bulk, review conversations and track customer acquisition. For campaigns, they configure coupons and cash gifts in the workspace. A third-party service issues the rewards, and staff can look up each issuance record.</p></section>
 
 
 
@@ -133,8 +133,8 @@
     </article>
     <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">Explore more projects</h2><div class="seo-related-grid"><a href="../ai-customer-service-rag/"><strong>AI Customer Support &amp; Knowledge Retrieval</strong><span>I contributed to support-message processing and routing based on business context.</span></a><a href="../restaurant-order-payment/"><strong>Restaurant Orders &amp; Payments</strong><span>An order can be processed while its notification is still waiting for a device acknowledgment.</span></a><a href="../contract-receipts-reconciliation/"><strong>Contract Receipts and Reconciliation</strong><span>How much of an incoming payment is a deposit, and how much settles the contract balance?</span></a></div><a href="../">View all projects ↗</a></nav>
     <section class="seo-contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Let’s talk about what you’re building.</h2>
-      <p>Share your goals, current systems, and delivery scope. We can work through the key technical questions and a practical path forward.</p>
+      <h2 id="contact-title">Working on something similar?</h2>
+      <p>Email me a short description of the work, what you already have and your timeline.</p>
       <a class="button button-primary" href="../../#contact" data-email-action="send">Send an email ↗</a>
     </section>
   </main>

@@ -625,3 +625,17 @@
   html[lang='en'] .hero-description {margin-top:12px;}
   html[lang='en'] .hero-proofline {margin-top:18px;}
 }
+@media screen {
+  .seo-page .seo-lede h1 .case-name-part { display:inline-block; color:#1d1d1f; }
+  .case-name-part + .case-name-part::before { content:"· "; color:#6e6e73; }
+  @media(max-width:650px) {
+    .seo-page .seo-lede h1 .case-name-part {display:block;}
+    .seo-page .seo-lede h1 .case-name-part + .case-name-part {font-size:.74em;margin-top:.25em;color:#515154;}
+    .case-name-part + .case-name-part::before {content:none;}
+    .seo-page .seo-section {margin-top:20px;padding-block:12px;}
+    [data-case="scrm"] .seo-case-flow {grid-template-columns:1fr;gap:0;margin-top:12px;}
+    [data-case="scrm"] .seo-case-flow li {display:grid;grid-template-columns:minmax(8em, .95fr) 1fr;align-items:baseline;padding:10px 0;min-height:0;}
+    [data-case="scrm"] .seo-case-flow span {margin:0;}
+    .hero-description {text-wrap:pretty;}
+  }
+}

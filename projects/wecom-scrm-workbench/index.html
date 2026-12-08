@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="../../styles.css?v=9fdc5794d01e">
   <link rel="stylesheet" href="../../seo-pages.css?v=73f137b2ef8d">
   <link rel="stylesheet" href="../../bilingual.css?v=280c2246b661">
-  <link rel="stylesheet" href="../../workbench.css?v=3d3ae3e5fa7a">
+  <link rel="stylesheet" href="../../workbench.css?v=f233605c2052">
   <script src="../../language-preference.js?v=78333f505651" defer></script>
   <script src="../../email-protection.js?v=219efb1e70f8" defer></script>
   <script type="application/ld+json">{
@@ -104,28 +104,28 @@
   </header>
   <main id="main" class="seo-main">
     <nav class="seo-breadcrumbs" aria-label="面包屑导航"><a href="../../zh/">首页</a><span aria-hidden="true">/</span><a href="../">项目案例</a><span aria-hidden="true">/</span><span aria-current="page">360 智客星｜企业微信 SCRM 平台</span></nav>
-    <article class="seo-article">
+    <article class="seo-article" data-case="scrm">
       <header class="seo-lede">
 
-        <h1>360 智客星｜企业微信 SCRM 平台</h1>
-        <p class="seo-thesis" id="role-title">我主导平台服务端从零搭建，负责架构与核心开发。座席在一个 PC 工作台上处理分布在多个企微账号里的客户会话。</p>
+        <h1><span class="case-name-part">360 智客星</span> <span class="case-name-part">企业微信 SCRM 平台</span></h1>
+        <p class="seo-thesis" id="role-title">我在奇富从零搭建智客星服务端，主导架构设计和核心开发。座席打开一个工作台，就能收发多个企微账号的客户消息。</p>
         <p class="seo-meta">奇富科技 · 平台架构与核心开发 · 项目周期 2021.05—2026.03</p>
         <p class="project-result is-confirmed" data-result-key="scrm"><strong>成果 / 规模：</strong> <span>约 50 名座席统一管理 300–500 个企业微信账号。</span></p>
       </header>
-      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">消息与业务系统怎样衔接</h2><p>电销和私域运营团队通过企业微信服务贷款客户。聊天消息由管理后台经企微网关收发；客户与贷款订单数据则通过 TMK（电销）、ICS（智能客服）和 CRM 互通。</p></section>
+      <section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">消息与业务系统怎样衔接</h2><p>座席回复客户时，消息从管理后台经 Dubbo 到企微网关，再发往企业微信。客户资料和贷款订单走另一条链路：平台与电销系统（TMK）、智能客服（ICS）和 CRM 交换业务数据。</p></section>
       <section class="seo-section" aria-labelledby="flow-title">
-        <h2 id="flow-title">处理流程</h2>
+        <h2 id="flow-title">一条消息怎样发出去</h2>
 
         <ol class="seo-case-flow"><li><b>01 / 座席登录</b><span>按企业绑定账号</span></li><li><b>02 / 聚合聊天</b><span>管理后台 · Dubbo</span></li><li><b>03 / 消息收发</b><span>企微网关</span></li></ol>
       </section>
       <section class="seo-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">架构取舍与实现</h2>
+        <h2 id="decisions-title">服务端的两个设计</h2>
         <div class="seo-decision-grid">
-          <article class="seo-decision"><span>01</span><h3>多租户的账号、缓存与锁</h3><p>多个企业共用服务端，账号查询、缓存和并发操作都需要区分企业。</p><p>以 corp_id 建立租户上下文，为缓存键和分布式锁增加租户前缀。</p></article>
-          <article class="seo-decision"><span>02</span><h3>加客户与朋友圈运营</h3><p>客户添加和朋友圈发布涉及重复操作，还需要知道任务是否执行完成。</p><p>通过 DLL 与 RPA 两种通道加微。RPA 处理账号状态、任务下发与结果回收，并用于朋友圈自动发布。</p></article>
+          <article class="seo-decision"><span>01</span><h3>先确定账号属于哪家企业</h3><p>不同企业共用一套服务。查账号要带上企业标识，读缓存和加锁时也要用同一个标识。</p><p>我用 corp_id 区分企业，缓存键和分布式锁都加上企业前缀。即使业务键同名，两家企业用的也是各自的缓存和锁。</p></article>
+          <article class="seo-decision"><span>02</span><h3>加好友任务发出去，结果怎么回来</h3><p>座席添加客户有 DLL 和 RPA 两条通道。走 RPA 时，工作台除了下发任务，还要知道账号当前状态和执行结果。</p><p>RPA 负责管理账号状态、接收任务并回传结果。朋友圈发布也接入了这套流程，运营人员可以集中安排发布。</p></article>
         </div>
       </section>
-      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">客户运营与权益</h2><p>除聚合聊天外，平台还支持朋友圈群发、客户标签、客户转接与继承、批量建群、会话质检及获客统计。优惠券和现金红包接入第三方权益平台，运营人员可配置活动、发放权益并查询记录。</p></section>
+      <section class="seo-section seo-value" aria-labelledby="value-title"><h2 id="value-title">客户运营与权益</h2><p>运营人员可以给客户打标签、转接客户、批量建群，也能查看会话质检和获客统计。做营销活动时，他们在工作台配置优惠券或现金红包；发放由第三方权益服务处理，发放记录可以回查。</p></section>
 
 
 
@@ -133,8 +133,8 @@
     </article>
     <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">继续看其他案例</h2><div class="seo-related-grid"><a href="../ai-customer-service-rag/"><strong>AI 客服与知识检索平台</strong><span>参与咨询消息与路由开发，结合业务上下文区分咨询场景。</span></a><a href="../restaurant-order-payment/"><strong>餐饮订单与支付系统</strong><span>订单已经处理，门店是否收到通知，要靠应用回执确认。</span></a><a href="../contract-receipts-reconciliation/"><strong>业财系统 · 合同收款与回单核对</strong><span>一笔到账款里，多少算押金，多少冲抵合同应收？</span></a></div><a href="../">查看全部项目案例 ↗</a></nav>
     <section class="seo-contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">聊聊你的技术需求。</h2>
-      <p>把业务目标、现有系统和交付范围发给我，一起梳理关键问题与实现路径。</p>
+      <h2 id="contact-title">有类似的项目？</h2>
+      <p>可以发一封邮件，简单写明要做什么、已有的系统和时间要求。</p>
       <a class="button button-primary" href="../../zh/#contact" data-email-action="send">发送合作邮件 ↗</a>
     </section>
   </main>

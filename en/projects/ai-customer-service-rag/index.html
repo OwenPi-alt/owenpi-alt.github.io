@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="../../../styles.css?v=9fdc5794d01e">
   <link rel="stylesheet" href="../../../seo-pages.css?v=73f137b2ef8d">
   <link rel="stylesheet" href="../../../bilingual.css?v=280c2246b661">
-  <link rel="stylesheet" href="../../../workbench.css?v=3d3ae3e5fa7a">
+  <link rel="stylesheet" href="../../../workbench.css?v=f233605c2052">
   <script src="../../../language-preference.js?v=78333f505651" defer></script>
   <script src="../../../email-protection.js?v=219efb1e70f8" defer></script>
   <script type="application/ld+json">{
@@ -104,7 +104,7 @@
   </header>
   <main id="main" class="seo-main">
     <nav class="seo-breadcrumbs" aria-label="Breadcrumbs"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../">Projects</a><span aria-hidden="true">/</span><span aria-current="page">AI Customer Support &amp; Knowledge Retrieval</span></nav>
-    <article class="seo-article">
+    <article class="seo-article" data-case="customer-ai">
       <header class="seo-lede">
 
         <h1>AI Customer Support &amp; Knowledge Retrieval</h1>
@@ -119,7 +119,7 @@
         <ol class="seo-case-flow"><li><b>01 / Message intake</b><span>Receive inquiries and persist records</span></li><li><b>02 / Scenario routing</b><span>Rules, classification, and context</span></li><li><b>03 / Knowledge retrieval</b><span>Relevance scores and thresholds</span></li><li><b>04 / Reply &amp; feedback</b><span>Citations, calls, and operational records</span></li></ol>
       </section>
       <section class="seo-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">Design decisions and implementation</h2>
+        <h2 id="decisions-title">Design decisions</h2>
         <div class="seo-decision-grid">
           <article class="seo-decision"><span>01</span><h3>Persist processing records before calling the model</h3><p>Message intake and model calls run at different speeds. After a failure, the system also needs to know which state the task reached.</p><p>The system receives messages through RabbitMQ, persists processing records, and invokes the model asynchronously. Duplicate-message checks, state-conditioned retries, and timeout cleanup manage the task lifecycle.</p><p>After a model-call failure, task records help determine whether to retry or clear a timed-out state, beyond the response from a single request.</p></article>
           <article class="seo-decision"><span>02</span><h3>Organize context and routing by support ticket</h3><p>Classifying only the latest sentence can miss the support ticket’s background and differences between business scenarios.</p><p>The routing pipeline combines rules, model classification, and knowledge retrieval in stages, with bounded context organized by support ticket. Routes support clarification, status queries, and human handoff.</p><p>Routing can use ticket history while retaining stage-by-stage decisions, helping locate classification or retrieval errors.</p></article>
@@ -134,8 +134,8 @@
     </article>
     <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">Explore more projects</h2><div class="seo-related-grid"><a href="../restaurant-order-payment/"><strong>Restaurant Orders &amp; Payments</strong><span>An order can be processed while its notification is still waiting for a device acknowledgment.</span></a><a href="../contract-receipts-reconciliation/"><strong>Contract Receipts and Reconciliation</strong><span>How much of an incoming payment is a deposit, and how much settles the contract balance?</span></a><a href="../dify-operations-assistant/"><strong>Dify Self-Service Assistant for Operations</strong><span>Let operations query internal systems from 360Teams by translating questions into API calls.</span></a></div><a href="../">View all projects ↗</a></nav>
     <section class="seo-contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Let’s talk about what you’re building.</h2>
-      <p>Share your goals, current systems, and delivery scope. We can work through the key technical questions and a practical path forward.</p>
+      <h2 id="contact-title">Working on something similar?</h2>
+      <p>Email me a short description of the work, what you already have and your timeline.</p>
       <a class="button button-primary" href="../../#contact" data-email-action="send">Send an email ↗</a>
     </section>
   </main>
