@@ -7,7 +7,6 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const out = path.resolve(process.argv[2] || path.join(root, 'assets'));
 const origin = 'https://owenpi-alt.github.io';
-const financeFirst = ['contract-receipts-reconciliation', 'marketing-messaging-platform'];
 
 async function render() {
   fs.mkdirSync(out, { recursive: true });
@@ -25,21 +24,10 @@ async function render() {
     for (const lang of ['zh', 'en']) {
       await page.goto(origin + (lang === 'en' ? '/en' : '') + '/resume.html');
       await page.evaluate(() => document.fonts.ready);
-      const save = suffix => page.pdf({
-        path: path.join(out, 'wang-zi-resume-' + suffix + lang + '.pdf'),
+      await page.pdf({
+        path: path.join(out, 'wang-zi-resume-' + lang + '.pdf'),
         tagged: true, preferCSSPageSize: true
       });
-      await save('');
-      await page.evaluate(slugs => {
-        const projects = document.querySelector('.projects');
-        const selected = slugs.map(slug => {
-          const link = projects.querySelector('h3 a[href$="/' + slug + '/"]');
-          if (!link) throw new Error('Missing project: ' + slug);
-          return link.closest('article');
-        });
-        projects.prepend(...selected);
-      }, financeFirst);
-      await save('finance-');
     }
   } finally {
     await browser.close();

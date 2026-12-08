@@ -103,11 +103,6 @@
     .payment-note { color: var(--muted); font-size: .9em; }
     .recent-role { margin:12px 0 0; color:var(--ink); font-size:13px; }
     .recent-role strong { color:var(--accent); }
-    .pdf-menu { position:relative; }
-    .pdf-menu summary { cursor:pointer; color:var(--accent); font-weight:600; padding:6px; }
-    .pdf-menu div { position:absolute; z-index:2; inset-inline-start:0; width:max-content; max-width:90vw; background:white; border:1px solid var(--line); border-radius:8px; padding:4px; }
-    .pdf-menu a { display:block; padding:8px; }
-    @media(max-width:600px) { .pdf-menu div { inset-inline-start:auto; inset-inline-end:0; } }
     @media print { .recent-role { font-size:9pt; margin-top:5px; } }
   </style>
   <link rel="stylesheet" href="../bilingual.css?v=280c2246b661">
@@ -146,10 +141,7 @@
     <a href="./">← Back to portfolio</a>
     <a href="./projects/">Projects</a>
     <span class="language-switch" role="group" aria-label="Language"><a href="../resume.html" lang="zh-CN" hreflang="zh-CN">中文</a><a href="./resume.html" lang="en" hreflang="en" aria-current="page">EN</a></span>
-    <details class="pdf-menu"><summary>Download PDF</summary><div>
-      <a class="download-pdf" href="../assets/wang-zi-resume-en.pdf" download>Senior Java backend</a>
-      <a class="download-pdf" href="../assets/wang-zi-resume-finance-en.pdf" download>Finance and billing</a>
-    </div></details>
+    <a class="download-pdf" href="../assets/wang-zi-resume-en.pdf" download>Download PDF</a>
     <button type="button" onclick="window.print()">Print</button>
   </nav>
   <main class="sheet">
