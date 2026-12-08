@@ -121,3 +121,5 @@ Cloudflare Web Analytics 脚本已部署至中英文首页、简历与案例页�
 需要撤销某次更新时，使用 `git revert <commit>` 创建回退提交并推送。不要通过强制推送覆盖历史。
 
 `output/` 用于本地浏览器验收资料，已被 Git 忽略，不随站点发布。
+
+中英文简历页面默认按通用 Java 岗的顺序展示。下载菜单另有业财版，复用同一份正文，只把合同收款和集团营销触达两个项目放到前面。安装 Playwright 与 Chrome 后，可执行 `node scripts/render-resumes.cjs` 重新生成四份 PDF；可用 `PLAYWRIGHT_PATH` 指定已有 Playwright 安装位置。

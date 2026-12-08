@@ -99,6 +99,14 @@
       .resume-summary p { margin: 0; }
     .resume-summary p + p { margin-top: .4em; }
     .payment-note { color: var(--muted); font-size: .9em; }
+    .recent-role { margin:12px 0 0; color:var(--ink); font-size:13px; }
+    .recent-role strong { color:var(--accent); }
+    .pdf-menu { position:relative; }
+    .pdf-menu summary { cursor:pointer; color:var(--accent); font-weight:600; padding:6px; }
+    .pdf-menu div { position:absolute; z-index:2; inset-inline-start:0; width:max-content; max-width:90vw; background:white; border:1px solid var(--line); border-radius:8px; padding:4px; }
+    .pdf-menu a { display:block; padding:8px; }
+    @media(max-width:600px) { .pdf-menu div { inset-inline-start:auto; inset-inline-end:0; } }
+    @media print { .recent-role { font-size:9pt; margin-top:5px; } }
   </style>
   <meta name="description" content="王子，资深 Java 后端工程师。近 15 年软件研发经验，5 年技术组长经验，带领过 8 人研发团队。主导电销系统微服务改造，负责营销触达平台架构与规则引擎开发。">
   <meta name="author" content="王子">
@@ -136,7 +144,10 @@
     <a href="./zh/">← 返回个人主页</a>
     <a href="./projects/">项目案例</a>
     <span class="language-switch" role="group" aria-label="选择语言"><a href="./resume.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a><a href="./en/resume.html" lang="en" hreflang="en">EN</a></span>
-    <a class="download-pdf" href="./assets/wang-zi-resume-zh.pdf" download>下载 PDF</a>
+    <details class="pdf-menu"><summary>下载 PDF</summary><div>
+      <a class="download-pdf" href="./assets/wang-zi-resume-zh.pdf" download>通用 Java 后端版</a>
+      <a class="download-pdf" href="./assets/wang-zi-resume-finance-zh.pdf" download>业财与计费版</a>
+    </div></details>
     <button type="button" onclick="window.print()">打印</button>
   </nav>
   <main class="sheet">
@@ -158,27 +169,29 @@
       <p>近年参与基于 LangChain4j、Dify 的 AI 客服与运营查询开发，熟悉消息路由、知识检索和业务接口衔接。</p>
     </div>
 
+    <p class="recent-role"><strong>最近一段经历</strong>　奇富科技 · Java 技术专家 / 技术组长 · 2018.04–2026.03</p>
+
     <section aria-labelledby="projects-title">
       <h2 id="projects-title">代表项目</h2>
       <div class="projects">
-        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">业财系统 · 合同收款与回单核对</a></h3><p class="meta">独立开发 · 应收管理与账务核对</p><p>独立开发合同收款与回单核对系统。到账认领前校验收款主体和剩余应收，再拆分押金与订单款；已确认收款退款时调减余额，回单编号通过 OCR 与原流水核对。</p></article>
-<article class="project">
-          <h3><a href="./projects/marketing-messaging-platform/">集团营销触达平台</a></h3>
-          <p class="meta">奇富科技 · 架构与核心开发 · 2020.05 — 2024.07</p>
-          <p>负责平台架构与核心开发，日均触达约 300 万–500 万次。XXL-JOB 按账期汇总渠道费用；月度重算先清理该区间的旧明细与汇总，失败批次留标记供重试。</p>
-        </article>
-<article class="project"><h3><a href="./projects/wecom-scrm-workbench/">360 智客星｜企业微信 SCRM 平台</a></h3><p class="meta">奇富科技 · 平台架构与核心开发 · 2021.05 — 2026.03</p><p>主导服务端从零开发，用 corp_id 区分不同企业的账号、缓存和锁。约 50 名座席集中管理 300–500 个企微账号。</p></article>
-<article class="project">
+        <article class="project">
           <h3><a href="./projects/java-telemarketing-architecture/">电销系统架构改造</a></h3>
           <p class="meta">奇富科技 · 开发 Leader · 2018.04 — 2026.03</p>
           <p>主导微服务拆分，处理锁竞争、超时和 OOM。坐席标签用有界线程池与 CompletableFuture 并行查询，单项失败仍返回其余结果。高峰期坐席规模 1,200+。</p>
         </article>
-<article class="project">
+        <article class="project">
+          <h3><a href="./projects/marketing-messaging-platform/">集团营销触达平台</a></h3>
+          <p class="meta">奇富科技 · 架构与核心开发 · 2020.05 — 2024.07</p>
+          <p>负责平台架构与核心开发，日均触达约 300 万–500 万次。XXL-JOB 按账期汇总渠道费用；月度重算先清理该区间的旧明细与汇总，失败批次留标记供重试。</p>
+        </article>
+        <article class="project"><h3><a href="./projects/wecom-scrm-workbench/">360 智客星｜企业微信 SCRM 平台</a></h3><p class="meta">奇富科技 · 平台架构与核心开发 · 2021.05 — 2026.03</p><p>主导服务端从零开发，用 corp_id 区分不同企业的账号、缓存和锁。约 50 名座席集中管理 300–500 个企微账号。</p></article>
+        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">业财系统 · 合同收款与回单核对</a></h3><p class="meta">独立开发 · 应收管理与账务核对</p><p>一笔到账可能同时包含押金和订单款。认领时先核对收款方和合同剩余应收，再拆分金额。发生退款后调减已收金额，回单编号用 OCR 读取，与原流水核对。</p></article>
+        <article class="project">
           <h3><a href="./projects/ai-customer-service-rag/">AI 客服与知识检索平台</a></h3>
           <p class="meta">奇富科技 · 参与咨询消息与路由模块开发 · 2026.02 — 2026.03</p>
           <p>参与咨询消息处理与路由开发。RabbitMQ 消息先落库，再异步调用模型；系统保留工单上下文和知识引用，可转人工。模拟测试中自助解决率为 65%。</p>
         </article>
-<article class="project">
+        <article class="project">
           <h3><a href="./projects/dify-operations-assistant/">Dify 运营自助答疑</a></h3>
           <p class="meta">奇富科技 · 参与项目建设 · 2025.05 — 2026.03</p>
           <p>参与运营自助查询开发。Dify 识别查询意图、提取参数并调用内部业务接口。</p>

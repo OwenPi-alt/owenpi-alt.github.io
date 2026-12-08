@@ -92,15 +92,23 @@
   @media screen { .projects {gap:14px;} .toolbar {flex-wrap:wrap;justify-content:flex-start;gap:10px;} .toolbar button {margin-left:auto;border-radius:22px;} .sheet {border-top:0;} .project h3 a {color:#0066cc;} }
     @media print { .project h3,.project .meta { display:inline; } .project .meta { margin-left:6px; } .projects {display:block;} .project {margin-bottom:5px;} h2 {margin:8px 0 4px;} .job {margin-bottom:4px;} .job p,.project p {line-height:1.35;} }
   @media print {
-      .sheet { zoom:.97; } .project p,.job p {font-size:9.1pt;line-height:1.36;}
+      .sheet { zoom:.95; } .project p,.job p {font-size:9.1pt;line-height:1.36;}
       .project {margin-bottom:8px;} .job {margin-bottom:6px;}
       .project .meta,.job time {font-size:8pt;} h3 {font-size:9.7pt;}
     }
   @media screen { .toolbar .download-pdf {color:#0066cc;font-weight:600;} }
-  @media print { .project {margin-bottom:6px;} .job {margin-bottom:4px;} h2 {margin-top:7px;} .intro {line-height:1.4;} }
+  @media print { .project {margin-bottom:4px;} .job {margin-bottom:3px;} h2 {margin-top:6px;} .intro {line-height:1.4;} }
       .resume-summary p { margin: 0; }
     .resume-summary p + p { margin-top: .4em; }
     .payment-note { color: var(--muted); font-size: .9em; }
+    .recent-role { margin:12px 0 0; color:var(--ink); font-size:13px; }
+    .recent-role strong { color:var(--accent); }
+    .pdf-menu { position:relative; }
+    .pdf-menu summary { cursor:pointer; color:var(--accent); font-weight:600; padding:6px; }
+    .pdf-menu div { position:absolute; z-index:2; inset-inline-start:0; width:max-content; max-width:90vw; background:white; border:1px solid var(--line); border-radius:8px; padding:4px; }
+    .pdf-menu a { display:block; padding:8px; }
+    @media(max-width:600px) { .pdf-menu div { inset-inline-start:auto; inset-inline-end:0; } }
+    @media print { .recent-role { font-size:9pt; margin-top:5px; } }
   </style>
   <link rel="stylesheet" href="../bilingual.css?v=280c2246b661">
   <meta name="description" content="Wang Zi has nearly 15 years in software development and five years as a technical team lead. His work spans telesales architecture, marketing messaging, orders, payments and AI support.">
@@ -138,7 +146,10 @@
     <a href="./">← Back to portfolio</a>
     <a href="./projects/">Projects</a>
     <span class="language-switch" role="group" aria-label="Language"><a href="../resume.html" lang="zh-CN" hreflang="zh-CN">中文</a><a href="./resume.html" lang="en" hreflang="en" aria-current="page">EN</a></span>
-    <a class="download-pdf" href="../assets/wang-zi-resume-en.pdf" download>Download PDF</a>
+    <details class="pdf-menu"><summary>Download PDF</summary><div>
+      <a class="download-pdf" href="../assets/wang-zi-resume-en.pdf" download>Senior Java backend</a>
+      <a class="download-pdf" href="../assets/wang-zi-resume-finance-en.pdf" download>Finance and billing</a>
+    </div></details>
     <button type="button" onclick="window.print()">Print</button>
   </nav>
   <main class="sheet">
@@ -160,27 +171,29 @@
       <p>More recently, I contributed to AI customer support and operations lookup tools built with LangChain4j and Dify. I’m familiar with message routing, knowledge retrieval and integration with business APIs.</p>
     </div>
 
+    <p class="recent-role"><strong>Most recent role</strong>　Qifu Technology · Java Technical Expert / Technical Team Lead · 2018.04–2026.03</p>
+
     <section aria-labelledby="projects-title">
       <h2 id="projects-title">Selected projects</h2>
       <div class="projects">
-        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">Contract Receipts and Reconciliation</a></h3><p class="meta">Sole developer · Accounts receivable and reconciliation</p><p>Built the receipts system independently. Before allocating a payment, it checks the payee and outstanding contract balance. Refunding a confirmed receipt reduces the balance. OCR extracts the reference for comparison with the original transaction.</p></article>
-<article class="project">
-          <h3><a href="./projects/marketing-messaging-platform/">Enterprise Marketing Messaging Platform</a></h3>
-          <p class="meta">Qifu Technology · Architecture &amp; core development · 2020.05 — 2024.07</p>
-          <p>Designed core services for about 3–5 million outreach events a day. XXL-JOB calculates channel charges by period. Monthly reruns clear the old line items and totals for that period before recalculation; failed runs are flagged for retry.</p>
-        </article>
-<article class="project"><h3><a href="./projects/wecom-scrm-workbench/">360 Zhikexing | WeCom SCRM Platform</a></h3><p class="meta">Qifu Technology · Platform architecture and core development · 2021.05 — 2026.03</p><p>Led backend development from the ground up. Used corp_id to separate each enterprise’s accounts, cache entries and locks. About 50 agents managed 300–500 WeCom accounts in one desktop inbox.</p></article>
-<article class="project">
+        <article class="project">
           <h3><a href="./projects/java-telemarketing-architecture/">Telesales System Modernization</a></h3>
           <p class="meta">Qifu Technology · Development lead · 2018.04 — 2026.03</p>
           <p>Led the migration to microservices and addressed contention, timeouts and out-of-memory errors. Agent tags are fetched with CompletableFuture and a bounded pool, preserving partial results if a lookup fails. Peak scale: 1,200+ seats.</p>
         </article>
-<article class="project">
+        <article class="project">
+          <h3><a href="./projects/marketing-messaging-platform/">Enterprise Marketing Messaging Platform</a></h3>
+          <p class="meta">Qifu Technology · Architecture &amp; core development · 2020.05 — 2024.07</p>
+          <p>Designed core services for about 3–5 million outreach events a day. XXL-JOB calculates channel charges by period. Monthly reruns clear the old line items and totals for that period before recalculation; failed runs are flagged for retry.</p>
+        </article>
+        <article class="project"><h3><a href="./projects/wecom-scrm-workbench/">360 Zhikexing | WeCom SCRM Platform</a></h3><p class="meta">Qifu Technology · Platform architecture and core development · 2021.05 — 2026.03</p><p>Led backend development from the ground up. Used corp_id to separate each enterprise’s accounts, cache entries and locks. About 50 agents managed 300–500 WeCom accounts in one desktop inbox.</p></article>
+        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">Contract Receipts and Reconciliation</a></h3><p class="meta">Sole developer · Accounts receivable and reconciliation</p><p>A receipt can cover both a deposit and an order payment. The system checks the payee and outstanding contract balance before splitting the amount. A refund reduces the recorded receipts total. OCR reads the bank reference for comparison with the original transaction.</p></article>
+        <article class="project">
           <h3><a href="./projects/ai-customer-service-rag/">AI Customer Support &amp; Knowledge Retrieval</a></h3>
           <p class="meta">Qifu Technology · Contributor to inquiry messaging &amp; routing · 2026.02 — 2026.03</p>
           <p>Contributed to inquiry handling and routing. RabbitMQ messages are persisted before asynchronous model calls. The system retains ticket context and citations and supports human handoff. Simulated self-service resolution: 65%.</p>
         </article>
-<article class="project">
+        <article class="project">
           <h3><a href="./projects/dify-operations-assistant/">Dify Self-Service Assistant for Operations</a></h3>
           <p class="meta">Qifu Technology · Project contributor · 2025.05 — 2026.03</p>
           <p>Contributed to an operations assistant that uses Dify to identify intent, extract parameters and query business APIs.</p>
