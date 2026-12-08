@@ -100,7 +100,11 @@
   @media print { .project {margin-bottom:4px;} .job {margin-bottom:3px;} h2 {margin-top:6px;} .intro {line-height:1.4;} }
       .resume-summary p { margin: 0; }
     .resume-summary p + p { margin-top: .4em; }
-    .payment-note { color: var(--muted); font-size: .9em; }
+    .project-note { margin-top:12px; padding-top:8px; border-top:1px solid var(--line); }
+    .project-note h3, .project-note p { display:inline; font-size:12px; }
+    .project-note p { margin:0 0 0 6px; }
+    @media print { .project-note { margin-top:5px; padding-top:3px; break-inside:avoid; }
+      .project-note h3, .project-note p { font-size:8.5pt; } }
     .recent-role { margin:12px 0 0; color:var(--ink); font-size:13px; }
     .recent-role strong { color:var(--accent); }
     @media print { .recent-role { font-size:9pt; margin-top:5px; } }
@@ -191,6 +195,7 @@
           <p>Contributed to an operations assistant that uses Dify to identify intent, extract parameters and query business APIs.</p>
         </article>
       </div>
+      <aside class="project-note" aria-labelledby="other-project-title"><h3 id="other-project-title">Other project experience</h3><p>China Smartpay: contributed to a payments project around early 2018.</p></aside>
     </section>
 <section aria-labelledby="experience-title">
       <h2 id="experience-title">Professional experience</h2>
@@ -214,7 +219,6 @@
         <div class="job-title"><h3>Shanghai Dijiesi · Software Engineer</h3><time>2011.11 — 2013.06</time></div>
         <p>Maintained and developed business portal interfaces.</p>
       </article>
-      <p class="payment-note">Around early 2018, I contributed to a China Smartpay project.</p>
     </section>
 <section aria-labelledby="skills-title">
       <h2 id="skills-title">Technical skills</h2>

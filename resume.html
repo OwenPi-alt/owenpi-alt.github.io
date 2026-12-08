@@ -98,7 +98,11 @@
   @media print { .project {margin-bottom:10px;} .job {margin-bottom:7px;} h2 {margin-top:11px;} }
       .resume-summary p { margin: 0; }
     .resume-summary p + p { margin-top: .4em; }
-    .payment-note { color: var(--muted); font-size: .9em; }
+    .project-note { margin-top:12px; padding-top:8px; border-top:1px solid var(--line); }
+    .project-note h3, .project-note p { display:inline; font-size:12px; }
+    .project-note p { margin:0 0 0 6px; }
+    @media print { .project-note { margin-top:5px; padding-top:3px; break-inside:avoid; }
+      .project-note h3, .project-note p { font-size:8.5pt; } }
     .recent-role { margin:12px 0 0; color:var(--ink); font-size:13px; }
     .recent-role strong { color:var(--accent); }
     @media print { .recent-role { font-size:9pt; margin-top:5px; } }
@@ -189,6 +193,7 @@
           <p>参与运营自助查询开发。Dify 识别查询意图、提取参数并调用内部业务接口。</p>
         </article>
       </div>
+      <aside class="project-note" aria-labelledby="other-project-title"><h3 id="other-project-title">其他项目经历</h3><p>中国支付通 · 约 2018 年初参与支付系统项目。</p></aside>
     </section>
 <section aria-labelledby="experience-title">
       <h2 id="experience-title">工作经历</h2>
@@ -212,7 +217,6 @@
         <div class="job-title"><h3>上海狄杰斯 · 软件工程师</h3><time>2011.11 — 2013.06</time></div>
         <p>负责业务门户的前端维护与迭代。</p>
       </article>
-      <p class="payment-note">约在 2018 年初，参与过中国支付通的一个支付项目。</p>
     </section>
 <section aria-labelledby="skills-title">
       <h2 id="skills-title">技术栈</h2>
