@@ -20,25 +20,25 @@
     },
     "telemarketing": {
       "slug": "java-telemarketing-architecture",
-      "title": "Java Telemarketing Architecture: Services, JVM, and Data Access | Wang Zi",
-      "description": "Led Qifu’s service decomposition and JVM, SQL, and cache work. The calling system served 1,200+ agents during peak periods.",
+      "title": "Telesales System Modernization: Services, JVM, and Data Access | Wang Zi",
+      "description": "Led the migration to microservices and worked on JVM, SQL and cache tuning. The telesales platform supported 1,200+ seats at peak.",
       "image": "assets/og-en-telemarketing.png"
     },
     "customer-ai": {
       "slug": "ai-customer-service-rag",
-      "title": "AI Customer Support and RAG: Routing, Context, and Citations | Wang Zi",
+      "title": "AI Customer Support & Knowledge Retrieval: Routing, Context, and Citations | Wang Zi",
       "description": "Qifu AI customer service, February–March 2026: contributed to message processing and routing. Simulated testing recorded a 65% self-service resolution rate.",
       "image": "assets/og-en-customer-ai.png"
     },
     "messaging": {
       "slug": "marketing-messaging-platform",
-      "title": "Marketing Messaging: Kafka, Rules, and Channel Integration | Wang Zi",
+      "title": "Enterprise Marketing Messaging Platform: Kafka, Rules, and Channel Integration | Wang Zi",
       "description": "Qifu marketing messaging platform: Kafka, rule chains and channel dispatch; typical daily outreach of about 3–5 million and 30–50 million per day during major promotions.",
       "image": "assets/og-en-messaging.png"
     },
     "dify": {
       "slug": "dify-operations-assistant",
-      "title": "Dify Operations Assistant: Intent, Parameters, and Business APIs | Wang Zi",
+      "title": "Dify Self-Service Assistant for Operations: Intent, Parameters, and Business APIs | Wang Zi",
       "description": "Contributed to a Dify assistant that lets operations staff look up business data, statuses and rules in 360Teams. The workflow identifies intent, extracts parameters and calls internal APIs.",
       "image": "assets/og-en-dify.png"
     },

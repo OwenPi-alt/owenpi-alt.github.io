@@ -134,6 +134,14 @@ for(const locale of locales){
   const featured=[...home.matchAll(/<a\b[^>]*data-project="[^"]+"[^>]*>/g)].map(m=>attrs(m[0]));
   assert.deepEqual(featured.map(a=>a['data-project']),['telemarketing','messaging','scrm']);
   for(const link of featured)assert.equal(new URL(link.href,new URL(locale.home,base)).href,resumeCaseUrl(link['data-project']));
+  // A project must have the same visible name everywhere it links to the same case.
+  for(const [key, data] of Object.entries(locale.cases)){
+    const url=resumeCaseUrl(key);
+    const resumeCard=resumeCases.get(url);
+    if(resumeCard)assert.equal(decode(resumeCard.match(/<h3>\s*<a[^>]*>([^<]+)<\/a>/)[1]),data.title,url+' résumé project name');
+    const card=[...home.matchAll(/<a class="work-entry"[^>]*data-project="([^"]+)"[^>]*><div><h3>([^<]+)<\/h3>/g)].find(m=>m[1]===key);
+    if(card)assert.equal(decode(card[2]),data.title,url+' featured project name');
+  }
   const hub=read(locale.prefix+'projects/index.html');
   for(const item of Object.values(locale.config.cases))assert.ok(hub.includes('href="./'+item.slug+'/"'),'Hub links to every case');
 }

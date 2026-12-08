@@ -97,8 +97,8 @@ window.PORTFOLIO_CASE_STUDIES = {
     ]
   },
   scrm: {
-    "title": "360 Zhikexing | WeCom SCRM platform",
-    "meta": "Qifu Technology · Platform architecture and core development · May 2021–Mar 2026",
+    "title": "360 Zhikexing | WeCom SCRM Platform",
+    "meta": "Qifu Technology · Platform architecture and core development · Employment 2018.04–2026.03 · Project 2021.05–2026.03",
     "resultScale": "About 50 agents managed 300–500 WeCom accounts.",
     "thesis": "Built the backend for a shared WeCom workspace used by telesales and customer engagement teams to serve loan customers.",
     "context": "When an agent replies, the management backend sends the message through Dubbo to the WeCom gateway. Customer records and loan orders follow a separate path between the platform, the telesales system (TMK), customer service (ICS) and CRM.",
@@ -191,9 +191,9 @@ window.PORTFOLIO_CASE_STUDIES = {
     ]
   },
   telemarketing: {
-    "title": "Outbound Calling Platform Modernization",
+    "title": "Telesales System Modernization",
     "meta": "Qifu Technology · Development lead · Employment 2018.04–2026.03 · Project 2018.04–2026.03",
-    "resultScale": "Peak-period agent count: 1,200+.",
+    "resultScale": "1,200+ seats at peak.",
     "thesis": "The monolith needed service decomposition alongside fixes for lock contention, timeouts, and out-of-memory failures.",
     "flow": [
       {
@@ -285,9 +285,9 @@ window.PORTFOLIO_CASE_STUDIES = {
     ]
   },
   messaging: {
-    "title": "Enterprise Customer Messaging Platform",
+    "title": "Enterprise Marketing Messaging Platform",
     "meta": "Qifu Technology · Architecture & core development · Employment 2018.04–2026.03 · Project 2020.05–2024.07",
-    "resultScale": "Typical daily outreach volume: approximately 3–5 million; during major promotions: approximately 30–50 million per day.",
+    "resultScale": "Approximately 3–5 million outreach events per day, rising to about 30–50 million per day during major promotions.",
     "thesis": "Kafka accepts the requests, a rule chain validates them, and channel strategies handle dispatch.",
     "flow": [
       {
