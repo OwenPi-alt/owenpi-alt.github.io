@@ -49,18 +49,16 @@ for (const language of ['zh', 'en']) {
   for (const [key, item] of Object.entries(cases)) {
     if (!config.cases[key]?.image) throw new Error('Missing ' + language + ' image target: ' + key);
     const source = item.meta.split(' · ');
-    const technicalProject = key === 'aigc' || key === 'quant';
+    const technicalProject = key === 'aigc';
     const proof = key === 'dify' ? source.slice(0, 2).join(' · ') : item.resultScale
       ? (key === 'customer-ai' ? (english ? 'Feb–Mar 2026 · ' : '2026.02—2026.03 · ') : '') + item.resultScale
       : technicalProject || key === 'customer-ai' ? item.meta : source.slice(0, 2).join(' · ');
-    const stageNote = key === 'quant'
-      ? (english ? 'Simulated backtests · Ledger reconciliation' : '模拟回测 · 独立账本核对')
-      : (english ? 'Task recovery · Budgets · Media checks' : '任务恢复 · 预算管理 · 媒体质检');
+    const stageNote = (english ? 'Task recovery · Budgets · Media checks' : '任务恢复 · 预算管理 · 媒体质检');
     await writeFile(resolve(output, key + '.html'), render({
       ...fields,
       title: escape(item.title + ' · ' + config.name),
       cardClass: ' case',
-      tag: technicalProject ? (key === 'aigc' ? 'AIGC WORKFLOW' : (english ? 'QUANTITATIVE BACKTESTING' : '量化策略回测')) : (english ? 'Project case study' : '项目案例'),
+      tag: technicalProject ? 'AIGC WORKFLOW' : (english ? 'Project case study' : '项目案例'),
       heading: escape(item.title),
       skills: escape(item.thesis),
       proof: escape(proof),

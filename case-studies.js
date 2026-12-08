@@ -1,5 +1,5 @@
 // Detailed case narratives. Business cases retain their confirmed role boundaries;
-// Technical cases describe workflows, backtesting mechanisms, and implementation details.
+// Technical cases describe workflows and implementation details.
 window.PORTFOLIO_CASE_STUDIES = {
   commerce: {
     title: '餐饮订单与支付系统',
@@ -141,48 +141,6 @@ window.PORTFOLIO_CASE_STUDIES = {
       "XXL-JOB",
       "OCR"
     ]
-  },
-  quant: {
-    title: '量化策略研究与回测框架',
-    meta: '量化回测 · LEAN / C# / Python',
-    resultScale: '',
-    thesis: '先把信号、费用和资金变化对上，再看回测结果。',
-    context: '使用 LEAN / C# 计算策略信号，Python 独立模拟成交和资金变化，并逐笔核对费用与风险规则的影响。保留输入、参数、代码版本和交易明细，用于定位信号、成交假设与资金计算之间的差异。',
-    flow: [
-      { name: '行情与信号', detail: 'LEAN / C# 计算' },
-      { name: '独立账本', detail: 'Python 模拟成交' },
-      { name: '成本与风险', detail: '费用、现金与约束' },
-      { name: '交叉核对', detail: '逐笔明细与研究报告' }
-    ],
-    decisions: [
-      {
-        title: '信号计算与资金账本分别核对',
-        problem: '只看引擎最终统计，很难区分问题来自信号、成交假设还是资金计算。',
-        choice: '由 LEAN / C# 导出结构化策略信号，独立 Python 账本消费信号并模拟资金与成交路径，再使用独立窗口计算逐行核对。',
-        benefit: '出现差异时，可以分别检查信号窗口、成交假设和资金计算；信号计算阶段不下单。'
-      },
-      {
-        title: '风险判断使用扣费后净权益',
-        problem: '报告扣了费用，实际现金和风险判断却没扣，会使研究结论出现偏差。',
-        choice: '区分交易权益、净权益、实际扣款和收益归因，将手续费、滑点、资金费与结算纳入账本，风险控制使用扣费后净权益。',
-        benefit: '费用会改变后续可用资金和风险判断，逐笔记录可用于检查漏扣、重复扣费和归因错误。'
-      },
-      {
-        title: '保存输入、代码和逐笔结果',
-        problem: '输入、参数和代码变化后，如果只保留汇总图表，就难以解释结果差异。',
-        choice: '保存逐笔交易、决策原因、费用与风险记录，用脚本串联信号校验、回测和账本验收，并校验输入、代码与输出哈希。',
-        benefit: '重新运行时可以核对数据与代码版本，再从交易、费用和决策明细中查找结果差异。'
-      }
-    ],
-    checks: [
-      '策略信号与账本逐行核对后，是否存在遗漏、偏移或重复消费？',
-      '费用扣除和风险暂停是否真正改变可用现金、持仓及后续入场？',
-      '冻结同一组输入、代码和参数，能否复现明细与汇总结果？'
-    ],
-    outcome: '将策略信号、模拟成交和资金账本分开核对，并用逐笔记录与哈希记录各次实验。',
-    responsibilityLabel: '实现内容',
-    responsibility: '与 AI 协作开发信号计算、独立资金账本、风险规则、逐笔结果核对与 HTML 报告。',
-    tags: ['C# / LEAN', 'Python', '独立资金账本', '成本模型', '风险规则', '可复现研究']
   },
   telemarketing: {
     title: '电销系统架构改造',

@@ -22,9 +22,9 @@
 - `workbench.css`：浅色视觉主题；居中介绍、宽幅项目流程、紧凑案例列表，以及中英文移动端排版。
 - `portfolio.css`：服务列表、项目流程图示、交付流程与新版响应式样式。
 - `casebook.css`：架构交互面板、技术案例长页与更鲜明的内容层次。
-- `case-studies.js`：八个完整案例的数据，包含问题约束、链路、架构取舍、价值与验收关注点。
+- `case-studies.js`：七个完整案例的数据，包含问题约束、链路、架构取舍、价值与验收关注点。
 - `case-studies.en.js`：对应英文案例，保持同样的案例 key、职责和研发阶段边界。
-- `architecture-lab.js`：三个可切换的设计场景、十二个可探索的架构节点。
+- `architecture-lab.js`：两个可切换的设计场景、八个可探索的架构节点。
 - `architecture-lab.en.js`：英文设计场景与节点说明，供共享交互脚本使用。
 - `app.js`：首屏项目流程切换、筛选、案例预览与联系交互。首屏与详情共用案例数据。交互逻辑运行在浏览器；网页另加载 Cloudflare Web Analytics 脚本用于访问统计。
 - `resume.html`：独立精简简历；使用页面按钮打印或保存 PDF。
@@ -42,13 +42,13 @@
 
 职业起点为 Java 后端开发，另有前端开发经历。AI 客服与知识检索项目的时间为 2026.02—2026.03，个人职责为参与咨询消息与路由模块开发。Dify 运营自助答疑是独立项目，时间为 2025.05—2026.03。描述系统采用的技术机制时，不自动归为本人逐项独立实现。
 
-站长确认：营销触达日均量级约 300 万—500 万，大促期间日触达量级约 3,000 万—5,000 万；电销高峰期坐席规模 1,200+。不推断同时在线、送达成功或去重人数。AI 客服模拟测试中的自助解决率为 65%；餐饮系统日均订单 3,000+；Dify 运营自助解决率为 90%。AIGC 与量化案例按站长要求不展示成果指标。
+站长确认：营销触达日均量级约 300 万—500 万，大促期间日触达量级约 3,000 万—5,000 万；电销高峰期坐席规模 1,200+。不推断同时在线、送达成功或去重人数。AI 客服模拟测试中的自助解决率为 65%；餐饮系统日均订单 3,000+；Dify 运营自助解决率为 90%。AIGC 案例按站长要求不展示成果指标。
 
 公开文案直接介绍项目做了什么、使用哪些技术、解决什么问题；不添加身份或阶段标签，不补造客户、上线状态或业绩。中英文介绍、案例、SEO 与分享图一起维护。
 
 ## 项目合作入口
 
-首页提供招聘简历和项目咨询两个入口。联系区展示微信二维码（皮卡丘）、[Telegram @PiKaQiu82](https://t.me/PiKaQiu82)、业务邮箱（点击显示）和 [GitHub](https://github.com/OwenPi-alt)。二维码展示 WebP，保留 `assets/wechat-qr.jpg` 及 `assets/wechat-qr.png` 备份。尚未确认的成果与规模暂不展示；确认后按 `TODO-待填清单.md` 更新。
+首页提供招聘简历和项目咨询两个入口。联系区展示微信二维码（皮卡丘）、业务邮箱（点击显示）和 [GitHub](https://github.com/OwenPi-alt)。二维码展示 WebP，保留 `assets/wechat-qr.jpg` 及 `assets/wechat-qr.png` 备份。尚未确认的成果与规模暂不展示；确认后按 `TODO-待填清单.md` 更新。
 
 [提交项目需求](https://github.com/OwenPi-alt/owenpi-alt.github.io/issues/new?template=project-inquiry.yml)
 
@@ -86,7 +86,7 @@ node --test scripts/test-language-preference.mjs
 
 生成器不依赖 npm 包。`zh/index.html`、`projects/` 和 `en/projects/` 为生成文件，不单独改写，以免与来源内容漂移。生成后的 HTML 与 sitemap 一起提交，GitHub Pages 直接发布。
 
-中英文各九张分享图均为 1200×630。中文位于 `assets/og-*.png`，英文位于 `assets/og-en-*.png`。源模板是 `scripts/social-card.template.html`；执行 `node scripts/build-social-previews.mjs` 后，使用浏览器把 `output/social/` 与 `output/social/en/` 的对应 HTML 渲染为配置指定的 PNG。标题、结构化数据和图片须与可见内容一致。
+中英文各八张分享图均为 1200×630。中文位于 `assets/og-*.png`，英文位于 `assets/og-en-*.png`。源模板是 `scripts/social-card.template.html`；执行 `node scripts/build-social-previews.mjs` 后，使用浏览器把 `output/social/` 与 `output/social/en/` 的对应 HTML 渲染为配置指定的 PNG。标题、结构化数据和图片须与可见内容一致。
 
 中英文各页使用自己的 canonical；中文首页为 `/zh/`，英文首页为 `/en/`。两种首页的 `x-default` 指向通用入口 `/`，该入口不作为重复 canonical 页加入 sitemap。案例和简历的路径保持原样，其 `x-default` 仍指向对应中文内容页。每页提供互指的 `zh-CN`、`en` alternates，语言切换保留对应案例或简历。
 
@@ -104,7 +104,7 @@ Google Search Console 的站点所有权验证、站点地图提交及收录监�
 
 Cloudflare Web Analytics 脚本已部署至中英文首页、简历与案例页；数据需在 Cloudflare 后台核对。后续域名同步项见 `TODO-待填清单.md`。分享图保留 PNG 并提供 WebP 版本。
 
-项目图为技术思路示意。职业案例使用本人提供的事实；AIGC 与量化案例按已有功能、技术和实现展开，不补造客户交付、实盘经历或未经确认的吞吐、性能、盈利及业务效果指标。服务方向说明合作范围，不代表每类服务均已有客户案例。联系方式仅公开本人授权的业务邮箱与 GitHub；页面不包含其他私人联系方式、内部源码或源简历文件。
+项目图为技术思路示意。职业案例使用本人提供的事实；AIGC 案例按已有功能、技术和实现展开，不补造客户交付或未经确认的吞吐、性能及业务效果指标。服务方向说明合作范围，不代表每类服务均已有客户案例。联系方式仅公开本人授权的业务邮箱与 GitHub；页面不包含其他私人联系方式、内部源码或源简历文件。
 
 ## 后续绑定独立域名
 

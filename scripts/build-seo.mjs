@@ -57,7 +57,7 @@ requireAssetPath(config.ogImage, 'ogImage');
 if (!caseStudies || typeof caseStudies !== 'object' || Array.isArray(caseStudies)) throw new Error(`${dataFile} must define window.PORTFOLIO_CASE_STUDIES`);
 if (!config.cases || typeof config.cases !== 'object' || Array.isArray(config.cases)) throw new Error(`${configFile} must define cases`);
 
-const caseOrder = ['telemarketing', 'messaging', 'customer-ai', 'commerce', 'finance', 'dify', 'aigc', 'quant'];
+const caseOrder = ['telemarketing', 'messaging', 'customer-ai', 'commerce', 'finance', 'dify', 'aigc'];
 const keys = Object.keys(caseStudies).sort((a, b) => caseOrder.indexOf(a) - caseOrder.indexOf(b));
 if (keys.length !== caseOrder.length || keys.some(key => !caseOrder.includes(key))) throw new Error('Case data must match the editorial order');
 if (Object.keys(config.cases).length !== keys.length || keys.some(key => !Object.hasOwn(config.cases, key))) {
@@ -105,7 +105,7 @@ const image = imageObject(config.ogImage);
 const label = (zh, en) => english ? en : zh;
 const hubRoute = `${base}projects/`;
 const hubTitle = label(`项目案例与技术实践 | ${config.name}`, `Projects and Engineering Details | ${config.name}`);
-const hubDescription = label(`${config.name}的项目案例与技术实践：合同收款、餐饮订单与支付、电销架构、营销触达、AI 客服、Dify 运营问答，以及 AIGC 工作流与量化研究。介绍问题背景、技术选择、具体实现与职责。`, `Eight case studies in Java architecture, receivables, billing, AI workflows and quantitative research, covering technologies, design decisions, implementation and responsibilities.`);
+const hubDescription = label(`${config.name}的项目案例与技术实践：合同收款、餐饮订单与支付、电销架构、营销触达、AI 客服、Dify 运营问答，以及 AIGC 工作流。介绍问题背景、技术选择、具体实现与职责。`, `Seven case studies in Java architecture, receivables, billing, and AI workflows, covering technologies, design decisions, implementation and responsibilities.`);
 const localizedRoutes = route => {
   const suffix = route.slice(base.length);
   return { zh: suffix, en: `en/${suffix}` };
@@ -262,8 +262,8 @@ function renderHub() {
   ${siteHeader(homeHref, route)}
   <main id="main" class="seo-main">
     <nav class="seo-breadcrumbs" aria-label="${label('面包屑导航', 'Breadcrumbs')}"><a href="${homeHref}">${label('首页', 'Home')}</a><span aria-hidden="true">/</span><span aria-current="page">${label('项目案例', 'Projects')}</span></nav>
-    <header class="seo-lede"><p class="seo-kicker">PROJECTS / ENGINEERING IN DETAIL</p><h1>${label('项目案例与技术实践', 'Projects and engineering details')}</h1><p class="seo-thesis">${label('从业务问题，到架构取舍与实现。', 'From business problems to design decisions and implementation.')}</p><p class="seo-meta">${label('这里记录业务系统、AI 应用、AIGC 工作流和量化回测工具的设计与实现。图示经过简化。', 'Design and implementation across business systems, AI applications, AIGC workflows and quantitative backtesting. Diagrams are simplified.')}</p></header>
-    <section class="seo-section" aria-labelledby="cases-title"><h2 id="cases-title">${label('八个案例，展开看工程细节。', 'Eight case studies, with the engineering details.')}</h2><div class="seo-hub-grid">${cases.map(entry => `
+    <header class="seo-lede"><p class="seo-kicker">PROJECTS / ENGINEERING IN DETAIL</p><h1>${label('项目案例与技术实践', 'Projects and engineering details')}</h1><p class="seo-thesis">${label('从业务问题，到架构取舍与实现。', 'From business problems to design decisions and implementation.')}</p><p class="seo-meta">${label('这里记录业务系统、AI 应用、AIGC 工作流的设计与实现。图示经过简化。', 'Design and implementation across business systems, AI applications and AIGC workflows. Diagrams are simplified.')}</p></header>
+    <section class="seo-section" aria-labelledby="cases-title"><h2 id="cases-title">${label('七个案例，展开看工程细节。', 'Seven case studies, with the engineering details.')}</h2><div class="seo-hub-grid">${cases.map(entry => `
       <article class="seo-hub-card"><p class="seo-kicker">CASE ${String(entry.index + 1).padStart(2, '0')}</p><h2><a href="./${escapeHtml(entry.seo.slug)}/">${escapeHtml(entry.data.title)}</a></h2><p class="seo-meta">${escapeHtml(entry.data.meta)}</p><p>${escapeHtml(entry.data.thesis)}</p><p>${escapeHtml(entry.seo.description)}</p>${resultScaleMarkup(entry)}${entry.data.stage ? `<p class="seo-stage">${escapeHtml(entry.data.stage)}</p>` : ''}${tags(entry.data.tags)}<a href="./${escapeHtml(entry.seo.slug)}/">${label('阅读完整案例 ↗', 'Read the full case study ↗')}</a></article>`).join('')}
     </div></section>
     ${contactAndFooter(homeHref)}`;

@@ -1,5 +1,5 @@
 // Detailed case narratives. Business cases retain their confirmed role boundaries;
-// Technical cases describe workflows, backtesting mechanisms, and implementation details.
+// Technical cases describe workflows and implementation details.
 window.PORTFOLIO_CASE_STUDIES = {
   commerce: {
     title: 'Restaurant Orders & Payments',
@@ -141,48 +141,6 @@ window.PORTFOLIO_CASE_STUDIES = {
       "XXL-JOB",
       "OCR"
     ]
-  },
-  quant: {
-    title: 'Quant Research & Backtesting',
-    meta: 'Quantitative backtesting · LEAN / C# / Python',
-    resultScale: '',
-    thesis: 'Reconcile signals, costs, and cash movements before interpreting a backtest.',
-    context: 'LEAN / C# calculates strategy signals, while an independent Python ledger simulates fills and cash movements. Transaction records check costs and risk rules. Inputs, parameters, code versions and trade details are retained to locate differences in signals, execution assumptions and capital accounting.',
-    flow: [
-      { name: 'Market data & signals', detail: 'LEAN / C# calculations' },
-      { name: 'Independent ledger', detail: 'Python execution simulation' },
-      { name: 'Costs & risk', detail: 'Fees, cash, and constraints' },
-      { name: 'Reconciliation', detail: 'Trade records and research reports' }
-    ],
-    decisions: [
-      {
-        title: 'Check signals and capital accounting separately',
-        problem: 'An engine’s final statistics alone make it difficult to identify whether a discrepancy comes from signals, execution assumptions, or capital calculations.',
-        choice: 'Exported structured strategy signals from LEAN / C# for an independent Python ledger to consume and simulate cash and execution. Separate window calculations support row-by-row reconciliation, while the signal stage places no orders.',
-        benefit: 'Discrepancies can be investigated in signal windows, execution assumptions, and cash calculations separately. The signal stage places no orders.'
-      },
-      {
-        title: 'Base risk checks on net equity after costs',
-        problem: 'Deducting costs in a report without reflecting them in cash and risk decisions can distort research conclusions.',
-        choice: 'Distinguished trading equity, net equity, actual cash deductions, and return attribution. The ledger includes commissions, slippage, funding fees, and settlement, with risk controls based on net equity after costs.',
-        benefit: 'Costs affect subsequent available funds and risk decisions. Transaction records allow checks for omitted charges, duplicate charges, and incorrect attribution.'
-      },
-      {
-        title: 'Keep inputs, code, and transaction records',
-        problem: 'Summary charts alone cannot explain result changes when inputs, parameters, or code are revised.',
-        choice: 'Retained individual trades, decision reasons, cost records, and risk events. Scripts connect signal validation, backtesting, and ledger acceptance checks, with hashes for inputs, code, and outputs.',
-        benefit: 'A rerun can first check data and code versions, then use trade, cost, and decision records to locate differences.'
-      }
-    ],
-    checks: [
-      'Does row-by-row reconciliation reveal missing signals, alignment errors, or duplicate consumption?',
-      'Do cost deductions and risk pauses actually change available cash, positions, and subsequent entries?',
-      'Can the same inputs, code, and parameters reproduce both detailed records and aggregate results?'
-    ],
-    outcome: 'Checks strategy signals, simulated execution, and capital accounting separately, with transaction records and hashes identifying each experiment.',
-    responsibilityLabel: 'Implementation',
-    responsibility: 'Developed with AI assistance: signal calculations, an independent capital ledger, risk rules, trade-by-trade reconciliation and HTML reports.',
-    tags: ['C# / LEAN', 'Python', 'Independent capital ledger', 'Cost modeling', 'Risk rules', 'Reproducible research']
   },
   telemarketing: {
     title: 'Outbound Calling Platform Modernization',

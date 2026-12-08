@@ -43,7 +43,7 @@
   });
 
   // Preview the same project narratives used by the case pages.
-  const previewKeys = { backend: 'messaging', fullstack: 'commerce', ai: 'aigc', quant: 'quant' };
+  const previewKeys = { backend: 'messaging', fullstack: 'commerce', ai: 'aigc' };
   const previewLinks = Object.fromEntries([...document.querySelectorAll('[data-project]')].map(link => [link.dataset.project, link.getAttribute('href')]));
   const previewData = window.PORTFOLIO_CASE_STUDIES;
   const previewButtons = document.querySelectorAll('[data-graph]');
@@ -101,7 +101,7 @@
         }
       });
       const labHeading = document.querySelector('.lab-heading');
-      if (labHeading) labHeading.hidden = ![...document.querySelectorAll('[data-project="aigc"], [data-project="quant"]')].some(link => !link.closest('.project-card').hidden);
+      if (labHeading) labHeading.hidden = ![...document.querySelectorAll('[data-project="aigc"]')].some(link => !link.closest('.project-card').hidden);
       document.querySelector('.result-count').textContent = isEnglish ? `${visibleCount} ${visibleCount === 1 ? 'case study' : 'case studies'}` : `${visibleCount} 个案例`;
     });
   });
@@ -122,14 +122,6 @@
       responsibilityLabel: '实现内容',
       responsibility: '与 AI 协作开发任务台账、恢复逻辑、技术质检与剪辑流程，处理任务编排和异常恢复。',
       tags: ['Python', 'SQLite WAL', 'FFmpeg / ffprobe', '状态机', '预算预占', '任务恢复']
-    },
-    quant: {
-      title: '量化策略研究与回测框架', meta: '量化回测 · LEAN / C# / Python',
-      context: '将行情数据、策略信号、成本假设和资金变化放进可核对的研究流程，关注结果能否复现、费用是否正确计入、风险规则是否真实作用于账本。',
-      decisions: ['信号与账本解耦：LEAN / C# 生成结构化策略信号，独立 Python 账本模拟资金与成交路径，并逐行交叉核对信号输出。', '成本与风险使用一致资金模型：区分交易权益、净权益、现金扣款与收益归因，将手续费、滑点、资金费与结算纳入账本，风险控制基于扣费后净权益。', '结果可以复现：保留交易明细、决策原因、费用与风险记录，通过输入、代码与输出哈希及逐笔对账追踪结果来源。'],
-      responsibilityLabel: '实现内容',
-      responsibility: '与 AI 协作开发信号计算、独立资金账本、风险规则、结果核对与 HTML 报告。',
-      tags: ['C# / LEAN', 'Python', '回测引擎', '成本账本', '风险约束', '可复现研究']
     },
     telemarketing: {
       title: '电销系统架构改造', meta: '奇富科技 · 开发 Leader · 2018.04 — 2026.03',

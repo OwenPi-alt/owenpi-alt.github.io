@@ -18,7 +18,6 @@ body:
         - Software architecture and technical consulting
         - Full-stack development
         - AI applications and AIGC workflows
-        - Quantitative research and trading software
         - Other
     validations:
       required: true

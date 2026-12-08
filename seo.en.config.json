@@ -18,12 +18,6 @@
       "description": "AIGC workflow using Python, SQLite WAL, FFmpeg and a mock provider to handle task recovery, budget accounting, media checks and editing.",
       "image": "assets/og-en-aigc.png"
     },
-    "quant": {
-      "slug": "quant-research-backtesting",
-      "title": "Quantitative Research: LEAN Signals and Backtest Validation | Wang Zi",
-      "description": "LEAN / C# strategy signals and an independent Python ledger for simulated fills, costs, settlement, risk rules and trade-by-trade reconciliation.",
-      "image": "assets/og-en-quant.png"
-    },
     "telemarketing": {
       "slug": "java-telemarketing-architecture",
       "title": "Java Telemarketing Architecture: Services, JVM, and Data Access | Wang Zi",

@@ -19,7 +19,6 @@ body:
         - 系统架构与技术咨询
         - 全栈开发
         - AI 应用与 AIGC
-        - 量化交易系统开发
         - 其他
     validations:
       required: true
