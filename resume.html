@@ -161,22 +161,22 @@
     <section aria-labelledby="projects-title">
       <h2 id="projects-title">代表项目</h2>
       <div class="projects">
-        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">业财系统 · 合同收款与回单核对</a></h3><p class="meta">独立开发 · 应收管理与账务核对</p><p>我独立开发了这套系统。一笔款到账，先核对收款方和合同剩余应收，再拆分押金和订单款。发生退款时调减已收金额，原回单仍可按流水查到。</p></article>
+        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">业财系统 · 合同收款与回单核对</a></h3><p class="meta">独立开发 · 应收管理与账务核对</p><p>独立开发合同收款与回单核对系统。到账认领前校验收款主体和剩余应收，再拆分押金与订单款；已确认收款退款时调减余额，回单编号通过 OCR 与原流水核对。</p></article>
 <article class="project">
           <h3><a href="./projects/marketing-messaging-platform/">集团营销触达平台</a></h3>
           <p class="meta">奇富科技 · 架构与核心开发 · 2020.05 — 2024.07</p>
-          <p>负责架构与核心开发。平台日均触达约 300 万–500 万次。计费按账期汇总部门费用，支持月度重算和失败重试。</p>
+          <p>负责平台架构与核心开发，日均触达约 300 万–500 万次。XXL-JOB 按账期汇总渠道费用；月度重算先清理该区间的旧明细与汇总，失败批次留标记供重试。</p>
         </article>
 <article class="project"><h3><a href="./projects/wecom-scrm-workbench/">360 智客星｜企业微信 SCRM 平台</a></h3><p class="meta">奇富科技 · 平台架构与核心开发 · 2021.05 — 2026.03</p><p>主导服务端从零开发，用 corp_id 区分不同企业的账号、缓存和锁。约 50 名座席集中管理 300–500 个企微账号。</p></article>
 <article class="project">
           <h3><a href="./projects/java-telemarketing-architecture/">电销系统架构改造</a></h3>
           <p class="meta">奇富科技 · 开发 Leader · 2018.04 — 2026.03</p>
-          <p>主导单体向微服务迁移，处理锁竞争、超时与 OOM，优化 SQL 和缓存。高峰期坐席规模 1,200+。</p>
+          <p>主导微服务拆分，处理锁竞争、超时和 OOM。坐席标签用有界线程池与 CompletableFuture 并行查询，单项失败仍返回其余结果。高峰期坐席规模 1,200+。</p>
         </article>
 <article class="project">
           <h3><a href="./projects/ai-customer-service-rag/">AI 客服与知识检索平台</a></h3>
           <p class="meta">奇富科技 · 参与咨询消息与路由模块开发 · 2026.02 — 2026.03</p>
-          <p>参与咨询消息与路由开发，结合业务上下文和知识检索生成答复。模拟测试中自助解决率为 65%。</p>
+          <p>参与咨询消息处理与路由开发。RabbitMQ 消息先落库，再异步调用模型；系统保留工单上下文和知识引用，可转人工。模拟测试中自助解决率为 65%。</p>
         </article>
 <article class="project">
           <h3><a href="./projects/dify-operations-assistant/">Dify 运营自助答疑</a></h3>
@@ -189,7 +189,7 @@
       <h2 id="experience-title">工作经历</h2>
       <article class="job">
         <div class="job-title"><h3>奇富科技 · Java 技术专家 / 技术组长</h3><time>2018.04 — 2026.03</time></div>
-        <p>负责电销与营销触达系统的技术方案和核心开发，带领8 人团队完成迭代、评审及交付。</p>
+        <p>负责电销与触达系统的技术方案和核心开发，带领 8 人团队做任务拆分与代码评审，协调产品、测试和运维完成发布。</p>
       </article>
       <article class="job">
         <div class="job-title"><h3>百味云 · 资深软件工程师 / 技术组长</h3><time>2016.10 — 2018.04</time></div>
@@ -215,7 +215,7 @@
 
         <dt>Java 后端</dt><dd>Java · Spring Boot · Spring Cloud · Dubbo · MyBatis · JVM 调优 · SQL 优化</dd>
         <dt>数据与消息</dt><dd>MySQL · PostgreSQL · Redis · Elasticsearch · Kafka · RabbitMQ</dd>
-        <dt>AI 应用</dt><dd>LangChain4j · RAG · Dify · 百炼知识库 · Codex · Claude · Copilot</dd>
+        <dt>AI 应用</dt><dd>LangChain4j · RAG · Dify · 百炼；个人项目中与 AI 协作开发任务恢复与媒体检查流程</dd>
         <dt>工程与协作</dt><dd>Docker · Linux · Git · Maven · Apollo · XXL-JOB；也使用 Python、PHP、Vue</dd>
       </dl>
     </section>

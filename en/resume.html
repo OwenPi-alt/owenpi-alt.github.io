@@ -163,22 +163,22 @@
     <section aria-labelledby="projects-title">
       <h2 id="projects-title">Selected projects</h2>
       <div class="projects">
-        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">Contract Receipts and Reconciliation</a></h3><p class="meta">Sole developer · Accounts receivable and reconciliation</p><p>Built the system independently. Each receipt is checked against the payee and contract balance before allocation to deposits and order payments. A refund updates the balance and leaves the original receipt traceable.</p></article>
+        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">Contract Receipts and Reconciliation</a></h3><p class="meta">Sole developer · Accounts receivable and reconciliation</p><p>Built the receipts system independently. Before allocating a payment, it checks the payee and outstanding contract balance. Refunding a confirmed receipt reduces the balance. OCR extracts the reference for comparison with the original transaction.</p></article>
 <article class="project">
           <h3><a href="./projects/marketing-messaging-platform/">Enterprise Marketing Messaging Platform</a></h3>
           <p class="meta">Qifu Technology · Architecture &amp; core development · 2020.05 — 2024.07</p>
-          <p>Designed core services for a platform handling about 3–5 million outreach events a day. Billing totals channel charges by department and supports monthly recalculation and failed-batch retries.</p>
+          <p>Designed core services for about 3–5 million outreach events a day. XXL-JOB calculates channel charges by period. Monthly reruns clear the old line items and totals for that period before recalculation; failed runs are flagged for retry.</p>
         </article>
 <article class="project"><h3><a href="./projects/wecom-scrm-workbench/">360 Zhikexing | WeCom SCRM Platform</a></h3><p class="meta">Qifu Technology · Platform architecture and core development · 2021.05 — 2026.03</p><p>Led backend development from the ground up. Used corp_id to separate each enterprise’s accounts, cache entries and locks. About 50 agents managed 300–500 WeCom accounts in one desktop inbox.</p></article>
 <article class="project">
           <h3><a href="./projects/java-telemarketing-architecture/">Telesales System Modernization</a></h3>
           <p class="meta">Qifu Technology · Development lead · 2018.04 — 2026.03</p>
-          <p>Led the migration to microservices. Tuned SQL, caching and the JVM to address lock contention, timeouts and JVM memory exhaustion. Peak scale: 1,200+ seats.</p>
+          <p>Led the migration to microservices and addressed contention, timeouts and out-of-memory errors. Agent tags are fetched with CompletableFuture and a bounded pool, preserving partial results if a lookup fails. Peak scale: 1,200+ seats.</p>
         </article>
 <article class="project">
           <h3><a href="./projects/ai-customer-service-rag/">AI Customer Support &amp; Knowledge Retrieval</a></h3>
           <p class="meta">Qifu Technology · Contributor to inquiry messaging &amp; routing · 2026.02 — 2026.03</p>
-          <p>Contributed to message handling and routing for a retrieval-based support assistant. In simulated tests, it resolved 65% of inquiries without human help.</p>
+          <p>Contributed to inquiry handling and routing. RabbitMQ messages are persisted before asynchronous model calls. The system retains ticket context and citations and supports human handoff. Simulated self-service resolution: 65%.</p>
         </article>
 <article class="project">
           <h3><a href="./projects/dify-operations-assistant/">Dify Self-Service Assistant for Operations</a></h3>
@@ -191,7 +191,7 @@
       <h2 id="experience-title">Professional experience</h2>
       <article class="job">
         <div class="job-title"><h3>Qifu Technology · Java Technical Expert / Technical Team Lead</h3><time>2018.04 — 2026.03</time></div>
-        <p>Designed core services for telesales and messaging. Led a team of eight through planning, reviews and delivery.</p>
+        <p>Designed core services for telesales and messaging. Led task planning and code reviews for eight developers and coordinated releases with product, QA and operations.</p>
       </article>
       <article class="job">
         <div class="job-title"><h3>Baiweiyun · Senior Software Engineer / Technical Team Lead</h3><time>2016.10 — 2018.04</time></div>
@@ -217,7 +217,7 @@
 
         <dt>Java backend</dt><dd>Java · Spring Boot · Spring Cloud · Dubbo · MyBatis · JVM tuning · SQL optimization</dd>
         <dt>Data &amp; messaging</dt><dd>MySQL · PostgreSQL · Redis · Elasticsearch · Kafka · RabbitMQ</dd>
-        <dt>AI applications</dt><dd>LangChain4j · RAG · Dify · Alibaba Cloud Bailian knowledge bases · Codex · Claude · Copilot</dd>
+        <dt>AI applications</dt><dd>LangChain4j · RAG · Dify · Bailian. Used AI coding tools to build task recovery and media checks in a personal project.</dd>
         <dt>Engineering</dt><dd>Docker · Linux · Git · Maven · Apollo · XXL-JOB · Python · PHP · Vue</dd>
       </dl>
     </section>
