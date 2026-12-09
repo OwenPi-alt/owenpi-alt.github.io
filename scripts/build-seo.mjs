@@ -180,7 +180,7 @@ function siteHeader(homeHref, route) {
   return `<a class="skip-link" href="#main">${label('跳到主要内容', 'Skip to main content')}</a>
   <header class="seo-header">
     <a class="seo-brand" href="${homeHref}" aria-label="${escapeHtml(label(`${config.name}，返回首页`, `${config.name}, home`))}"><span aria-hidden="true">w.</span><span>${escapeHtml(config.name)}</span></a>
-    <nav aria-label="${label('主导航', 'Main navigation')}"><a class="seo-home-link" href="${homeHref}">${label('返回作品集', 'Back to portfolio')}</a><span class="language-switch" role="group" aria-label="${label('选择语言', 'Language')}"><a href="${relativeRoute(route, alternates.zh)}" lang="zh-CN" hreflang="zh-CN"${english ? '' : ' aria-current="page"'}>中文</a><a href="${relativeRoute(route, alternates.en)}" lang="en" hreflang="en"${english ? ' aria-current="page"' : ''}>EN</a></span><a class="button button-primary" href="${homeHref}#contact">${label('联系我 ↗', 'Contact ↗')}</a></nav>
+    <nav aria-label="${label('主导航', 'Main navigation')}"><a class="quick-resume" href="${homeHref}${english ? 'resume.html' : '../resume.html'}">${label('简历', 'Résumé')}</a><span class="language-switch" role="group" aria-label="${label('选择语言', 'Language')}"><a href="${relativeRoute(route, alternates.zh)}" lang="zh-CN" hreflang="zh-CN"${english ? '' : ' aria-current="page"'}>中文</a><a href="${relativeRoute(route, alternates.en)}" lang="en" hreflang="en"${english ? ' aria-current="page"' : ''}>EN</a></span><a class="button button-primary" href="${homeHref}#contact">${label('联系我', 'Contact')}</a></nav>
   </header>`;
 }
 
@@ -200,7 +200,7 @@ function contactAndFooter(homeHref, entry) {
       <div><h2>${label('招聘沟通','Hiring')}</h2><p>${label('查看我的完整工作经历、职责和单页简历。','Review my experience, responsibilities and one-page résumé.')}</p>
       <a href="${resumeHref}">${label('查看简历','View résumé')} →</a></div>
       <div><h2>${label('项目合作','Project work')}</h2><p>${entry ? prompts[entry.key] : label('看看可以合作的范围，以及第一阶段能交付什么。','See where I can help and what we can deliver in the first stage.')}</p>
-      <a href="${homeHref}${entry ? '#contact' : '#services'}">${entry ? label('联系我聊需求','Discuss a project') : label('了解合作方式','Explore project work')} →</a></div></section>
+      <a href="${homeHref}${entry ? '#contact' : '#services'}">${entry ? label('聊聊需求','Discuss a project') : label('了解合作方式','Explore project work')} →</a></div></section>
   </main>
   <footer class="seo-footer"><span>${escapeHtml(config.name)} · ${label('架构与工程', 'Architecture &amp; Engineering')}</span><nav aria-label="${label('页脚导航', 'Footer navigation')}"><a href="${homeHref}">${label('返回作品集', 'Back to portfolio')}</a><a href="${homeHref}${english ? 'resume.html' : '../resume.html'}">${label('查看简历', 'Résumé')}</a><a href="${homeHref}#contact" data-email-action="reveal">${label('点击查看邮箱', 'Click to show email')}</a></nav></footer>
 </body>

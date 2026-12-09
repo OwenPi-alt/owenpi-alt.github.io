@@ -7,6 +7,8 @@
     link.href = 'mailto:' + email;
     link.dataset.emailAction = 'send';
   };
+  // Offer direct composition only when this script can resolve the address.
+  document.querySelectorAll('[data-compose-email]').forEach(link => { link.hidden = false; });
   document.addEventListener('click', event => {
     const link = event.target.closest('[data-email-action]');
     if (!link || event.defaultPrevented) return;
