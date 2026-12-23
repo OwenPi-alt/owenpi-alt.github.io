@@ -8,7 +8,7 @@
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3e23a12e3d4c471d839a65e62f6dac20"}'></script>
   <!-- End Cloudflare Web Analytics -->
   <title>多智能体协同研发与项目知识管理平台｜王子</title>
-  <meta name="description" content="Codex 与 AGY 如何分工开发和复核，通过项目记忆、LLM Wiki、审批失效和同版本测试处理历史需求与任务恢复。">
+  <meta name="description" content="用大头照打印项目的 Java 代码检验智能体写的 JUnit 测试。四处人为改动全部检出，修复后 31 项测试通过。">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://owenpi-alt.github.io/projects/multi-agent-engineering/">
   <link rel="alternate" hreflang="zh-CN" href="https://owenpi-alt.github.io/projects/multi-agent-engineering/">
@@ -18,16 +18,16 @@
   <meta property="og:site_name" content="王子的技术作品集">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="多智能体协同研发与项目知识管理平台｜王子">
-  <meta property="og:description" content="Codex 与 AGY 如何分工开发和复核，通过项目记忆、LLM Wiki、审批失效和同版本测试处理历史需求与任务恢复。">
+  <meta property="og:description" content="用大头照打印项目的 Java 代码检验智能体写的 JUnit 测试。四处人为改动全部检出，修复后 31 项测试通过。">
   <meta property="og:url" content="https://owenpi-alt.github.io/projects/multi-agent-engineering/">
-  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-agents.png?v=12cc64cba1fd">
+  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-agents.png?v=a02920c13db7">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="多智能体协同研发与项目知识管理平台">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="多智能体协同研发与项目知识管理平台｜王子">
-  <meta name="twitter:description" content="Codex 与 AGY 如何分工开发和复核，通过项目记忆、LLM Wiki、审批失效和同版本测试处理历史需求与任务恢复。">
-  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-agents.png?v=12cc64cba1fd">
+  <meta name="twitter:description" content="用大头照打印项目的 Java 代码检验智能体写的 JUnit 测试。四处人为改动全部检出，修复后 31 项测试通过。">
+  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-agents.png?v=a02920c13db7">
   <meta name="twitter:image:alt" content="多智能体协同研发与项目知识管理平台">
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="stylesheet" href="../../styles.css?v=9fdc5794d01e">
@@ -43,11 +43,11 @@
       "@type": "Article",
       "@id": "https://owenpi-alt.github.io/projects/multi-agent-engineering/#article",
       "headline": "多智能体协同研发与项目知识管理平台",
-      "description": "Codex 与 AGY 如何分工开发和复核，通过项目记忆、LLM Wiki、审批失效和同版本测试处理历史需求与任务恢复。",
+      "description": "用大头照打印项目的 Java 代码检验智能体写的 JUnit 测试。四处人为改动全部检出，修复后 31 项测试通过。",
       "inLanguage": "zh-CN",
       "image": {
         "@type": "ImageObject",
-        "url": "https://owenpi-alt.github.io/assets/og-agents.png?v=12cc64cba1fd",
+        "url": "https://owenpi-alt.github.io/assets/og-agents.png?v=a02920c13db7",
         "width": 1200,
         "height": 630
       },
@@ -108,13 +108,25 @@
       <header class="seo-lede">
 
         <h1>多智能体协同研发与项目知识管理平台</h1>
-        <p class="seo-thesis" id="role-title">我把 Java 后端处理异步任务的经验用在这套 Python 本地研发控制台上，负责架构和流程设计，与 AI 一起开发。Codex 负责规划和实现，AGY 独立设计验收用例并复核代码。一次任务能否交付，还要看同一版本的测试结果和人工验收。</p>
-        <p class="seo-meta">个人项目 · 架构与研发流程设计 · AI 协作开发</p>
+        <p class="seo-thesis" id="role-title">我做了一个本地研发控制台，让 Codex 写代码，AGY（Gemini）对照需求复核。为了看看智能体写的测试管不管用，我选了大头照打印项目里的一段 Java 代码，故意把关机日期改错了一天。</p>
+        <p class="seo-meta">个人项目 · 架构设计与开发</p>
 
       </header>
-      <section class="seo-section"><h2>从需求到验收</h2><ol class="seo-case-flow"><li><b>01 / 需求分析</b><span>Codex 拆分需求并编号</span></li><li><b>02 / 独立验收设计</b><span>AGY 提出反例，交人审批</span></li><li><b>03 / 开发与复核</b><span>Codex 实施，AGY 检查差异</span></li><li><b>04 / 同版本验证</b><span>程序跑测试，人工验收</span></li></ol></section><section class="seo-section" id="evaluation">
-        <h2>6 种上下文，36 次真实调用</h2>
-        <p>2026 年 12 月 23 日，用 GPT-6.3 Astra 在独立会话中处理触达、退款、权限、派单、结算和预约任务。每组 6 次调用，每次 4 项判断。允许和拒绝都要附正确的生效条款，资料不足时应转人工。</p>
+      <section class="seo-section"><h2>从需求到验收</h2><ol class="seo-case-flow"><li><b>01 / 需求分析</b><span>Codex 拆分需求并编号</span></li><li><b>02 / 独立验收设计</b><span>AGY 提出反例，交人审批</span></li><li><b>03 / 开发与复核</b><span>Codex 实施，AGY 检查差异</span></li><li><b>04 / 同版本验证</b><span>程序跑测试，人工验收</span></li></ol></section>
+        <section class="seo-section"><h2>凌晨六点关机，算哪天的营业记录？</h2><p>晚上十点开机，第二天早上六点关机，两条记录都归开机那天。我把关机记录改成按日历日期算，原有 27 项测试全过了。新写的 JUnit 测试报出了具体差异，预期是 12 月 17 日，实际是 12 月 18 日。</p></section>
+        <section class="seo-section"><h2>一张照片，到底打出来没有？</h2><p>设备没回确认时，系统要留给人工核实。即使同一条消息来了两次，也只建一张工单。我在副本里去掉了转人工的标记，测试就报错了。另一个用例检查耗材，同一笔流水重传不能重复记账，数量变了也不能当成同一笔直接跳过。</p></section>
+        <section class="seo-section"><h2>断网第 600 秒</h2><p>设备断网满 600 秒就到期。我把条件改成超过 600 秒，原有测试直到处理后续记录时才报错。新测试直接检查第 599、600 和 601 秒，把问题定位到了等号上。</p></section>
+        <section class="seo-section"><h2>四项测试都发现了对应的错误</h2><p>我只给 Codex 业务规则和测试所需的接口，没告诉它会改哪行。四项新测试各自发现了对应的错误。我又开了四个独立会话，让它根据规则和改过的代码修复。修复后，31 项测试全部通过，包括原有 27 项和新增 4 项。测试在本地副本运行，工单和耗材用 H2 内存库。8 次调用共 83 秒，按 API 标价折算约 0.55 美元。</p></section>
+        <section class="seo-section"><h2>把重复请求当成同一件事处理</h2><p>以前做 Java 后端，我处理过重复退款请求。做智能体调度时也遇到类似问题，程序重启后，上一轮任务可能已经改了文件。同一项目每次只派发一个步骤，两个项目可以并行。控制台重启后先查 SQLite 里的执行记录，已经写过代码的任务停下来等人检查。收到取消请求后，也要等后台进程确认退出。</p></section>
+        <section class="seo-section"><h2>需求改了，旧方案怎么处理</h2><p>用户在开发前补充需求，旧审批随即失效。Codex 重新出方案，AGY 根据原文补验收用例和反例。批准后，程序核对方案和 Git 版本，再在单独的工作目录里执行。复核和测试都指向同一个提交，自动修订两轮后仍有问题就暂停，由我决定是否调整需求。</p></section>
+        <section class="seo-section"><h2>工具权限和测试</h2><p>MCP 只提供查询。用户指定测试命令，程序在运行前检查沙箱能否拦住访问控制台数据库和联网的请求。检查失败就停下，也可以通过独立的 CI 提交测试结果。程序按提交号、制品摘要和回执核对，重复回执只处理一次。</p></section>
+        <section class="seo-section"><h2>旧规则为什么会被用上</h2><p>我给每个项目维护一份 Wiki，记录规则何时变更，并链接到原始需求。控制台按登记顺序最多带入四条经验，容易漏掉后来的修改。在一组模拟退款问题里，旧规定允许原路退，新规定排除了现金订单。只读前四条，模型就把现金退款也放行了。</p></section>
+        <section class="seo-section"><h2>答案对了，引用也对吗？</h2><p>按顺序读取的那组，24 项里有 19 项判断正确，其中 4 项引用了旧规则，判断和依据都正确的有 15 项。完整历史、Wiki 链接和按相邻字符匹配原文的检索方式，在这批题上都答对了 24 项。36 次调用共输入 519,828 个 Token，其中 260,864 个命中缓存，输出 666 个，按 API 标价折算约 2.20 美元。</p></section>
+
+
+      <section class="seo-section" id="evaluation">
+        <h2>6 种上下文的对照结果</h2>
+        <p>我用 GPT-6.3 Astra 跑了六个模拟场景，涉及触达、退款、权限、派单、结算和预约。每组调用 6 次，每次 4 项判断，共 24 项。允许和拒绝都要附正确的生效条款，资料不足时应转人工。</p>
         <table style="width:100%;text-align:left;font-size:clamp(12px,1.9vw,15px);border-spacing:0 12px;font-variant-numeric:tabular-nums">
           <thead><tr><th>上下文</th><th>全对项</th><th>中位耗时</th><th>折算费用</th></tr></thead>
           <tbody><tr><th scope="row" style="width:41%;padding-right:8px;font-weight:500">A · 仅当前规则<span style="display:block;background:#e8edf3;height:4px;margin-top:5px"><span style="display:block;background:#1768ba;height:100%;width:50%"></span></span></th><td>12/24</td><td>7.14 s</td><td>$0.359</td></tr><tr><th scope="row" style="width:41%;padding-right:8px;font-weight:500">B · 完整历史<span style="display:block;background:#e8edf3;height:4px;margin-top:5px"><span style="display:block;background:#1768ba;height:100%;width:100%"></span></span></th><td>24/24</td><td>9.10 s</td><td>$0.372</td></tr><tr><th scope="row" style="width:41%;padding-right:8px;font-weight:500">C · Wiki 与原件<span style="display:block;background:#e8edf3;height:4px;margin-top:5px"><span style="display:block;background:#1768ba;height:100%;width:100%"></span></span></th><td>24/24</td><td>8.23 s</td><td>$0.416</td></tr><tr><th scope="row" style="width:41%;padding-right:8px;font-weight:500">D · 按顺序取前四条<span style="display:block;background:#e8edf3;height:4px;margin-top:5px"><span style="display:block;background:#1768ba;height:100%;width:62.5%"></span></span></th><td>15/24</td><td>9.45 s</td><td>$0.368</td></tr><tr><th scope="row" style="width:41%;padding-right:8px;font-weight:500">E · 按 Wiki 链接取原件<span style="display:block;background:#e8edf3;height:4px;margin-top:5px"><span style="display:block;background:#1768ba;height:100%;width:100%"></span></span></th><td>24/24</td><td>8.34 s</td><td>$0.323</td></tr><tr><th scope="row" style="width:41%;padding-right:8px;font-weight:500">F · 自动词项检索<span style="display:block;background:#e8edf3;height:4px;margin-top:5px"><span style="display:block;background:#1768ba;height:100%;width:100%"></span></span></th><td>24/24</td><td>9.26 s</td><td>$0.365</td></tr></tbody>
@@ -122,30 +134,13 @@
         <p>A–C 对比材料完整性。D、E、F 使用同一档案，每次最多 4 条、120 个字符。E 按预设索引取 2 条。费用为各组 6 次调用的合计估算，耗时含 CLI 启动。</p>
         <p><a href="../../assets/agent-evaluation.json">查看分组统计 JSON</a> · <a href="https://openai.com/index/introducing-gpt-6-3-astra/">API 价格依据</a></p>
       </section>
-        <section class="seo-section"><h2>为什么要把决策和依据分开评分</h2><p>同一批退款请求里，旧规允许线下订单原路退，后续规则排除了现金订单。按登记顺序取前四条时，模型沿用了旧规。按 Wiki 链接读取对应原件后，模型拒绝了现金退款。在顺序组，单看决策有 19 项正确，加上生效依据只剩 15 项。</p></section>
-        <section class="seo-section"><h2>一次调用花了多少 Token</h2><p>我用独立评测脚本记录每次调用的输入、缓存命中、输出和进程耗时。36 次调用共输入 519,828 Token，含缓存命中 260,864，输出 666。按当日标准 API 单价折算约 2.20 美元，未计缓存优惠时约 4.19 美元。使用 ChatGPT 登录，折算值不代表实际账单。</p></section>
-        <section class="seo-section"><h2>如何解读这批样本</h2><p>三轮实验复用了相同的 6 个合成场景，每种配置各运行一遍。第一轮轮换三组的运行顺序，第二轮交替先后，第三轮用问题与原文共享的相邻字符对自动排序。Wiki 链接预先选定，测试衡量的是给定材料下的决策能力。完整历史、Wiki 和自动检索组都答对了 24 项，缓存差异却让部分短输入更贵。样本不足以证明跨项目检索效果、生产成功率或稳定节费。</p></section>
-        <section class="seo-section"><h2>一次需求变更怎样让旧审批失效</h2><p>一项回归用例模拟了这样的变化：方案待审时，用户补充“整数输入必须保留负数”。控制台把澄清内容和时间追加到原始需求，归档旧方案。即使此时点开旧审批，也无法批准。Codex 重新拟定方案，AGY 重新设计验收用例。两份材料合并后交给用户确认。开始写代码前，调度器再次检查方案哈希和 Git 基线，任一不符就停止执行。</p></section>
-        <section class="seo-section"><h2>如何发现两个智能体都可能漏掉的条件</h2><p>Codex 给每项需求分配 REQ 编号，写明验收标准、非目标和未决问题。AGY（Gemini）同时收到需求原文和初稿，按原文提出验收用例，再对照初稿找遗漏。程序校验每个编号是否都有用例，整组是否包含边界或失败场景。编号齐全仍可能漏掉原文中的业务条件，因此审批时需要对照原件。</p></section>
-        <section class="seo-section"><h2>跨会话传递哪些上下文</h2><p>我把任务状态、项目经验和知识文档分开管理。SQLite 保存任务阶段和执行记录。规划时按登记顺序取该项目前四条仍有效的已确认经验，每条最多 1,500 个字符，过期经验由用户撤回。这样能控制输入长度，代价是固定顺序可能漏掉更相关的新记录。涉及具体规则时，按模块查 Wiki，再回到原件。实施时传入批准方案及验收用例，修订时再附上评审问题，避免反复传递整段对话。经验与本次需求冲突时，回查原件，把歧义交给用户裁决。</p></section>
-        <section class="seo-section"><h2>LLM Wiki 怎样保留历史需求</h2><p>在持续开发的项目里，我和 AI 一起维护 Markdown 知识索引，记录当前规则、技术决策和变更原因，链接需求原件与对应版本。新规则生效时标注被替代的内容，历次验收记录单独保留。新会话按需沿链接查证。Wiki 可能滞后，业务含义以有效原件为准，实际行为再查源码和测试。</p></section>
-        <section class="seo-section"><h2>谁能调用工具，任务中断后怎么办</h2><p>MCP 接口只提供查询。用户批准后，Codex 在独立 Git 工作树中修改代码。调度器通过文件锁独占本地任务库，最多并行处理两个项目。同一项目一次只派发一个执行步骤，避免争用同一代码基线。重启后先查执行记录，防止重复派发。取消运行中的任务时，收到后台退出回执才标记为已取消。模型步骤默认限时 15 分钟。规划、验收设计和复核遇到可重试的超时等临时故障，最多重试两次。若开发任务已经写入部分代码，系统暂停，保留现场供检查。</p></section>
-        <section class="seo-section"><h2>测试命令由谁授权</h2><p>我把测试命令的配置权留给用户。项目文件和模型回复都不能自行批准执行。Git 工作树只分开代码目录，权限限制由 macOS 沙箱承担。本地测试前，程序尝试读取控制台数据库并建立网络连接。只有确认两项操作都被拒绝，才会运行测试。</p></section>
-        <section class="seo-section"><h2>如何验证评审和测试针对同一份代码</h2><p>AGY 收到原始需求、批准方案、提交 ID 和完整代码差异，以 JSON 返回结论及问题等级。差异超出输入上限时要求拆分任务。评审打回后最多自动修订两轮，仍有问题就停下，由用户决定是否调整需求并重新提交。程序在独立目录检出同一提交，运行人工批准的测试命令。也可以由可信入口登记 CI 结果，按提交 ID、制品摘要和回执核对证据。重复提交相同回执只处理一次，换用其他版本的结果会被拒绝。</p></section>
-        <section class="seo-section"><h2>如何查出任务停在哪一步</h2><p>调度器按任务记录每次尝试的阶段、输入哈希、状态和时间。一次本地示例项目联调中，Codex 首轮没有产生代码变更，记录停在 implementation_empty。核对工作树并重新授权后，第二次实施进入 Gemini 复核，随后测试程序跑通了 3 个业务用例。</p></section>
-        <section class="seo-section"><h2>哪些任务没有完成</h2><p>我按最终状态核对了 7 份跨版本的本地示例项目记录。4 份完成，2 份停在未产生变更，1 份因沙箱检查失败而停止。其中 3 份完成记录同时包含 Codex 和 Gemini 的模型信息，各有 3 个业务用例通过。不同版本的记录仅用于分析失败原因，不能据此估算生产成功率。</p></section>
-        <section class="seo-section"><h2>回归测试覆盖哪些风险</h2><p>一次本地回归用时约 41 秒，26 项状态机测试全部通过，包括补充需求后拒绝旧审批、重启后避免重复派发，以及拒绝其他提交的测试结果。测试使用模拟模型适配器，耗时不含模型推理。</p></section>
 
-
-
-      <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">技术与主题</h2><ul class="seo-tags" aria-label="技术与主题"><li>Python</li><li>Multi-Agent</li><li>Context Engineering</li><li>Agent Memory</li><li>LLM Wiki</li><li>MCP</li><li>SQLite</li><li>Git Worktree</li><li>JSON Schema</li><li>Human-in-the-loop</li><li>Agent Evaluation</li><li>Token usage</li><li>Cost monitoring</li></ul></section>
+      <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">技术与主题</h2><ul class="seo-tags" aria-label="技术与主题"><li>Java</li><li>Spring Boot</li><li>JUnit 5</li><li>H2</li><li>Python</li><li>SQLite</li><li>MCP</li><li>Git Worktree</li><li>LLM Wiki</li></ul></section>
     </article>
-    <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">继续看其他案例</h2><div class="seo-related-grid"><a href="../authorized-web-security/"><strong>Web 渗透测试与攻防实践</strong><span>从 SQL 注入告警到确认数据可读。</span></a><a href="../aigc-production-workflow/"><strong>AIGC 内容生产工作流</strong><span>生成请求超时后，怎样恢复任务，又不重复占用预算？</span></a><a href="../java-telemarketing-architecture/"><strong>电销系统架构改造</strong><span>在拆分单体的同时，处理锁竞争、超时和 OOM。</span></a></div><a href="../">查看全部项目案例 ↗</a></nav>
-    <section class="case-next" aria-label="下一步">
-      <div><h2>招聘沟通</h2><p>查看我的完整工作经历、职责和单页简历。</p>
-      <a href="../../zh/../resume.html">查看简历 →</a></div>
-      <div><h2>项目合作</h2><p>需求变更后，如何核对智能体执行的版本？可以从一次实际变更说起。</p>
-      <a href="../../zh/#contact">聊聊需求 →</a></div></section>
+    <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">继续看其他案例</h2><div class="seo-related-grid"><a href="../authorized-web-security/"><strong>Web 渗透测试与攻防实践</strong><span>在授权测试中发现 SQL 注入，取得数据库数据和网站超级管理员账号。</span></a><a href="../aigc-production-workflow/"><strong>AIGC 内容生产工作流</strong><span>生成请求超时后，怎样恢复任务，又不重复占用预算？</span></a><a href="../java-telemarketing-architecture/"><strong>电销系统架构改造</strong><span>在拆分单体的同时，处理锁竞争、超时和 OOM。</span></a></div><a href="../">查看全部项目案例 ↗</a></nav>
+    <nav class="case-next" aria-label="联系与简历">
+      <a href="../../zh/../resume.html">查看简历 →</a>
+      <a href="../../zh/#contact">联系我 →</a></nav>
   </main>
   <footer class="seo-footer"><span>王子 · 架构与工程</span><nav aria-label="页脚导航"><a href="../../zh/">返回作品集</a><a href="../../zh/../resume.html">查看简历</a><a href="../../zh/#contact" data-email-action="reveal">点击查看邮箱</a></nav></footer>
 </body>

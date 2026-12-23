@@ -9,13 +9,13 @@
     "agents": {
       "slug": "multi-agent-engineering",
       "title": "Multi-Agent Engineering and Project Knowledge Platform | Wang Zi",
-      "description": "How Codex and AGY handle changing requirements with scoped memory, an LLM wiki, approval checks, recovery and tests tied to the reviewed commit.",
+      "description": "Four agent-written JUnit tests caught four seeded regressions in a Java photo printing service. All 31 tests passed after repair.",
       "image": "assets/og-en-agents.png"
     },
     "security": {
       "slug": "authorized-web-security",
       "title": "Authorized Web Penetration Testing | Wang Zi",
-      "description": "During an authorized assessment of a website, I used sqlmap to verify a SQL injection vulnerability and confirmed that it exposed database records to read access.",
+      "description": "During an authorized penetration test, I used sqlmap to confirm a SQL injection vulnerability. I obtained database records and a super administrator account for the site.",
       "image": "assets/og-en-security.png"
     },
     "commerce": {

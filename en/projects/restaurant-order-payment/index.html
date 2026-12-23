@@ -115,18 +115,17 @@
 
         <section class="seo-section"><h2>Order state and payment integration</h2><p>The order module manages the restaurant workflow. The gateway handles external payment channels. During integration, we could inspect the order state and channel response separately and bring in the risk-control module when needed.</p></section>
         <section class="seo-section"><h2>Notifying a disconnected terminal</h2><p>The notification service consumes new orders from RabbitMQ. It uses a Netty connection first and JPush as a fallback to notify store printers and restaurant staff. Sending the message does not confirm that a terminal received it.</p></section>
-        <section class="seo-section"><h2>Retrying an unacknowledged order</h2><p>Application acknowledgements identify outstanding notifications. Retries are bounded, and a Redis counter limits duplicate pushes across nodes. An acknowledgement tells us about notification delivery, not whether a printer finished the job.</p></section>
+        <section class="seo-section"><h2>Retrying an unacknowledged order</h2><p>Application acknowledgements identify outstanding notifications. Retries are bounded, and a Redis counter limits duplicate pushes across nodes. Notification delivery and print completion are separate events.</p></section>
+
 
 
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">Technologies and topics</h2><ul class="seo-tags" aria-label="Technologies and topics"><li>Business architecture</li><li>Orders / Payments</li><li>RabbitMQ</li><li>Netty</li><li>Redis</li><li>JPush</li></ul></section>
     </article>
-    <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">Explore more projects</h2><div class="seo-related-grid"><a href="../contract-receipts-reconciliation/"><strong>Contract Receipts and Reconciliation</strong><span>How much of an incoming payment is a deposit, and how much settles the contract balance?</span></a><a href="../dify-operations-assistant/"><strong>Dify Self-Service Assistant for Operations</strong><span>Let operations query internal systems from 360Teams by translating questions into API calls.</span></a><a href="../multi-agent-engineering/"><strong>Multi-Agent Engineering and Project Knowledge Platform</strong><span>What stops an agent from acting on an outdated plan?</span></a></div><a href="../">View all projects ↗</a></nav>
-    <section class="case-next" aria-label="Next steps">
-      <div><h2>Hiring</h2><p>Review my experience, responsibilities and one-page résumé.</p>
-      <a href="../../resume.html">View résumé →</a></div>
-      <div><h2>Project work</h2><p>Order accepted, but the store never saw it? Start with the order state and the terminal acknowledgement.</p>
-      <a href="../../#contact">Discuss a project →</a></div></section>
+    <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">Explore more projects</h2><div class="seo-related-grid"><a href="../contract-receipts-reconciliation/"><strong>Contract Receipts and Reconciliation</strong><span>How much of an incoming payment is a deposit, and how much settles the contract balance?</span></a><a href="../dify-operations-assistant/"><strong>Dify Self-Service Assistant for Operations</strong><span>Let operations query internal systems from 360Teams by translating questions into API calls.</span></a><a href="../multi-agent-engineering/"><strong>Multi-Agent Engineering and Project Knowledge Platform</strong><span>Can an agent’s tests catch a regression?</span></a></div><a href="../">View all projects ↗</a></nav>
+    <nav class="case-next" aria-label="Contact and résumé">
+      <a href="../../resume.html">View résumé →</a>
+      <a href="../../#contact">Contact me →</a></nav>
   </main>
   <footer class="seo-footer"><span>Wang Zi · Architecture &amp; Engineering</span><nav aria-label="Footer navigation"><a href="../../">Back to portfolio</a><a href="../../resume.html">Résumé</a><a href="../../#contact" data-email-action="reveal">Click to show email</a></nav></footer>
 </body>

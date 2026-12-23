@@ -3,8 +3,8 @@
 window.PORTFOLIO_CASE_STUDIES = {
   agents: {
     "title": "Multi-Agent Engineering and Project Knowledge Platform",
-    "meta": "Personal project · Architecture and workflow design · AI-assisted development",
-    "thesis": "What stops an agent from acting on an outdated plan?",
+    "meta": "Personal project · Architecture and development",
+    "thesis": "Can an agent’s tests catch a regression?",
     "flow": [
       {
         "name": "Planning",
@@ -23,96 +23,76 @@ window.PORTFOLIO_CASE_STUDIES = {
         "detail": "Tests run on that commit before sign-off"
       }
     ],
-    "responsibility": "I drew on my experience with asynchronous jobs in Java backends to design the architecture and workflow of this local Python console. I built it with AI assistance. Codex plans and implements changes. AGY independently designs acceptance cases and reviews the code. Delivery also requires test results for the same commit and human sign-off.",
+    "responsibility": "I built a local development console where Codex writes code and AGY (Gemini) reviews it against the requirements. To see whether an agent could write useful tests, I deliberately moved a shutdown record to the wrong day in a copy of a Java photo printing service.",
     "tags": [
+      "Java",
+      "Spring Boot",
+      "JUnit 5",
+      "H2",
       "Python",
-      "Multi-Agent",
-      "Context Engineering",
-      "Agent Memory",
-      "LLM Wiki",
-      "MCP",
       "SQLite",
+      "MCP",
       "Git Worktree",
-      "JSON Schema",
-      "Human-in-the-loop",
-      "Agent Evaluation",
-      "Token usage",
-      "Cost monitoring"
+      "LLM Wiki"
     ],
     "sections": [
       {
-        "heading": "Why score decisions and sources separately?",
-        "body": "A refund policy originally allowed all in-store refunds to the original payment method. A revision excluded cash. The first four notes led the model to apply the old rule. Following wiki links to the source led it to reject the cash refund. Across the fixed-order group, 19 decisions were right but only 15 also cited the right source."
+        "heading": "Which business day owns a 6 a.m. shutdown?",
+        "body": "A printer starts at 10 p.m. and shuts down at 6 a.m. Both events belong to the opening day. When I assigned shutdown to its calendar date, all 27 existing tests still passed. The new JUnit test expected December 17 and got December 18."
       },
       {
-        "heading": "Measuring usage per call",
-        "body": "The standalone harness recorded input, cached input, output and elapsed time per process. Across 36 calls, 260,864 of 519,828 input tokens were cached. Output totaled 666 tokens. Standard API rates imply $2.20, or $4.19 without cache discounts. These are estimates for ChatGPT-authenticated sessions, not billed amounts."
+        "heading": "Did the photo actually print?",
+        "body": "If a device acknowledgement goes missing, an operator needs to check the outcome. Duplicate messages should open just one case. When I removed the flag that sends the case for review, the test failed. A second test checked that duplicate supply records were counted once and that a changed quantity triggered a conflict."
       },
       {
-        "heading": "What these results can establish",
-        "body": "All three rounds reused six synthetic scenarios, once per configuration. I rotated the three conditions in round one and alternated the pair in round two. Round three ranked source notes by character bigram similarity to the questions. The wiki links were preselected. Full history, wiki inputs and lexical retrieval all scored 24/24. Cache variation made some shorter inputs more expensive. The exercise measures decisions given selected evidence. It cannot establish retrieval quality across projects, production reliability or recurring savings."
+        "heading": "Exactly 600 seconds offline",
+        "body": "The timeout starts at 600 seconds offline. When I changed the rule to require more than 600 seconds, an existing test errored later while processing a receipt. The new test checked seconds 599, 600 and 601 directly and pinpointed the comparison."
       },
       {
-        "heading": "When a clarification invalidates approval",
-        "body": "One regression test adds a constraint while the plan awaits approval. The user now requires negative integers to be preserved. The controller appends the timestamped clarification to the original request, archives the previous plan and rejects attempts to approve it. Codex revises the plan and AGY updates the acceptance cases. The user reviews both together. Before any edits, the scheduler checks the plan hash and Git baseline again. A mismatch stops the run."
+        "heading": "All four tests caught their respective regressions",
+        "body": "Codex received the rules and test interfaces without knowing which lines would change. Each new test caught its assigned regression. In four fresh sessions, Codex proposed fixes using only the rules and modified snippets. All 31 tests (27 original and four new) passed with those fixes in a local copy. The service cases and supply records used H2 in memory. The eight calls took 83 seconds in total, equivalent to about $0.55 at API rates."
       },
       {
-        "heading": "Catching requirements both agents might miss",
-        "body": "Codex assigns a REQ ID to each requirement and lists acceptance criteria, exclusions and open questions. AGY (Gemini) receives both the original request and the draft. It designs cases from the request, then checks the draft for gaps. The controller requires a case for every ID and at least one boundary or failure case overall. Both agents could still miss a rule, so the human reviewer checks the original."
+        "heading": "Avoiding duplicate work",
+        "body": "I had handled duplicate refund requests in Java. A similar problem came up with agents. After a restart, the previous attempt might already have edited files. The scheduler handles two projects at once, one step at a time per project. It checks SQLite records and pauses for inspection if it finds partial edits. It waits for the worker to exit before marking a cancellation complete."
       },
       {
-        "heading": "What carries over between sessions",
-        "body": "SQLite stores task state and execution records. Planning draws on the first four active notes in project approval order, each capped at 1,500 characters. Users retire stale notes manually. This bounds input size but can miss a newer, more relevant note. For specific rules, I follow links from the module’s wiki back to the source. The implementation agent receives the approved plan and acceptance cases. A repair run also gets the review findings. This keeps the full chat history out of the handoff. If a note conflicts with the request, I check the source and ask the owner to resolve any ambiguity."
+        "heading": "When requirements change",
+        "body": "A clarification before implementation invalidates the old approval. Codex updates the plan and AGY derives acceptance cases and counterexamples from the request. After approval, the controller checks the plan and Git revision before starting in a separate worktree. Review and testing use the same commit. If two rounds of repairs still leave issues, the workflow pauses for me to review the scope."
       },
       {
-        "heading": "How the LLM Wiki preserves project history",
-        "body": "For ongoing projects, I maintain a Markdown index with AI assistance. It links current rules, design decisions and reasons for changes to the original requirements and versions. I mark superseded rules and keep past acceptance records separately. In a new session, I follow those links as needed. The wiki can lag behind, so I check intent against the latest approved source and behavior against code and tests."
+        "heading": "Tool access and tests",
+        "body": "MCP tools are read-only. Before running a user-approved test command, the controller checks that the sandbox denies network and controller database access. If either check fails, local execution stops. An independent CI runner can supply results tied to a commit, artifact digest and receipt. Repeated receipts count once."
       },
       {
-        "heading": "Tool access and recovery after interruption",
-        "body": "MCP tools provide read-only access. After human approval, Codex edits an isolated Git worktree. A file lock limits each local database to one scheduler. It handles up to two projects concurrently but dispatches only one step per project at a time to avoid competing edits to the same baseline. On restart it checks execution records before dispatching work again. Cancellation stays pending until the supervisor confirms exit. Model steps default to a 15-minute timeout. Planning, test design and review allow at most two retries for eligible timeouts and other transient failures. If an interrupted coding task has already changed files, the scheduler pauses for inspection."
+        "heading": "Why an old rule slipped through",
+        "body": "I use a project wiki to track changes and link back to original requirements. Taking the first four approved notes can omit a later revision. In a simulated refund case, the old policy allowed refunds to the original payment method. A later rule excluded cash. With only the first four notes, the model approved the cash refund."
       },
       {
-        "heading": "Who authorizes test commands?",
-        "body": "I reserve test configuration for the user. Repository files and model responses cannot authorize commands. Git worktrees separate files, while the macOS sandbox restricts access. Before a local test, the runner attempts to read the controller database and open a network connection. Both attempts must be denied for the test to start."
-      },
-      {
-        "heading": "Reviewing and testing the same commit",
-        "body": "AGY receives the original request, approved plan, commit ID and full diff. It returns a JSON verdict with issue severities. Oversized diffs require splitting the task. A failed review triggers at most two repair rounds. Unresolved issues stop the workflow so the user can reconsider the scope and resubmit. A separate runner checks out the same commit and executes human-approved test commands. A trusted integration can also register CI evidence by commit ID, artifact digest and receipt. Identical receipts are processed once. Results from a different commit are rejected."
-      },
-      {
-        "heading": "Tracing a run that produced no changes",
-        "body": "The scheduler records the stage, input hash, status and timestamps for each attempt. In one local run on a synthetic project using real models, Codex produced no changes on its first attempt. The trace showed implementation_empty. After a worktree check and renewed authorization, the second attempt reached Gemini review. The runner then passed three business test cases."
-      },
-      {
-        "heading": "Where runs stopped",
-        "body": "I checked the final states of seven archived runs on synthetic local projects across versions. Four completed, two stopped with no code changes and one stopped at the sandbox check. Three completed runs recorded both Codex and Gemini, with three business cases passing in each. The versions differ, so I use these records to diagnose failures rather than estimate production success rates."
-      },
-      {
-        "heading": "What the regression suite covers",
-        "body": "All 26 state-machine tests passed in about 41 seconds on a local run with a simulated model adapter. This excludes model inference. Cases included rejecting stale approvals after clarification, avoiding duplicate dispatch on restart and rejecting test results from another commit."
+        "heading": "Right decision, wrong source",
+        "body": "With fixed-order notes, 19 of 24 decisions were correct, but four of those cited outdated rules. That left 15 correct decisions with the right source. Full history, wiki links and character bigram retrieval each scored 24/24 on these scenarios. The 36 calls used 519,828 input tokens, including 260,864 cached tokens, and 666 output tokens. The API equivalent was about $2.20."
       }
     ]
   },
   security: {
     "title": "Web Penetration Testing",
-    "meta": "Personal practice · Authorized website assessment",
-    "thesis": "Assessing the impact of SQL injection.",
+    "meta": "Web security · Authorized penetration test",
+    "thesis": "An authorized SQL injection test exposed database records and a website super admin account.",
     "flow": [
       {
         "name": "Scope",
-        "detail": "Authorized site"
+        "detail": "Website"
       },
       {
-        "name": "Finding",
-        "detail": "SQL injection"
+        "name": "SQL injection",
+        "detail": "sqlmap"
       },
       {
-        "name": "Impact",
-        "detail": "Data exposure"
+        "name": "Findings",
+        "detail": "Database records and a site admin account"
       }
     ],
-    "responsibility": "During an authorized assessment of a website, I used sqlmap to verify a SQL injection vulnerability and confirmed that it exposed database records to read access.",
+    "responsibility": "During an authorized penetration test, I used sqlmap to confirm a SQL injection vulnerability. I obtained database records and a super administrator account for the site.",
     "tags": [
       "Kali Linux",
       "Burp Suite",
@@ -122,12 +102,8 @@ window.PORTFOLIO_CASE_STUDIES = {
     ],
     "sections": [
       {
-        "heading": "What the test established",
-        "body": "The finding concerns confidentiality. I verified read access and make no claims about write access, administrative privileges or host control. Site identifiers, endpoints, table names and records are omitted."
-      },
-      {
-        "heading": "Tools and backend safeguards",
-        "body": "My web security toolkit also includes Kali Linux, Burp Suite and OWASP ZAP. In a Java backend review, I would check parameter binding, the tables accessible to the application account and regression coverage for the original finding."
+        "heading": "Testing tools",
+        "body": "Kali Linux · Burp Suite · OWASP ZAP · sqlmap"
       }
     ]
   },
@@ -174,7 +150,7 @@ window.PORTFOLIO_CASE_STUDIES = {
       },
       {
         "heading": "Retrying an unacknowledged order",
-        "body": "Application acknowledgements identify outstanding notifications. Retries are bounded, and a Redis counter limits duplicate pushes across nodes. An acknowledgement tells us about notification delivery, not whether a printer finished the job."
+        "body": "Application acknowledgements identify outstanding notifications. Retries are bounded, and a Redis counter limits duplicate pushes across nodes. Notification delivery and print completion are separate events."
       }
     ]
   },
@@ -363,7 +339,7 @@ window.PORTFOLIO_CASE_STUDIES = {
       },
       {
         "heading": "Investigating lock contention, timeouts and out-of-memory failures",
-        "body": "The monolith exhibited all three symptoms. My work included tuning the JVM, refining SQL indexes and Redis caching, and separating hot and cold data. A faster response alone could not tell us whether the query improved, less data reached the JVM, or a downstream service recovered."
+        "body": "The monolith exhibited all three symptoms. My work included tuning the JVM, refining SQL indexes and Redis caching, and separating hot and cold data."
       }
     ]
   },

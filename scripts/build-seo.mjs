@@ -184,25 +184,11 @@ function siteHeader(homeHref, route) {
   </header>`;
 }
 
-function contactAndFooter(homeHref, entry) {
+function contactAndFooter(homeHref) {
   const resumeHref = homeHref + (english ? 'resume.html' : '../resume.html');
-  const prompts = {
-    commerce: label('订单已经成功，门店却没接到通知？可以从订单状态和终端回执查起。', 'Order accepted, but the store never saw it? Start with the order state and the terminal acknowledgement.'),
-    finance: label('如果合同余额和流水对不上，可以先描述一笔差异是怎样出现的。', 'If receipts and contract balances disagree, describe one discrepancy and how you found it.'),
-    telemarketing: label('遇到慢查询、超时或拆分难题，可以先说明哪个操作变慢、在什么负载下发生。', 'For timeouts or a difficult migration, start with the affected operation and the load at which it slows down.'),
-    messaging: label('消息积压或账单重算出了问题？可以先说明渠道、批次及预期结果。', 'If messages are backing up or a bill needs recalculation, describe the channel, batch and expected result.'),
-    scrm: label('需要多账号接待或业务系统对接？先说有哪些系统、座席要完成哪一步操作。', 'For a shared inbox or CRM integration, describe your existing systems and the task an agent needs to complete.'),
-    'customer-ai': label('想把知识库接入客服？可以先选一类咨询，约定何时答复、何时转人工。', 'For a support assistant, start with one inquiry type and decide when it should answer or hand off.'),
-    dify: label('选一个最常问的问题，说明数据从哪里查、什么样的答复算正确。', 'Pick one recurring question, its source of truth and what a correct answer should contain.'),
-    security: label('如需讨论安全评估，请先明确授权范围和数据保护要求。', 'For a security assessment, start with scope, authorization and data handling requirements.'),
-    agents: label('需求变更后，如何核对智能体执行的版本？可以从一次实际变更说起。', 'How do you verify which version an agent used? Start with one requirement that changed.'),
-    aigc: label('生成任务容易中断？可以从一次失败任务说起，看哪些记录能帮助恢复。', 'If a generation job stalls, start with one failed attempt and the records available for recovery.')
-  };
-  return `<section class="case-next" aria-label="${label('下一步','Next steps')}">
-      <div><h2>${label('招聘沟通','Hiring')}</h2><p>${label('查看我的完整工作经历、职责和单页简历。','Review my experience, responsibilities and one-page résumé.')}</p>
-      <a href="${resumeHref}">${label('查看简历','View résumé')} →</a></div>
-      <div><h2>${label('项目合作','Project work')}</h2><p>${entry ? prompts[entry.key] : label('看看可以合作的范围，以及第一阶段能交付什么。','See where I can help and what we can deliver in the first stage.')}</p>
-      <a href="${homeHref}${entry ? '#contact' : '#services'}">${entry ? label('聊聊需求','Discuss a project') : label('了解合作方式','Explore project work')} →</a></div></section>
+  return `<nav class="case-next" aria-label="${label('联系与简历','Contact and résumé')}">
+      <a href="${resumeHref}">${label('查看简历','View résumé')} →</a>
+      <a href="${homeHref}#contact">${label('联系我','Contact me')} →</a></nav>
   </main>
   <footer class="seo-footer"><span>${escapeHtml(config.name)} · ${label('架构与工程', 'Architecture &amp; Engineering')}</span><nav aria-label="${label('页脚导航', 'Footer navigation')}"><a href="${homeHref}">${label('返回作品集', 'Back to portfolio')}</a><a href="${homeHref}${english ? 'resume.html' : '../resume.html'}">${label('查看简历', 'Résumé')}</a><a href="${homeHref}#contact" data-email-action="reveal">${label('点击查看邮箱', 'Click to show email')}</a></nav></footer>
 </body>
@@ -231,8 +217,8 @@ function renderBenchmark(prefix) {
     label('自动词项检索', 'Lexical search')
   ];
   return `<section class="seo-section" id="evaluation">
-        <h2>${label('6 种上下文，36 次真实调用','Six context strategies across 36 model calls')}</h2>
-        <p>${label('2026 年 12 月 23 日，用 GPT-6.3 Astra 在独立会话中处理触达、退款、权限、派单、结算和预约任务。每组 6 次调用，每次 4 项判断。允许和拒绝都要附正确的生效条款，资料不足时应转人工。','On December 23, 2026, I used GPT-6.3 Astra in separate sessions for messaging, refunds, access, dispatch, settlement and booking. Each group had six calls with four decisions each. Approvals and denials required the current source ID. Missing evidence required human review.')}</p>
+        <h2>${label('6 种上下文的对照结果','Comparing six context strategies')}</h2>
+        <p>${label('我用 GPT-6.3 Astra 跑了六个模拟场景，涉及触达、退款、权限、派单、结算和预约。每组调用 6 次，每次 4 项判断，共 24 项。允许和拒绝都要附正确的生效条款，资料不足时应转人工。','I tested GPT-6.3 Astra on six simulated scenarios covering messaging, refunds, access, dispatch, settlement and booking. Each group covered 24 decisions across six calls, four per call. Approvals and denials required the current source ID. Missing evidence required human review.')}</p>
         <table style="width:100%;text-align:left;font-size:clamp(12px,1.9vw,15px);border-spacing:0 12px;font-variant-numeric:tabular-nums">
           <thead><tr><th>${label('上下文','Context')}</th><th>${label('全对项','Exact')}</th><th>${label('中位耗时','Median')}</th><th>${label('折算费用','Est. USD')}</th></tr></thead>
           <tbody>${report.rows.map((r,i)=>`<tr><th scope="row" style="width:41%;padding-right:8px;font-weight:500">${r.arm} · ${labels[i]}<span style="display:block;background:#e8edf3;height:4px;margin-top:5px"><span style="display:block;background:#1768ba;height:100%;width:${r.exact / report.decisionsPerArm * 100}%"></span></span></th><td>${r.exact}/24</td><td>${(r.median_ms/1000).toFixed(2)} s</td><td>$${(r.usd_e7/1e7).toFixed(3)}</td></tr>`).join('')}</tbody>
@@ -286,15 +272,16 @@ function renderCase(entry) {
         <p class="seo-meta">${escapeHtml(data.meta)}</p>
         ${resultScaleMarkup(entry)}
       </header>
-      ${entry.key === 'agents' ? `<section class="seo-section"><h2>${label('从需求到验收', 'From request to sign-off')}</h2>${renderFlow(data)}</section>${renderBenchmark(prefix)}` : ''}${data.sections ? data.sections.map(section => `
+      ${entry.key === 'agents' ? `<section class="seo-section"><h2>${label('从需求到验收', 'From request to sign-off')}</h2>${renderFlow(data)}</section>` : ''}${data.sections ? data.sections.map(section => `
         <section class="seo-section"><h2>${escapeHtml(section.heading)}</h2><p>${escapeHtml(section.body)}</p></section>`).join('') : renderScrmDetails(data)}
 
 
+      ${entry.key === 'agents' ? renderBenchmark(prefix) : ''}
       ${data.stage ? `<section class="seo-section seo-stage" aria-labelledby="stage-title"><h2 id="stage-title">${label('当前阶段', 'Current stage')}</h2><p>${escapeHtml(data.stage)}</p></section>` : ''}
-      <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">${label('技术与主题', 'Technologies and topics')}</h2>${tags(data.tags)}</section>
+      ${entry.key === 'security' ? '' : `<section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">${label('技术与主题', 'Technologies and topics')}</h2>${tags(data.tags)}</section>`}
     </article>
     <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">${label('继续看其他案例', 'Explore more projects')}</h2><div class="seo-related-grid">${related.map(other => `<a href="../${escapeHtml(other.seo.slug)}/"><strong>${escapeHtml(other.data.title)}</strong><span>${escapeHtml(other.data.thesis)}</span></a>`).join('')}</div><a href="../">${label('查看全部项目案例 ↗', 'View all projects ↗')}</a></nav>
-    ${contactAndFooter(homeHref, entry)}`;
+    ${contactAndFooter(homeHref)}`;
 }
 
 function renderHub() {

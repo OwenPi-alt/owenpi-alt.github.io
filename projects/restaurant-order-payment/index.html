@@ -115,18 +115,17 @@
 
         <section class="seo-section"><h2>订单状态和支付渠道各管什么</h2><p>订单模块组织餐饮业务流程，支付网关对接外部渠道。联调时可以分别查订单状态和渠道返回，也方便和风控模块一起排查问题。</p></section>
         <section class="seo-section"><h2>门店断线时怎样通知</h2><p>通知服务从 RabbitMQ 消费新订单消息，优先走 Netty 长连接，极光 Push 作为备用通道，通知门店打印和服务员接单。服务端发出消息还不足以确认终端收到了订单。</p></section>
-        <section class="seo-section"><h2>缺少回执时，只做有限重推</h2><p>系统按应用回执判断哪些订单仍未确认，限制重推次数。多个节点都可能发起极光通知，因此用 Redis 计数约束重复 Push。回执用于判断通知结果，不能据此推断打印已经完成。</p></section>
+        <section class="seo-section"><h2>缺少回执时，只做有限重推</h2><p>系统按应用回执判断哪些订单仍未确认，限制重推次数。多个节点都可能发起极光通知，因此用 Redis 计数约束重复 Push。终端收到通知和打印机完成打印是两个不同的状态。</p></section>
+
 
 
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">技术与主题</h2><ul class="seo-tags" aria-label="技术与主题"><li>业务架构</li><li>订单 / 支付</li><li>RabbitMQ</li><li>Netty</li><li>Redis</li><li>极光 Push</li></ul></section>
     </article>
-    <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">继续看其他案例</h2><div class="seo-related-grid"><a href="../contract-receipts-reconciliation/"><strong>业财系统 · 合同收款与回单核对</strong><span>一笔到账款里，多少算押金，多少冲抵合同应收？</span></a><a href="../dify-operations-assistant/"><strong>Dify 运营自助答疑</strong><span>把运营日常查询接入 360Teams：理解问题，再调用内部接口。</span></a><a href="../multi-agent-engineering/"><strong>多智能体协同研发与项目知识管理平台</strong><span>需求变了，怎样拦住仍按旧方案执行的智能体？</span></a></div><a href="../">查看全部项目案例 ↗</a></nav>
-    <section class="case-next" aria-label="下一步">
-      <div><h2>招聘沟通</h2><p>查看我的完整工作经历、职责和单页简历。</p>
-      <a href="../../zh/../resume.html">查看简历 →</a></div>
-      <div><h2>项目合作</h2><p>订单已经成功，门店却没接到通知？可以从订单状态和终端回执查起。</p>
-      <a href="../../zh/#contact">聊聊需求 →</a></div></section>
+    <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">继续看其他案例</h2><div class="seo-related-grid"><a href="../contract-receipts-reconciliation/"><strong>业财系统 · 合同收款与回单核对</strong><span>一笔到账款里，多少算押金，多少冲抵合同应收？</span></a><a href="../dify-operations-assistant/"><strong>Dify 运营自助答疑</strong><span>把运营日常查询接入 360Teams：理解问题，再调用内部接口。</span></a><a href="../multi-agent-engineering/"><strong>多智能体协同研发与项目知识管理平台</strong><span>智能体写的测试，能发现代码改错了吗？</span></a></div><a href="../">查看全部项目案例 ↗</a></nav>
+    <nav class="case-next" aria-label="联系与简历">
+      <a href="../../zh/../resume.html">查看简历 →</a>
+      <a href="../../zh/#contact">联系我 →</a></nav>
   </main>
   <footer class="seo-footer"><span>王子 · 架构与工程</span><nav aria-label="页脚导航"><a href="../../zh/">返回作品集</a><a href="../../zh/../resume.html">查看简历</a><a href="../../zh/#contact" data-email-action="reveal">点击查看邮箱</a></nav></footer>
 </body>

@@ -8,7 +8,7 @@
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3e23a12e3d4c471d839a65e62f6dac20"}'></script>
   <!-- End Cloudflare Web Analytics -->
   <title>Web 渗透测试与攻防实践｜王子</title>
-  <meta name="description" content="在一次获得授权的真实站点测试中，我使用 sqlmap 验证了 SQL 注入漏洞，确认可通过该漏洞读取数据库中的数据。">
+  <meta name="description" content="在一次网站授权渗透测试中，我用 sqlmap 验证了 SQL 注入漏洞，取得了数据库数据和网站超级管理员账号。">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://owenpi-alt.github.io/projects/authorized-web-security/">
   <link rel="alternate" hreflang="zh-CN" href="https://owenpi-alt.github.io/projects/authorized-web-security/">
@@ -18,16 +18,16 @@
   <meta property="og:site_name" content="王子的技术作品集">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="Web 渗透测试与攻防实践｜王子">
-  <meta property="og:description" content="在一次获得授权的真实站点测试中，我使用 sqlmap 验证了 SQL 注入漏洞，确认可通过该漏洞读取数据库中的数据。">
+  <meta property="og:description" content="在一次网站授权渗透测试中，我用 sqlmap 验证了 SQL 注入漏洞，取得了数据库数据和网站超级管理员账号。">
   <meta property="og:url" content="https://owenpi-alt.github.io/projects/authorized-web-security/">
-  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-security.png?v=37f76059219c">
+  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-security.png?v=a0d9095fc89f">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Web 渗透测试与攻防实践">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Web 渗透测试与攻防实践｜王子">
-  <meta name="twitter:description" content="在一次获得授权的真实站点测试中，我使用 sqlmap 验证了 SQL 注入漏洞，确认可通过该漏洞读取数据库中的数据。">
-  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-security.png?v=37f76059219c">
+  <meta name="twitter:description" content="在一次网站授权渗透测试中，我用 sqlmap 验证了 SQL 注入漏洞，取得了数据库数据和网站超级管理员账号。">
+  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-security.png?v=a0d9095fc89f">
   <meta name="twitter:image:alt" content="Web 渗透测试与攻防实践">
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="stylesheet" href="../../styles.css?v=9fdc5794d01e">
@@ -43,11 +43,11 @@
       "@type": "Article",
       "@id": "https://owenpi-alt.github.io/projects/authorized-web-security/#article",
       "headline": "Web 渗透测试与攻防实践",
-      "description": "在一次获得授权的真实站点测试中，我使用 sqlmap 验证了 SQL 注入漏洞，确认可通过该漏洞读取数据库中的数据。",
+      "description": "在一次网站授权渗透测试中，我用 sqlmap 验证了 SQL 注入漏洞，取得了数据库数据和网站超级管理员账号。",
       "inLanguage": "zh-CN",
       "image": {
         "@type": "ImageObject",
-        "url": "https://owenpi-alt.github.io/assets/og-security.png?v=37f76059219c",
+        "url": "https://owenpi-alt.github.io/assets/og-security.png?v=a0d9095fc89f",
         "width": 1200,
         "height": 630
       },
@@ -108,24 +108,22 @@
       <header class="seo-lede">
 
         <h1>Web 渗透测试与攻防实践</h1>
-        <p class="seo-thesis" id="role-title">在一次获得授权的真实站点测试中，我使用 sqlmap 验证了 SQL 注入漏洞，确认可通过该漏洞读取数据库中的数据。</p>
-        <p class="seo-meta">个人技术实践 · 真实站点授权测试</p>
+        <p class="seo-thesis" id="role-title">在一次网站授权渗透测试中，我用 sqlmap 验证了 SQL 注入漏洞，取得了数据库数据和网站超级管理员账号。</p>
+        <p class="seo-meta">Web 安全 · 授权渗透测试</p>
 
       </header>
 
-        <section class="seo-section"><h2>验证到哪一步</h2><p>验证结果涉及数据保密性。这里仅报告已确认的读取能力，不披露站点、接口、表名或数据内容。没有据此推断写入权限、管理员权限或主机控制权。</p></section>
-        <section class="seo-section"><h2>工具与后端防护</h2><p>我的 Web 安全实践还涉及 Kali Linux、Burp Suite 和 OWASP ZAP。从 Java 后端的角度，我会优先检查查询是否采用参数绑定、数据库账号能读取哪些表，以及修复后的回归用例能否覆盖原有风险。</p></section>
+        <section class="seo-section"><h2>测试工具</h2><p>Kali Linux · Burp Suite · OWASP ZAP · sqlmap</p></section>
 
 
 
-      <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">技术与主题</h2><ul class="seo-tags" aria-label="技术与主题"><li>Kali Linux</li><li>Burp Suite</li><li>OWASP ZAP</li><li>sqlmap</li><li>SQL Injection</li></ul></section>
+
+
     </article>
     <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">继续看其他案例</h2><div class="seo-related-grid"><a href="../aigc-production-workflow/"><strong>AIGC 内容生产工作流</strong><span>生成请求超时后，怎样恢复任务，又不重复占用预算？</span></a><a href="../java-telemarketing-architecture/"><strong>电销系统架构改造</strong><span>在拆分单体的同时，处理锁竞争、超时和 OOM。</span></a><a href="../marketing-messaging-platform/"><strong>集团营销触达平台</strong><span>用 Kafka 承接请求，用规则链组织校验，再按渠道分发。</span></a></div><a href="../">查看全部项目案例 ↗</a></nav>
-    <section class="case-next" aria-label="下一步">
-      <div><h2>招聘沟通</h2><p>查看我的完整工作经历、职责和单页简历。</p>
-      <a href="../../zh/../resume.html">查看简历 →</a></div>
-      <div><h2>项目合作</h2><p>如需讨论安全评估，请先明确授权范围和数据保护要求。</p>
-      <a href="../../zh/#contact">聊聊需求 →</a></div></section>
+    <nav class="case-next" aria-label="联系与简历">
+      <a href="../../zh/../resume.html">查看简历 →</a>
+      <a href="../../zh/#contact">联系我 →</a></nav>
   </main>
   <footer class="seo-footer"><span>王子 · 架构与工程</span><nav aria-label="页脚导航"><a href="../../zh/">返回作品集</a><a href="../../zh/../resume.html">查看简历</a><a href="../../zh/#contact" data-email-action="reveal">点击查看邮箱</a></nav></footer>
 </body>

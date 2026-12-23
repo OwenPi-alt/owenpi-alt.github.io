@@ -9,13 +9,13 @@
     "agents": {
       "slug": "multi-agent-engineering",
       "title": "多智能体协同研发与项目知识管理平台｜王子",
-      "description": "Codex 与 AGY 如何分工开发和复核，通过项目记忆、LLM Wiki、审批失效和同版本测试处理历史需求与任务恢复。",
+      "description": "用大头照打印项目的 Java 代码检验智能体写的 JUnit 测试。四处人为改动全部检出，修复后 31 项测试通过。",
       "image": "assets/og-agents.png"
     },
     "security": {
       "slug": "authorized-web-security",
       "title": "Web 渗透测试与攻防实践｜王子",
-      "description": "在一次获得授权的真实站点测试中，我使用 sqlmap 验证了 SQL 注入漏洞，确认可通过该漏洞读取数据库中的数据。",
+      "description": "在一次网站授权渗透测试中，我用 sqlmap 验证了 SQL 注入漏洞，取得了数据库数据和网站超级管理员账号。",
       "image": "assets/og-security.png"
     },
     "commerce": {

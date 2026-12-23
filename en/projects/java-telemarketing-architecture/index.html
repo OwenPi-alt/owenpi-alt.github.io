@@ -115,18 +115,17 @@
 
         <section class="seo-section"><h2>Separating outbound call checks</h2><p>Before a call can go out, the system checks calling restrictions, blocklists, phone numbers and attempt limits. A dedicated service handles those checks. XXL-JOB runs scheduled tasks, and Apollo manages configuration.</p></section>
         <section class="seo-section"><h2>Returning partial agent profiles</h2><p>Agent tags come from several downstream services. The system fetches them concurrently with CompletableFuture and bounds the work with a bounded thread pool. If one lookup fails, the caller still gets the tags that other services returned.</p></section>
-        <section class="seo-section"><h2>Investigating lock contention, timeouts and out-of-memory failures</h2><p>The monolith exhibited all three symptoms. My work included tuning the JVM, refining SQL indexes and Redis caching, and separating hot and cold data. A faster response alone could not tell us whether the query improved, less data reached the JVM, or a downstream service recovered.</p></section>
+        <section class="seo-section"><h2>Investigating lock contention, timeouts and out-of-memory failures</h2><p>The monolith exhibited all three symptoms. My work included tuning the JVM, refining SQL indexes and Redis caching, and separating hot and cold data.</p></section>
+
 
 
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">Technologies and topics</h2><ul class="seo-tags" aria-label="Technologies and topics"><li>Java / Dubbo</li><li>Microservices</li><li>CompletableFuture</li><li>JVM</li><li>MySQL / Redis</li><li>XXL-JOB / Apollo</li></ul></section>
     </article>
     <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">Explore more projects</h2><div class="seo-related-grid"><a href="../marketing-messaging-platform/"><strong>Enterprise Marketing Messaging Platform</strong><span>Kafka accepts the requests, a rule chain validates them, and channel strategies handle dispatch.</span></a><a href="../wecom-scrm-workbench/"><strong>360 Zhikexing | WeCom SCRM Platform</strong><span>Built the backend for a shared WeCom workspace used by telesales and customer engagement teams to serve loan customers.</span></a><a href="../ai-customer-service-rag/"><strong>AI Customer Support &amp; Knowledge Retrieval</strong><span>I contributed to support-message processing and routing based on business context.</span></a></div><a href="../">View all projects ↗</a></nav>
-    <section class="case-next" aria-label="Next steps">
-      <div><h2>Hiring</h2><p>Review my experience, responsibilities and one-page résumé.</p>
-      <a href="../../resume.html">View résumé →</a></div>
-      <div><h2>Project work</h2><p>For timeouts or a difficult migration, start with the affected operation and the load at which it slows down.</p>
-      <a href="../../#contact">Discuss a project →</a></div></section>
+    <nav class="case-next" aria-label="Contact and résumé">
+      <a href="../../resume.html">View résumé →</a>
+      <a href="../../#contact">Contact me →</a></nav>
   </main>
   <footer class="seo-footer"><span>Wang Zi · Architecture &amp; Engineering</span><nav aria-label="Footer navigation"><a href="../../">Back to portfolio</a><a href="../../resume.html">Résumé</a><a href="../../#contact" data-email-action="reveal">Click to show email</a></nav></footer>
 </body>

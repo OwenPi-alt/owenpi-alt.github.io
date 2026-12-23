@@ -115,18 +115,17 @@
 
         <section class="seo-section"><h2>先把外呼规则拆出来</h2><p>一次外呼能不能拨出，要看禁呼规则、黑名单、号码和次数限制。拆分后，这些判断集中在外呼校验服务。任务调度交给 XXL-JOB，配置用 Apollo 管理。</p></section>
         <section class="seo-section"><h2>一个标签查询失败，其余结果仍然可用</h2><p>坐席标签来自多个下游服务。系统用 CompletableFuture 并行查询，有界线程池控制同时发出的任务数。某一项报错时，仍整理其他已经返回的标签。</p></section>
-        <section class="seo-section"><h2>锁竞争、超时和 OOM 分开排查</h2><p>原单体里这几类问题会同时出现。我参与调整 JVM 参数、优化 SQL 索引和 Redis 缓存，并做了冷热数据分离。看效果时要区分是查询变快、进入 JVM 的数据变少，还是下游响应恢复。</p></section>
+        <section class="seo-section"><h2>锁竞争、超时和 OOM 分开排查</h2><p>原单体里这几类问题会同时出现。我参与调整 JVM 参数、优化 SQL 索引和 Redis 缓存，并做了冷热数据分离。</p></section>
+
 
 
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">技术与主题</h2><ul class="seo-tags" aria-label="技术与主题"><li>Java / Dubbo</li><li>微服务</li><li>CompletableFuture</li><li>JVM</li><li>MySQL / Redis</li><li>XXL-JOB / Apollo</li></ul></section>
     </article>
     <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">继续看其他案例</h2><div class="seo-related-grid"><a href="../marketing-messaging-platform/"><strong>集团营销触达平台</strong><span>用 Kafka 承接请求，用规则链组织校验，再按渠道分发。</span></a><a href="../wecom-scrm-workbench/"><strong>360 智客星｜企业微信 SCRM 平台</strong><span>从零搭建企微 SCRM 服务端，让电销和私域运营团队在一个工作台上接待贷款客户。</span></a><a href="../ai-customer-service-rag/"><strong>AI 客服与知识检索平台</strong><span>参与咨询消息与路由开发，结合业务上下文区分咨询场景。</span></a></div><a href="../">查看全部项目案例 ↗</a></nav>
-    <section class="case-next" aria-label="下一步">
-      <div><h2>招聘沟通</h2><p>查看我的完整工作经历、职责和单页简历。</p>
-      <a href="../../zh/../resume.html">查看简历 →</a></div>
-      <div><h2>项目合作</h2><p>遇到慢查询、超时或拆分难题，可以先说明哪个操作变慢、在什么负载下发生。</p>
-      <a href="../../zh/#contact">聊聊需求 →</a></div></section>
+    <nav class="case-next" aria-label="联系与简历">
+      <a href="../../zh/../resume.html">查看简历 →</a>
+      <a href="../../zh/#contact">联系我 →</a></nav>
   </main>
   <footer class="seo-footer"><span>王子 · 架构与工程</span><nav aria-label="页脚导航"><a href="../../zh/">返回作品集</a><a href="../../zh/../resume.html">查看简历</a><a href="../../zh/#contact" data-email-action="reveal">点击查看邮箱</a></nav></footer>
 </body>
