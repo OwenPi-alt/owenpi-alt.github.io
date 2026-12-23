@@ -128,7 +128,7 @@ for(const locale of locales){
     resumeCases.set(new URL(href,resumeUrl).href,article);
   }
   const resumeCaseUrl=key=>new URL(locale.prefix+'projects/'+locale.config.cases[key].slug+'/',base).href;
-  assert.deepEqual(new Set(resumeCases.keys()),new Set(['telemarketing','messaging','scrm','finance','customer-ai','dify','agents'].map(resumeCaseUrl)),resumeUrl+' matching language case destinations');
+  assert.deepEqual(new Set(resumeCases.keys()),new Set(['telemarketing','messaging','scrm','finance','customer-ai','dify','agents','security'].map(resumeCaseUrl)),resumeUrl+' matching language case destinations');
   const aiResume=resumeCases.get(resumeCaseUrl('customer-ai'));
   assert.ok(aiResume&&/class="meta">[^<]* · 2026\.02 — 2026\.03<\/p>/.test(aiResume),locale.home+' resume carries the confirmed AI project dates');
   const featured=[...home.matchAll(/<a\b[^>]*data-project="[^"]+"[^>]*>/g)].map(m=>attrs(m[0]));

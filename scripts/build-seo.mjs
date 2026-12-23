@@ -57,7 +57,7 @@ requireAssetPath(config.ogImage, 'ogImage');
 if (!caseStudies || typeof caseStudies !== 'object' || Array.isArray(caseStudies)) throw new Error(`${dataFile} must define window.PORTFOLIO_CASE_STUDIES`);
 if (!config.cases || typeof config.cases !== 'object' || Array.isArray(config.cases)) throw new Error(`${configFile} must define cases`);
 
-const caseOrder = ['telemarketing', 'messaging', 'scrm', 'customer-ai', 'commerce', 'finance', 'dify', 'agents', 'aigc'];
+const caseOrder = ['telemarketing', 'messaging', 'scrm', 'customer-ai', 'commerce', 'finance', 'dify', 'agents', 'security', 'aigc'];
 const keys = Object.keys(caseStudies).sort((a, b) => caseOrder.indexOf(a) - caseOrder.indexOf(b));
 if (keys.length !== caseOrder.length || keys.some(key => !caseOrder.includes(key))) throw new Error('Case data must match the editorial order');
 if (Object.keys(config.cases).length !== keys.length || keys.some(key => !Object.hasOwn(config.cases, key))) {
@@ -113,7 +113,7 @@ const image = imageObject(config.ogImage);
 const label = (zh, en) => english ? en : zh;
 const hubRoute = `${base}projects/`;
 const hubTitle = label(`项目案例与技术实践 | ${config.name}`, `Projects and Engineering Details | ${config.name}`);
-const hubDescription = label(`${config.name}的项目案例与技术实践：合同收款、餐饮订单与支付、电销架构、营销触达、企微 SCRM、AI 客服、Dify 运营问答、多智能体研发以及 AIGC 工作流。介绍问题背景、技术选择、具体实现与职责。`, `Nine case studies in Java architecture, receivables, billing, WeCom SCRM, multi-agent engineering and AI workflows, covering technologies, design decisions, implementation and responsibilities.`);
+const hubDescription = label(`${config.name}的项目案例与技术实践：合同收款、餐饮订单与支付、电销架构、营销触达、企微 SCRM、AI 客服、Dify 运营问答、多智能体研发、Web 安全以及 AIGC 工作流。介绍问题背景、技术选择、具体实现与职责。`, `Ten case studies in Java architecture, receivables, billing, WeCom SCRM, multi-agent engineering, web security and AI workflows, covering technologies, design decisions, implementation and responsibilities.`);
 const localizedRoutes = route => {
   const suffix = route.slice(base.length);
   return { zh: suffix, en: `en/${suffix}` };
@@ -194,6 +194,7 @@ function contactAndFooter(homeHref, entry) {
     scrm: label('需要多账号接待或业务系统对接？先说有哪些系统、座席要完成哪一步操作。', 'For a shared inbox or CRM integration, describe your existing systems and the task an agent needs to complete.'),
     'customer-ai': label('想把知识库接入客服？可以先选一类咨询，约定何时答复、何时转人工。', 'For a support assistant, start with one inquiry type and decide when it should answer or hand off.'),
     dify: label('选一个最常问的问题，说明数据从哪里查、什么样的答复算正确。', 'Pick one recurring question, its source of truth and what a correct answer should contain.'),
+    security: label('如需讨论安全评估，请先明确授权范围和数据保护要求。', 'For a security assessment, start with scope, authorization and data handling requirements.'),
     agents: label('需求变更后，如何核对智能体执行的版本？可以从一次实际变更说起。', 'How do you verify which version an agent used? Start with one requirement that changed.'),
     aigc: label('生成任务容易中断？可以从一次失败任务说起，看哪些记录能帮助恢复。', 'If a generation job stalls, start with one failed attempt and the records available for recovery.')
   };
@@ -217,6 +218,28 @@ function resultScaleMarkup(entry) {
   const value = entry.data.resultScale;
   if (!value || /【待填写】|\[TO BE CONFIRMED\]/.test(value)) return '';
   return `<p class="project-result is-confirmed" data-result-key="${escapeHtml(entry.key)}"><strong>${label('成果 / 规模：', 'Results / scale:')}</strong> <span>${escapeHtml(value)}</span></p>`;
+}
+
+function renderBenchmark(prefix) {
+  const report = JSON.parse(fs.readFileSync(path.join(root, 'assets/agent-evaluation.json'), 'utf8'));
+  const labels = [
+    label('仅当前规则', 'Current only'),
+    label('完整历史', 'Full history'),
+    label('Wiki 与原件', 'Wiki + sources'),
+    label('按顺序取前四条', 'First four notes'),
+    label('按 Wiki 链接取原件', 'Wiki links'),
+    label('自动词项检索', 'Lexical search')
+  ];
+  return `<section class="seo-section" id="evaluation">
+        <h2>${label('6 种上下文，36 次真实调用','Six context strategies across 36 model calls')}</h2>
+        <p>${label('2026 年 12 月 23 日，用 GPT-6.3 Astra 在独立会话中处理触达、退款、权限、派单、结算和预约任务。每组 6 次调用，每次 4 项判断。允许和拒绝都要附正确的生效条款，资料不足时应转人工。','On December 23, 2026, I used GPT-6.3 Astra in separate sessions for messaging, refunds, access, dispatch, settlement and booking. Each group had six calls with four decisions each. Approvals and denials required the current source ID. Missing evidence required human review.')}</p>
+        <table style="width:100%;text-align:left;font-size:clamp(12px,1.9vw,15px);border-spacing:0 12px;font-variant-numeric:tabular-nums">
+          <thead><tr><th>${label('上下文','Context')}</th><th>${label('全对项','Exact')}</th><th>${label('中位耗时','Median')}</th><th>${label('折算费用','Est. USD')}</th></tr></thead>
+          <tbody>${report.rows.map((r,i)=>`<tr><th scope="row" style="width:41%;padding-right:8px;font-weight:500">${r.arm} · ${labels[i]}<span style="display:block;background:#e8edf3;height:4px;margin-top:5px"><span style="display:block;background:#1768ba;height:100%;width:${r.exact / report.decisionsPerArm * 100}%"></span></span></th><td>${r.exact}/24</td><td>${(r.median_ms/1000).toFixed(2)} s</td><td>$${(r.usd_e7/1e7).toFixed(3)}</td></tr>`).join('')}</tbody>
+        </table>
+        <p>${label('A–C 对比材料完整性。D、E、F 使用同一档案，每次最多 4 条、120 个字符。E 按预设索引取 2 条。费用为各组 6 次调用的合计估算，耗时含 CLI 启动。','A–C vary the evidence supplied. D, E and F share the same archive and a cap of four notes and 120 characters. E selects two notes via preset links. Costs cover all six calls per group. Timings include CLI startup.')}</p>
+        <p><a href="${prefix}assets/agent-evaluation.json">${label('查看分组统计 JSON','Group statistics (JSON)')}</a> · <a href="${report.source}">${label('API 价格依据','API pricing')}</a></p>
+      </section>`;
 }
 
 function renderFlow(data) {
@@ -263,7 +286,7 @@ function renderCase(entry) {
         <p class="seo-meta">${escapeHtml(data.meta)}</p>
         ${resultScaleMarkup(entry)}
       </header>
-      ${entry.key === 'agents' ? `<section class="seo-section"><h2>${label('从需求到验收', 'From request to sign-off')}</h2>${renderFlow(data)}</section>` : ''}${data.sections ? data.sections.map(section => `
+      ${entry.key === 'agents' ? `<section class="seo-section"><h2>${label('从需求到验收', 'From request to sign-off')}</h2>${renderFlow(data)}</section>${renderBenchmark(prefix)}` : ''}${data.sections ? data.sections.map(section => `
         <section class="seo-section"><h2>${escapeHtml(section.heading)}</h2><p>${escapeHtml(section.body)}</p></section>`).join('') : renderScrmDetails(data)}
 
 
@@ -292,7 +315,7 @@ function renderHub() {
   <main id="main" class="seo-main">
     <nav class="seo-breadcrumbs" aria-label="${label('面包屑导航', 'Breadcrumbs')}"><a href="${homeHref}">${label('首页', 'Home')}</a><span aria-hidden="true">/</span><span aria-current="page">${label('项目案例', 'Projects')}</span></nav>
     <header class="hub-title"><h1>${label('项目案例', 'Projects')}</h1></header>
-    ${[[label('业务系统','Business systems'),cases.filter(entry=>!['agents','aigc'].includes(entry.key))],[label('个人技术实践','Personal engineering work'),cases.filter(entry=>['agents','aigc'].includes(entry.key))]].map(([heading,entries])=>`
+    ${[[label('业务系统','Business systems'),cases.filter(entry=>!['agents','security','aigc'].includes(entry.key))],[label('个人技术实践','Personal engineering work'),cases.filter(entry=>['agents','security','aigc'].includes(entry.key))]].map(([heading,entries])=>`
       <section class="case-group"><h2>${heading}</h2><div class="hub-index">${entries.map(({data,seo})=>`
         <article><a href="./${escapeHtml(seo.slug)}/"><h3>${escapeHtml(data.title)}</h3><span aria-hidden="true">↗</span></a>
         <p class="hub-role">${escapeHtml(data.meta.split(' · ').slice(0,2).join(' · '))}</p><p>${escapeHtml(data.resultScale || data.thesis)}</p></article>`).join('')}</div></section>`).join('')}

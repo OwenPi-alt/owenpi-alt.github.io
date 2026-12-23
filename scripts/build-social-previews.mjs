@@ -18,14 +18,11 @@ for (const language of ['zh', 'en']) {
   const config = JSON.parse(await readFile(resolve(root, english ? 'seo.en.config.json' : 'seo.config.json'), 'utf8'));
   const home = await readFile(resolve(root, english ? 'en/index.html' : 'index.html'), 'utf8');
   const heading = home.match(/<h1 id="hero-title">([\s\S]*?)<\/h1>/)?.[1];
-  const intro = home.match(/<p class="intro">([\s\S]*?)<\/p>/)?.[1];
   const proofline = home.match(/<div class="hero-proofline">([\s\S]*?)<\/div>/)?.[1];
-  if (!heading || !intro || !proofline) throw new Error('Missing ' + language + ' homepage hero content');
-  const introParts = [...intro.matchAll(/<(?:strong|span)[^>]*>([\s\S]*?)<\/(?:strong|span)>/g)]
-    .map(match => plainText(match[1])).filter(Boolean);
+  if (!heading || !proofline) throw new Error('Missing ' + language + ' homepage hero content');
   const proofParts = [...proofline.matchAll(/<span><strong>([\s\S]*?)<\/strong><small>([\s\S]*?)<\/small><\/span>/g)]
     .slice(0, 2).map(match => '<span>' + match.slice(1).map(plainText).join(' ') + '</span>');
-  if (!introParts.length || proofParts.length !== 2) throw new Error('Incomplete ' + language + ' homepage experience fields');
+  if (proofParts.length !== 2) throw new Error('Incomplete ' + language + ' homepage experience fields');
   const fields = {
     language: english ? 'en' : 'zh-CN',
     title: escape(config.name + (english ? ' — Portfolio' : ' · 项目记录')),
@@ -33,7 +30,7 @@ for (const language of ['zh', 'en']) {
     cardClass: '',
     tag: '',
     heading: heading.replace(/<span>/g, '<strong>').replace(/<\/span>/g, '</strong>'),
-    skills: introParts.join(' · '),
+    skills: english ? 'Backend engineering · Architecture · AI applications' : '后端开发 · 系统架构 · AI 应用',
     proof: proofParts.join(''),
     nodes: nodes(english ? ['Systems', 'AI applications', 'Delivery'] : ['系统开发', 'AI 应用', '项目交付']),
     diagramNote: english ? 'Architecture, development &amp; implementation' : '系统架构 · 开发实现 · 技术选择',

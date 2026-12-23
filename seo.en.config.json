@@ -12,6 +12,12 @@
       "description": "How Codex and AGY handle changing requirements with scoped memory, an LLM wiki, approval checks, recovery and tests tied to the reviewed commit.",
       "image": "assets/og-en-agents.png"
     },
+    "security": {
+      "slug": "authorized-web-security",
+      "title": "Authorized Web Penetration Testing | Wang Zi",
+      "description": "During an authorized assessment of a website, I used sqlmap to verify a SQL injection vulnerability and confirmed that it exposed database records to read access.",
+      "image": "assets/og-en-security.png"
+    },
     "commerce": {
       "slug": "restaurant-order-payment",
       "title": "Restaurant Orders and Payments: Messaging and Recovery | Wang Zi",

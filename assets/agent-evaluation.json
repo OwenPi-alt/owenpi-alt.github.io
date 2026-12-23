@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-23",
+  "model": "gpt-6.3-astra",
+  "callsPerArm": 6,
+  "decisionsPerArm": 24,
+  "usdPerMillion": {
+    "input": 8,
+    "cached": 0.4,
+    "output": 40
+  },
+  "source": "https://openai.com/index/introducing-gpt-6-3-astra/",
+  "rows": [
+    {
+      "exact": 12,
+      "route": 12,
+      "perfect": 0,
+      "abstain": 12,
+      "wrong": 0,
+      "absent": 0,
+      "input": 85863,
+      "cached": 43776,
+      "output": 110,
+      "usd_e7": 3586064,
+      "uncached_e7": 6913040,
+      "median_ms": 7142.0,
+      "arm": "A"
+    },
+    {
+      "exact": 24,
+      "route": 24,
+      "perfect": 6,
+      "abstain": 0,
+      "wrong": 0,
+      "absent": 0,
+      "input": 87609,
+      "cached": 43776,
+      "output": 97,
+      "usd_e7": 3720544,
+      "uncached_e7": 7047520,
+      "median_ms": 9099.0,
+      "arm": "B"
+    },
+    {
+      "exact": 24,
+      "route": 24,
+      "perfect": 6,
+      "abstain": 0,
+      "wrong": 0,
+      "absent": 0,
+      "input": 86194,
+      "cached": 36480,
+      "output": 97,
+      "usd_e7": 4161840,
+      "uncached_e7": 6934320,
+      "median_ms": 8234.5,
+      "arm": "C"
+    },
+    {
+      "exact": 15,
+      "route": 19,
+      "perfect": 0,
+      "abstain": 1,
+      "wrong": 8,
+      "absent": 0,
+      "input": 86767,
+      "cached": 43776,
+      "output": 155,
+      "usd_e7": 3676384,
+      "uncached_e7": 7003360,
+      "median_ms": 9446.5,
+      "arm": "D"
+    },
+    {
+      "exact": 24,
+      "route": 24,
+      "perfect": 6,
+      "abstain": 0,
+      "wrong": 0,
+      "absent": 0,
+      "input": 86627,
+      "cached": 49280,
+      "output": 110,
+      "usd_e7": 3228880,
+      "uncached_e7": 6974160,
+      "median_ms": 8341.5,
+      "arm": "E"
+    },
+    {
+      "exact": 24,
+      "route": 24,
+      "perfect": 6,
+      "abstain": 0,
+      "wrong": 0,
+      "absent": 0,
+      "input": 86768,
+      "cached": 43776,
+      "output": 97,
+      "usd_e7": 3653264,
+      "uncached_e7": 6980240,
+      "median_ms": 9264.0,
+      "arm": "F"
+    }
+  ],
+  "units": {
+    "usd_e7": "estimated USD multiplied by 10000000",
+    "uncached_e7": "estimated USD without cache discount multiplied by 10000000",
+    "median_ms": "median CLI wall time in milliseconds"
+  }
+}

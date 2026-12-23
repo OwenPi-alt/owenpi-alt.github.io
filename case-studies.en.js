@@ -35,9 +35,23 @@ window.PORTFOLIO_CASE_STUDIES = {
       "Git Worktree",
       "JSON Schema",
       "Human-in-the-loop",
-      "Agent Evaluation"
+      "Agent Evaluation",
+      "Token usage",
+      "Cost monitoring"
     ],
     "sections": [
+      {
+        "heading": "Why score decisions and sources separately?",
+        "body": "A refund policy originally allowed all in-store refunds to the original payment method. A revision excluded cash. The first four notes led the model to apply the old rule. Following wiki links to the source led it to reject the cash refund. Across the fixed-order group, 19 decisions were right but only 15 also cited the right source."
+      },
+      {
+        "heading": "Measuring usage per call",
+        "body": "The standalone harness recorded input, cached input, output and elapsed time per process. Across 36 calls, 260,864 of 519,828 input tokens were cached. Output totaled 666 tokens. Standard API rates imply $2.20, or $4.19 without cache discounts. These are estimates for ChatGPT-authenticated sessions, not billed amounts."
+      },
+      {
+        "heading": "What these results can establish",
+        "body": "All three rounds reused six synthetic scenarios, once per configuration. I rotated the three conditions in round one and alternated the pair in round two. Round three ranked source notes by character bigram similarity to the questions. The wiki links were preselected. Full history, wiki inputs and lexical retrieval all scored 24/24. Cache variation made some shorter inputs more expensive. The exercise measures decisions given selected evidence. It cannot establish retrieval quality across projects, production reliability or recurring savings."
+      },
       {
         "heading": "When a clarification invalidates approval",
         "body": "One regression test adds a constraint while the plan awaits approval. The user now requires negative integers to be preserved. The controller appends the timestamped clarification to the original request, archives the previous plan and rejects attempts to approve it. Codex revises the plan and AGY updates the acceptance cases. The user reviews both together. Before any edits, the scheduler checks the plan hash and Git baseline again. A mismatch stops the run."
@@ -77,10 +91,43 @@ window.PORTFOLIO_CASE_STUDIES = {
       {
         "heading": "What the regression suite covers",
         "body": "All 26 state-machine tests passed in about 41 seconds on a local run with a simulated model adapter. This excludes model inference. Cases included rejecting stale approvals after clarification, avoiding duplicate dispatch on restart and rejecting test results from another commit."
+      }
+    ]
+  },
+  security: {
+    "title": "Web Penetration Testing",
+    "meta": "Personal practice · Authorized website assessment",
+    "thesis": "Assessing the impact of SQL injection.",
+    "flow": [
+      {
+        "name": "Scope",
+        "detail": "Authorized site"
       },
       {
-        "heading": "How I would evaluate project memory",
-        "body": "I plan to compare fixed-order notes with relevance-based retrieval on the same tasks involving rule changes. I would hold the model, code revision and input budget constant, label current and retired rules by hand, and measure omissions, reuse of obsolete rules and first-pass acceptance. Per-call token counts, latency and failure reasons would help compare cost per accepted task. I have not run this experiment yet."
+        "name": "Finding",
+        "detail": "SQL injection"
+      },
+      {
+        "name": "Impact",
+        "detail": "Data exposure"
+      }
+    ],
+    "responsibility": "During an authorized assessment of a website, I used sqlmap to verify a SQL injection vulnerability and confirmed that it exposed database records to read access.",
+    "tags": [
+      "Kali Linux",
+      "Burp Suite",
+      "OWASP ZAP",
+      "sqlmap",
+      "SQL Injection"
+    ],
+    "sections": [
+      {
+        "heading": "What the test established",
+        "body": "The finding concerns confidentiality. I verified read access and make no claims about write access, administrative privileges or host control. Site identifiers, endpoints, table names and records are omitted."
+      },
+      {
+        "heading": "Tools and backend safeguards",
+        "body": "My web security toolkit also includes Kali Linux, Burp Suite and OWASP ZAP. In a Java backend review, I would check parameter binding, the tables accessible to the application account and regression coverage for the original finding."
       }
     ]
   },
