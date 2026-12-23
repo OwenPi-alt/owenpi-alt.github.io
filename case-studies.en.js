@@ -23,7 +23,7 @@ window.PORTFOLIO_CASE_STUDIES = {
         "detail": "Tests run on that commit before sign-off"
       }
     ],
-    "responsibility": "I built a local development console where Codex writes code and AGY (Gemini) reviews it against the requirements. To see whether an agent could write useful tests, I deliberately moved a shutdown record to the wrong day in a copy of a Java photo printing service.",
+    "responsibility": "I built a local console in Python and SQLite. Codex plans and implements changes, AGY (Gemini) reviews them against the request, and a test runner checks the same commit. I used a Java photo printing service to see what agent-written tests could catch.",
     "tags": [
       "Java",
       "Spring Boot",
@@ -38,7 +38,7 @@ window.PORTFOLIO_CASE_STUDIES = {
     "sections": [
       {
         "heading": "Which business day owns a 6 a.m. shutdown?",
-        "body": "A printer starts at 10 p.m. and shuts down at 6 a.m. Both events belong to the opening day. When I assigned shutdown to its calendar date, all 27 existing tests still passed. The new JUnit test expected December 17 and got December 18."
+        "body": "A printer starts at 10 p.m. and shuts down at 6 a.m. Both events belong to the opening day. In a local copy I changed the shutdown record to use its calendar date. All 27 existing tests passed. The new JUnit test expected December 17 and got December 18."
       },
       {
         "heading": "Did the photo actually print?",
@@ -50,23 +50,31 @@ window.PORTFOLIO_CASE_STUDIES = {
       },
       {
         "heading": "All four tests caught their respective regressions",
-        "body": "Codex received the rules and test interfaces without knowing which lines would change. Each new test caught its assigned regression. In four fresh sessions, Codex proposed fixes using only the rules and modified snippets. All 31 tests (27 original and four new) passed with those fixes in a local copy. The service cases and supply records used H2 in memory. The eight calls took 83 seconds in total, equivalent to about $0.55 at API rates."
+        "body": "Codex wrote tests from the business rules. I introduced four regressions one at a time in a local copy, using H2 in memory for cases and supply records. In four fresh sessions it proposed fixes from the rules and code snippets. All 31 tests passed after repair, including the 27 originals and four new cases. The eight calls took 83 seconds in total, an estimated $0.55 at API rates. One patch compared quantities as strings instead of integers. I kept the patches in the test copy."
       },
       {
-        "heading": "Avoiding duplicate work",
-        "body": "I had handled duplicate refund requests in Java. A similar problem came up with agents. After a restart, the previous attempt might already have edited files. The scheduler handles two projects at once, one step at a time per project. It checks SQLite records and pauses for inspection if it finds partial edits. It waits for the worker to exit before marking a cancellation complete."
+        "heading": "Twenty confirmations for one order",
+        "body": "For the second experiment I kept the Java service unchanged and used an in-memory H2 database. The existing concurrency test processed 100 orders in sequence, with 50 threads confirming each order at once. It produced 100 draw records."
+      },
+      {
+        "heading": "Mixing paid and zero-price orders",
+        "body": "I asked Codex for a test that mixed valid and invalid confirmations. It covered one paid order and one zero-price order, each with ten correct requests and ten using the wrong checkout path. The first draft called a Java field as a method. After I corrected it, the test passed three times. Every wrong-path request was rejected, all valid requests for each order returned the same result, and each order had one draw record."
+      },
+      {
+        "heading": "Restarting with two projects in progress",
+        "body": "The scheduler runs up to two projects at once, one step at a time per project. With simulated model responses, I queued three tasks in each project and restarted the scheduler while both were active. Each task went through planning, acceptance design, implementation and review once. The 24 execution records showed no overlap within a project and no duplicate dispatches."
       },
       {
         "heading": "When requirements change",
-        "body": "A clarification before implementation invalidates the old approval. Codex updates the plan and AGY derives acceptance cases and counterexamples from the request. After approval, the controller checks the plan and Git revision before starting in a separate worktree. Review and testing use the same commit. If two rounds of repairs still leave issues, the workflow pauses for me to review the scope."
+        "body": "Changing a requirement before coding invalidates the approval. Codex updates the plan and AGY derives acceptance cases from the request. After human approval, the controller checks the plan and Git revision before starting in a separate worktree. Two unsuccessful repair rounds pause the task. Read-only timeouts allow two retries. A timeout after a partial edit leaves the files in place for inspection."
       },
       {
-        "heading": "Tool access and tests",
-        "body": "MCP tools are read-only. Before running a user-approved test command, the controller checks that the sandbox denies network and controller database access. If either check fails, local execution stops. An independent CI runner can supply results tied to a commit, artifact digest and receipt. Repeated receipts count once."
+        "heading": "When a test result arrives twice",
+        "body": "MCP tools are read-only. Before running a user-approved command, the controller checks that the sandbox blocks network and controller database access. I simulated a failed check. Local testing stopped and the controller waited for independent results. Submitting the same simulated CI receipt twice created one pending acceptance request and left the main branch untouched."
       },
       {
         "heading": "Why an old rule slipped through",
-        "body": "I use a project wiki to track changes and link back to original requirements. Taking the first four approved notes can omit a later revision. In a simulated refund case, the old policy allowed refunds to the original payment method. A later rule excluded cash. With only the first four notes, the model approved the cash refund."
+        "body": "In a simulated refund case, a later rule excluded cash purchases. The first four notes missed the change and the model approved the refund. The wiki linked to the new restriction. That approach requires updating the index and marking superseded rules whenever a policy changes."
       },
       {
         "heading": "Right decision, wrong source",
