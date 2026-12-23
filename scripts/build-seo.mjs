@@ -276,7 +276,12 @@ function renderCase(entry) {
         <section class="seo-section"><h2>${escapeHtml(section.heading)}</h2><p>${escapeHtml(section.body)}</p></section>`).join('') : renderScrmDetails(data)}
 
 
-      ${entry.key === 'agents' ? renderBenchmark(prefix) : ''}
+      ${entry.key === 'telemarketing' ? `<section class="seo-section" id="queue-example"><h2>${label('本地示例：队列满了会怎样？','Local example: what happens when the queue fills?')}</h2>
+        <p>${label('我单独写了一个 JDK 21 示例，把线程池缩到两个线程，队列只放一项。前两个查询占满线程，第三个排队，第四个由提交请求的线程执行。让第三个查询抛出异常后，另外三个仍返回了结果。','I wrote a standalone JDK 21 example with two workers and a single queue slot. The first two lookups occupy the workers. The third queues, so the submitting thread runs the fourth. When the third lookup fails, the other three still return results.')}</p>
+        <p>${label('评审这段代码时，我会问：提交任务的是接口线程吗？如果是，下游变慢就可能拖慢整个请求。复测时我会分别模拟查询失败和队列满载，检查页面保留了哪些字段、哪个线程执行了任务，再核对调用方能接受的等待时间。','In a review I would ask whether an HTTP request thread submits the work. If it does, a slow dependency can tie up that thread. I would test failed lookups and a full queue separately, check which fields remain available and which thread runs the task, then compare the wait with the caller’s time budget.')}</p>
+        <p><a href="${prefix}examples/TagLookupDemo.java" download>${label('下载示例源码','Download source')} ↓</a> · <code>java TagLookupDemo.java</code></p></section>` : ''}${entry.key === 'finance' ? `<section class="seo-section"><h2>${label('试一笔重复回调','Replay a callback locally')}</h2>
+        <p>${label('用 JDK 21 运行独立示例，观察同一笔流水重传、金额冲突和不同商户使用相同流水号时的处理结果。','Run this standalone JDK 21 sample to check duplicate callbacks, conflicting amounts and the same reference at two merchants.')}</p>
+        <p><a href="${prefix}examples/ReceiptDemo.java" download>${label('下载 Java 示例','Download Java example')} ↓</a> · <a href="${prefix}examples/receipt_replay.py" download>${label('双进程数据库重放','Two-process replay')} ↓</a> · <a href="${prefix}examples/receipt-${english?'en':'zh'}.md" download>${label('查看复测步骤','Download test steps')} ↓</a></p></section>` : ''}${entry.key === 'agents' ? renderBenchmark(prefix) : ''}
       ${data.stage ? `<section class="seo-section seo-stage" aria-labelledby="stage-title"><h2 id="stage-title">${label('当前阶段', 'Current stage')}</h2><p>${escapeHtml(data.stage)}</p></section>` : ''}
       ${entry.key === 'security' ? '' : `<section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">${label('技术与主题', 'Technologies and topics')}</h2>${tags(data.tags)}</section>`}
     </article>

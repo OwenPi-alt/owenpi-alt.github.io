@@ -92,7 +92,7 @@
   @media screen { .projects {gap:14px;} .toolbar {flex-wrap:wrap;justify-content:flex-start;gap:10px;} .toolbar button {margin-left:auto;border-radius:22px;} .sheet {border-top:0;} .project h3 a {color:#0066cc;} }
     @media print { .project h3,.project .meta { display:inline; } .project .meta { margin-left:6px; } .projects {display:block;} .project {margin-bottom:5px;} h2 {margin:8px 0 4px;} .job {margin-bottom:4px;} .job p,.project p {line-height:1.35;} }
   @media print {
-      .sheet { zoom:.90; } .project p,.job p {font-size:9.1pt;line-height:1.36;}
+      .sheet { zoom:.94; } .project p,.job p {font-size:9.1pt;line-height:1.36;}
       .project {margin-bottom:8px;} .job {margin-bottom:6px;}
       .project .meta,.job time {font-size:8pt;} h3 {font-size:9.7pt;}
     }
@@ -100,6 +100,13 @@
   @media print { .project {margin-bottom:4px;} .job {margin-bottom:3px;} h2 {margin-top:6px;} .intro {line-height:1.4;} }
       .resume-summary p { margin: 0; }
     .resume-summary p + p { margin-top: .4em; }
+    @media print {
+      .projects .project:nth-child(n+7) .meta { display:none; }
+      .projects .project:nth-child(n+7) p:last-child { display:inline; margin-left:5px; }
+      .projects .project:nth-child(n+7) h3 { font-size:9pt; }
+      .projects .project:nth-child(n+7) { margin-bottom:4px; }
+      .project h3 a { color:#064f91; }
+    }
   </style>
   <link rel="stylesheet" href="../bilingual.css?v=280c2246b661">
   <meta name="description" content="Wang Zi’s one-page résumé covers nearly 15 years of Java backend development, team leadership, systems architecture and applied AI projects.">
@@ -148,16 +155,15 @@
         <p class="role">Senior Java Backend Engineer</p>
       </div>
       <div class="contact">
-        <p>Shanghai</p>
+        <p>Shanghai · Open to remote full-time roles</p>
         <p><a href="https://github.com/OwenPi-alt">github.com/OwenPi-alt</a></p>
         <p class="email-line"><a href="../en/#contact" data-email-action="reveal">Click to show email</a></p>
       </div>
     </header>
 
     <div class="intro resume-summary">
-      <p>Nearly 15 years in software engineering, including five as a technical lead. Led a team of eight and owned system design, core development and releases.</p>
-      <p>Built backend services from scratch and led a migration to microservices. Diagnosed lock contention, API timeouts and memory exhaustion. Worked on asynchronous messaging, idempotency and performance tuning.</p>
-      <p>Contributed to AI applications using LangChain4j and Dify. Built a personal development console that pairs Codex for implementation with Gemini for review.</p>
+      <p>Nearly 15 years in software engineering, five as a technical lead. Led a team of eight at Qifu and owned design, core development and releases for telesales and messaging systems.</p>
+      <p>Led a migration to microservices and built a WeCom backend from scratch. Contributed to AI support and operations tools. Tested agent-generated JUnit cases against an existing Java service.</p>
     </div>
 
 
@@ -166,35 +172,31 @@
       <div class="projects">
         <article class="project">
           <h3><a href="./projects/java-telemarketing-architecture/">Telesales System Modernization</a></h3>
-          <p class="meta">Qifu Technology · Development lead · 2018.04 — 2026.03</p>
-          <p>Led the migration to microservices and addressed contention, timeouts and out-of-memory errors. Agent tags are fetched with CompletableFuture and a bounded pool, preserving partial results if a lookup fails. Peak scale: 1,200+ seats.</p>
+          <p class="meta">Qifu Technology · Development lead · 2018.04 — 2026.03</p><p>Led the migration and separated outbound call checks into a service. A bounded pool fetches tags in parallel, preserving partial results on failure. The system supported 1,200+ seats at peak.</p>
         </article>
         <article class="project">
           <h3><a href="./projects/marketing-messaging-platform/">Enterprise Marketing Messaging Platform</a></h3>
-          <p class="meta">Qifu Technology · Architecture &amp; core development · 2020.05 — 2024.07</p>
-          <p>Designed core services for about 3–5 million outreach events a day. XXL-JOB calculates channel charges by period. Monthly reruns clear the old line items and totals for that period before recalculation; failed runs are flagged for retry.</p>
+          <p class="meta">Qifu Technology · Architecture &amp; core development · 2020.05 — 2024.07</p><p>Designed the platform and led rules engine development. Kafka buffers requests. SMS routing uses carrier, weight and quota. Daily outreach averaged 3–5 million events and reached 30–50 million during major promotions.</p>
         </article>
-        <article class="project"><h3><a href="./projects/multi-agent-engineering/">Multi-Agent Engineering and Project Knowledge Platform</a></h3><p class="meta">Personal project · Architecture and development</p><p>Agent-written JUnit tests caught four seeded regressions in a Java photo printing service. All 31 tests passed after repair. A separate test sent 20 concurrent requests per order and verified one draw per order.</p></article>
-        <article class="project"><h3><a href="./projects/wecom-scrm-workbench/">360 Zhikexing | WeCom SCRM Platform</a></h3><p class="meta">Qifu Technology · Platform architecture and core development · 2021.05 — 2026.03</p><p>Led backend development from the ground up. Used corp_id to separate each enterprise’s accounts, cache entries and locks. About 50 agents managed 300–500 WeCom accounts in one desktop inbox.</p></article>
-        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">Contract Receipts and Reconciliation</a></h3><p class="meta">Sole developer · Accounts receivable and reconciliation</p><p>A receipt can cover both a deposit and an order payment. The system checks the payee and outstanding contract balance before splitting the amount. A refund reduces the recorded receipts total. OCR reads the bank reference for comparison with the original transaction.</p></article>
+        <article class="project"><h3><a href="./projects/multi-agent-engineering/">Multi-Agent Engineering and Project Knowledge Platform</a></h3><p class="meta">Personal project · Architecture and development</p><p>In a copy of a Java photo printing service, agent-written JUnit tests caught four seeded faults, including one missed by 27 existing tests. All 31 passed after repair. A separate test verified one draw per order under 20 concurrent requests.</p></article>
+        <article class="project"><h3><a href="./projects/wecom-scrm-workbench/">360 Zhikexing | WeCom SCRM Platform</a></h3><p class="meta">Qifu Technology · Platform architecture and core development · 2021.05 — 2026.03</p><p>Built the backend from scratch. Tenant IDs isolate accounts, cache keys and locks. About 50 agents manage 300–500 WeCom accounts in one workspace.</p></article>
+        <article class="project"><h3><a href="./projects/contract-receipts-reconciliation/">Contract Receipts and Reconciliation</a></h3><p class="meta">Sole developer · Accounts receivable and reconciliation</p><p>Built the system independently. It splits deposits from order payments, adjusts receipts after refunds and checks OCR references against bank records.</p></article>
         <article class="project">
           <h3><a href="./projects/ai-customer-service-rag/">AI Customer Support &amp; Knowledge Retrieval</a></h3>
-          <p class="meta">Qifu Technology · Contributor to inquiry messaging &amp; routing · 2026.02 — 2026.03</p>
-          <p>Contributed to inquiry handling and routing. RabbitMQ messages are persisted before asynchronous model calls. The system retains ticket context and citations and supports human handoff. Simulated self-service resolution: 65%.</p>
+          <p class="meta">Qifu Technology · Contributor to inquiry messaging &amp; routing · 2026.02 — 2026.03</p><p>Worked on message handling and routing. Messages are stored before model calls, with ticket context, citations and human escalation. Self-service resolved 65% of simulated inquiries.</p>
         </article>
         <article class="project">
           <h3><a href="./projects/dify-operations-assistant/">Dify Self-Service Assistant for Operations</a></h3>
-          <p class="meta">Qifu Technology · Project contributor · 2025.05 — 2026.03</p>
-          <p>Contributed to an operations assistant that uses Dify to identify intent, extract parameters and query business APIs.</p>
+          <p class="meta">Qifu Technology · Project contributor · 2025.05 — 2026.03</p><p>Helped build a 360Teams bot that calls internal APIs through Dify. Operations staff resolved 90% of queries themselves.</p>
         </article>
-        <article class="project"><h3><a href="./projects/authorized-web-security/">Web Penetration Testing</a></h3><p class="meta">Authorized assessment</p><p>Verified SQL injection with sqlmap and obtained database records and a site super admin account. Also used Kali Linux, Burp Suite and OWASP ZAP.</p></article>
+        <article class="project"><h3><a href="./projects/authorized-web-security/">Web Penetration Testing</a></h3><p class="meta">Authorized assessment</p><p>In an authorized test, I used sqlmap to verify SQL injection and obtained database records and a <span style="white-space:nowrap">super admin account</span>.</p></article>
       </div>
     </section>
 <section aria-labelledby="experience-title">
       <h2 id="experience-title">Professional experience</h2>
       <article class="job">
         <div class="job-title"><h3>Qifu Technology · Java Technical Expert / Technical Team Lead</h3><time>2018.04 — 2026.03</time></div>
-        <p>Designed core services for telesales and messaging. Led task planning and code reviews for eight developers and coordinated releases with product, QA and operations.</p>
+        <p>Led eight developers. Set engineering standards, planned releases, reviewed code and coached engineers. Participated in hiring and performance reviews and coordinated releases with product, QA and operations.</p>
       </article>
       <article class="job">
         <div class="job-title"><h3>Baiweiyun · Senior Software Engineer / Technical Team Lead</h3><time>2016.10 — 2018.04</time></div>

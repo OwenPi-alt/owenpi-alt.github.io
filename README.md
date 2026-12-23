@@ -27,6 +27,9 @@
 - `architecture-lab.js`：两个可切换的设计场景、八个可探索的架构节点。
 - `architecture-lab.en.js`：英文设计场景与节点说明，供共享交互脚本使用。
 - `app.js`：移动端导航、首页锚点与复制链接。
+- `collaboration.js` 和 `collaboration.css`：首页合作场景与需求提纲。交互只在浏览器中使用模拟数据，不收集表单。静态验收样表在 `assets/acceptance-*.csv`。更新资源后同步两份首页源文件的哈希。
+- `examples/`：面向访客的独立 JDK 21 示例和双语说明。运行 `java examples/ReceiptDemo.java` 和 `java examples/TagLookupDemo.java`。前一项需要本地回环端口。另用 `python3 examples/receipt_replay.py` 检查双进程写入与关库重放。
+- `node scripts/check-collaboration.cjs`：使用已有 Chrome 和 Playwright 检查中英招聘与合作入口、交互场景和复制回退，支持 `PLAYWRIGHT_PATH`。
 - `resume.html`：独立精简简历；使用页面按钮打印或保存 PDF。
 - 两份简历的代表项目标题直达同语言案例。调整打印内容后应复核 A4 页数、默认文本提取顺序与PDF 中的项目链接；网页展示与打印分别验收。
 - `assets/favicon.svg`：站点图标。

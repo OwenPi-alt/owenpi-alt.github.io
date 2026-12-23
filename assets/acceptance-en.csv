@@ -1,0 +1,9 @@
+﻿ID,Example scenario,Input and action,Expected result,Observed result,Pass/fail
+A01,Partial payment,"2800 CNY due including 800 deposit, receive 1800","800 deposit, 1000 toward order, 1000 due",,
+A02,Full payment,"2800 CNY due, receive 2800",Zero balance,,
+A03,Excess payment,"2800 CNY due, receive 3200","Hold posting, show 400 excess and leave balance unchanged",,
+B01,Pending receipt,Look up M-018,Show acceptance time and pending delivery,,
+B02,Unknown message,Look up M-099,Report missing record and offer human review,,
+C01,Slow external API,"Gateway 30 ms, database 50 ms, external API 1420 ms","1500 ms total, investigate external API first",,
+D01,Callback retry (integration example),Submit the same order and reference twice,"One posting, replay returns existing result",,
+D02,Rollback (integration example),Restore prior version in staging and repeat normal and duplicate callbacks,Balances match original records and no duplicate posting appears,,

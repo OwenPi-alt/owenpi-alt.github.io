@@ -113,8 +113,8 @@
         <p class="project-result is-confirmed" data-result-key="messaging"><strong>Results / scale:</strong> <span>Approximately 3–5 million outreach events per day, rising to about 30–50 million per day during major promotions.</span></p>
       </header>
 
-        <section class="seo-section"><h2>Queued requests still compete for channel capacity</h2><p>Kafka buffers incoming requests so each channel can consume at its own pace. To investigate a delay, we have to look at queue depth alongside rate limits, channel quotas and downstream throughput.</p></section>
-        <section class="seo-section"><h2>Checking a request before choosing a provider</h2><p>I used a chain of responsibility for blocklist checks, rate limits, number lookup, batch splitting and template validation. SMS routing then considers the carrier, provider weights and remaining quota. If no route is available, the configured exception handler takes over.</p></section>
+        <section class="seo-section"><h2>Queued requests still compete for channel capacity</h2><p>A campaign can enqueue requests faster than a provider accepts them. Kafka holds the backlog while each channel consumes at its own rate. To diagnose a delay, I check the queue, provider quota and downstream processing time.</p></section>
+        <section class="seo-section"><h2>Checking a request before choosing a provider</h2><p>I led development of a rules engine that chains checks for blocked numbers, rate limits and templates with number lookup and batching. For SMS, the platform uses the carrier, provider weight and quota to choose a route. If no route is available, configuration determines whether the request is reassigned or flagged for review.</p></section>
         <section class="seo-section"><h2>Rebuilding a billing period</h2><p>XXL-JOB calculates SMS, IVR and other charges for a time window and rolls them up by department. A monthly rerun clears the old details and totals for that window before recalculating. A failure flag identifies work for the retry job.</p></section>
 
 

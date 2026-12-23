@@ -249,7 +249,7 @@ window.PORTFOLIO_CASE_STUDIES = {
       "Does the sign-in callback identify the correct messaging and WeCom accounts?"
     ],
     "outcome": "Operators can tag and reassign customers, create groups in bulk, review conversations and track customer acquisition. For campaigns, they configure coupons and cash gifts in the workspace. A third-party service issues the rewards, and staff can look up each issuance record.",
-    "responsibility": "At Qifu, I led backend development for Zhikexing from the ground up. I designed and built the core services for a desktop inbox where agents could read and reply across WeCom accounts.",
+    "responsibility": "At Qifu I designed and built the server side of a shared WeCom inbox from scratch. An agent can reply from several accounts in one workspace. Each lookup has to select both the correct account and the company it belongs to.",
     "tags": [
       "Java",
       "Dubbo",
@@ -343,7 +343,7 @@ window.PORTFOLIO_CASE_STUDIES = {
       },
       {
         "heading": "Returning partial agent profiles",
-        "body": "Agent tags come from several downstream services. The system fetches them concurrently with CompletableFuture and bounds the work with a bounded thread pool. If one lookup fails, the caller still gets the tags that other services returned."
+        "body": "The desktop combines customer tags from several services. A bounded thread pool limits simultaneous requests. CompletableFuture lets the system collect results from the other services even if one lookup fails. When the pool and queue fill up, CallerRunsPolicy makes the submitting thread do the work. That request can take longer, but the queue stays bounded. The agent can still see the available tags."
       },
       {
         "heading": "Investigating lock contention, timeouts and out-of-memory failures",
@@ -389,8 +389,8 @@ window.PORTFOLIO_CASE_STUDIES = {
         "body": "The system receives inquiries through RabbitMQ and saves a processing record before calling the model asynchronously. Message and task state guide duplicate detection, retries and timeout cleanup, leaving a record of where processing stopped."
       },
       {
-        "heading": "Choosing the next step for a ticket",
-        "body": "The router keeps a bounded ticket history. Rules, model classification and retrieval are applied in stages to choose between clarification, a status lookup, a knowledge search and human handoff."
+        "heading": "A one-word request",
+        "body": "A customer who writes “complaint” or “refund” has already given a clear signal. The router checks whether to involve a person or start a business workflow before asking for clarification. For other messages it uses the current ticket to choose between a status lookup, a knowledge search and a follow-up question."
       },
       {
         "heading": "Tracing a reply to its sources",
@@ -433,11 +433,11 @@ window.PORTFOLIO_CASE_STUDIES = {
     "sections": [
       {
         "heading": "Queued requests still compete for channel capacity",
-        "body": "Kafka buffers incoming requests so each channel can consume at its own pace. To investigate a delay, we have to look at queue depth alongside rate limits, channel quotas and downstream throughput."
+        "body": "A campaign can enqueue requests faster than a provider accepts them. Kafka holds the backlog while each channel consumes at its own rate. To diagnose a delay, I check the queue, provider quota and downstream processing time."
       },
       {
         "heading": "Checking a request before choosing a provider",
-        "body": "I used a chain of responsibility for blocklist checks, rate limits, number lookup, batch splitting and template validation. SMS routing then considers the carrier, provider weights and remaining quota. If no route is available, the configured exception handler takes over."
+        "body": "I led development of a rules engine that chains checks for blocked numbers, rate limits and templates with number lookup and batching. For SMS, the platform uses the carrier, provider weight and quota to choose a route. If no route is available, configuration determines whether the request is reassigned or flagged for review."
       },
       {
         "heading": "Rebuilding a billing period",

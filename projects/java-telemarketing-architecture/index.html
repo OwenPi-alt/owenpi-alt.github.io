@@ -114,11 +114,14 @@
       </header>
 
         <section class="seo-section"><h2>先把外呼规则拆出来</h2><p>一次外呼能不能拨出，要看禁呼规则、黑名单、号码和次数限制。拆分后，这些判断集中在外呼校验服务。任务调度交给 XXL-JOB，配置用 Apollo 管理。</p></section>
-        <section class="seo-section"><h2>一个标签查询失败，其余结果仍然可用</h2><p>坐席标签来自多个下游服务。系统用 CompletableFuture 并行查询，有界线程池控制同时发出的任务数。某一项报错时，仍整理其他已经返回的标签。</p></section>
+        <section class="seo-section"><h2>一个标签查询失败，其余结果仍然可用</h2><p>坐席打电话前，要看几个系统提供的客户标签。我们用有界线程池限制同时发出的请求数，再通过 CompletableFuture 汇总。当线程和队列都满了，CallerRunsPolicy 会让提交任务的线程自己执行，代价是这次请求可能等得更久。单项查询报错时，坐席仍能看到其他系统返回的标签。</p></section>
         <section class="seo-section"><h2>锁竞争、超时和 OOM 分开排查</h2><p>原单体里这几类问题会同时出现。我参与调整 JVM 参数、优化 SQL 索引和 Redis 缓存，并做了冷热数据分离。</p></section>
 
 
-
+      <section class="seo-section" id="queue-example"><h2>本地示例：队列满了会怎样？</h2>
+        <p>我单独写了一个 JDK 21 示例，把线程池缩到两个线程，队列只放一项。前两个查询占满线程，第三个排队，第四个由提交请求的线程执行。让第三个查询抛出异常后，另外三个仍返回了结果。</p>
+        <p>评审这段代码时，我会问：提交任务的是接口线程吗？如果是，下游变慢就可能拖慢整个请求。复测时我会分别模拟查询失败和队列满载，检查页面保留了哪些字段、哪个线程执行了任务，再核对调用方能接受的等待时间。</p>
+        <p><a href="../../examples/TagLookupDemo.java" download>下载示例源码 ↓</a> · <code>java TagLookupDemo.java</code></p></section>
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">技术与主题</h2><ul class="seo-tags" aria-label="技术与主题"><li>Java / Dubbo</li><li>微服务</li><li>CompletableFuture</li><li>JVM</li><li>MySQL / Redis</li><li>XXL-JOB / Apollo</li></ul></section>
     </article>

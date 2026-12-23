@@ -114,11 +114,14 @@
       </header>
 
         <section class="seo-section"><h2>Separating outbound call checks</h2><p>Before a call can go out, the system checks calling restrictions, blocklists, phone numbers and attempt limits. A dedicated service handles those checks. XXL-JOB runs scheduled tasks, and Apollo manages configuration.</p></section>
-        <section class="seo-section"><h2>Returning partial agent profiles</h2><p>Agent tags come from several downstream services. The system fetches them concurrently with CompletableFuture and bounds the work with a bounded thread pool. If one lookup fails, the caller still gets the tags that other services returned.</p></section>
+        <section class="seo-section"><h2>Returning partial agent profiles</h2><p>The desktop combines customer tags from several services. A bounded thread pool limits simultaneous requests. CompletableFuture lets the system collect results from the other services even if one lookup fails. When the pool and queue fill up, CallerRunsPolicy makes the submitting thread do the work. That request can take longer, but the queue stays bounded. The agent can still see the available tags.</p></section>
         <section class="seo-section"><h2>Investigating lock contention, timeouts and out-of-memory failures</h2><p>The monolith exhibited all three symptoms. My work included tuning the JVM, refining SQL indexes and Redis caching, and separating hot and cold data.</p></section>
 
 
-
+      <section class="seo-section" id="queue-example"><h2>Local example: what happens when the queue fills?</h2>
+        <p>I wrote a standalone JDK 21 example with two workers and a single queue slot. The first two lookups occupy the workers. The third queues, so the submitting thread runs the fourth. When the third lookup fails, the other three still return results.</p>
+        <p>In a review I would ask whether an HTTP request thread submits the work. If it does, a slow dependency can tie up that thread. I would test failed lookups and a full queue separately, check which fields remain available and which thread runs the task, then compare the wait with the caller’s time budget.</p>
+        <p><a href="../../../examples/TagLookupDemo.java" download>Download source ↓</a> · <code>java TagLookupDemo.java</code></p></section>
 
       <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">Technologies and topics</h2><ul class="seo-tags" aria-label="Technologies and topics"><li>Java / Dubbo</li><li>Microservices</li><li>CompletableFuture</li><li>JVM</li><li>MySQL / Redis</li><li>XXL-JOB / Apollo</li></ul></section>
     </article>

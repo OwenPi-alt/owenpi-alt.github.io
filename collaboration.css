@@ -1,0 +1,60 @@
+.portfolio-section { padding-block:clamp(28px,4vw,54px); scroll-margin-top:85px; }
+.portfolio-section h2 {margin:0; font-size:clamp(27px,3vw,38px);line-height:1.25;letter-spacing:-.035em;}
+.portfolio-section h3 {font-size:20px;line-height:1.4;letter-spacing:-.02em;margin:0;}
+.portfolio-section p,.portfolio-section dd {color:#515154;font-size:16px;line-height:1.7;margin:8px 0;}
+.portfolio-section a {color:#0066c5;font-weight:600;}
+.portfolio-section a:hover {text-decoration:underline;}
+.portfolio-section [hidden] {display:none!important}
+.section-bar,.role-row,.demo-content,.brief-box {display:flex;align-items:baseline;justify-content:space-between;gap:24px;}
+.role-row {border-top:1px solid #d2d2d7;padding:22px 0;}
+.role-row time {color:#65656b;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.role-row>div {width:74%;max-width:795px}
+.role-row p {margin-bottom:0}
+.role-row h3 span {font-weight:450;color:#515154;}
+.section-bar {margin-bottom:22px}
+.role-row a {display:inline-block;margin-top:9px;font-size:15px}
+.portfolio-section summary {cursor:pointer;color:#0066c5;font-weight:600;padding:12px 0;}
+.portfolio-section details {border-top:1px solid #d2d2d7}
+.lead-note {border-left:3px solid #1673d1;padding:0 20px;margin:22px 0;}
+.portfolio-section .lead-note p {max-width:92ch;}
+.portfolio-section .service-options {gap:24px 36px;}
+.portfolio-section .service-options a {font-size:15px}
+.portfolio-section button {font:inherit;cursor:pointer;min-height:42px;color:#065eb7;border-radius:9px;padding:9px 14px;background:#fff;border:1px solid #c8d4e1;line-height:1.35;}
+.portfolio-section button[aria-pressed=true],.portfolio-section #brief-copy {background:#065eb7;color:white;border-color:#065eb7}
+.portfolio-section button:hover {border-color:#065eb7;}
+.portfolio-section :focus-visible {outline:3px solid #0084df;outline-offset:3px}
+#work-samples {background:#f2f6fc;border-radius:18px;padding:clamp(18px,3vw,36px);margin:30px 0 40px;}
+.sample-tools {display:flex;gap:8px;flex-wrap:wrap;font-size:15px;}
+#work-samples .section-bar {align-items:center;flex-wrap:wrap;gap:10px;}
+#work-samples .section-bar span {font-size:14px;color:#505968}
+.demo-content {align-items:stretch}
+.demo-content>div {flex:1;align-self:center}
+.demo-content p {margin:10px 0 16px}
+.demo-content output {display:grid;align-content:center;gap:8px;width:43%;background:#fff;border:1px solid #dbe4ef;border-radius:14px;padding:20px;line-height:1.55;color:#475261;font-size:15px}
+.demo-content output strong {color:#132945;font-size:clamp(21px,2vw,27px);letter-spacing:-.035em;}
+.demo-content output span:first-child {font-weight:600;color:#075aa6}
+.process-list {display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:16px 0 24px;padding:0;list-style:none;}
+.process-list li {border-top:2px solid #cedaea;padding-top:14px}
+.process-list b {display:block;color:#075aa6;font-variant-numeric:tabular-nums;margin-bottom:7px}
+.brief-box {padding:24px;background:#f5f5f7;border-radius:16px;align-items:center;margin-top:22px}
+.brief-box>div {flex:1}
+.brief-box textarea {resize:vertical;box-sizing:border-box;width:46%;min-height:152px;padding:14px;border-radius:10px;border:1px solid #ccc;font:inherit;line-height:1.55;color:#252527;background:white;}
+.brief-box button {margin-right:12px;}
+#brief-status {display:block;font-size:14px;color:#515154;margin-top:6px}
+#services,#delivery {scroll-margin-top:85px}
+@media (max-width:900px){
+.portfolio-section .service-options,.process-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.demo-content,.brief-box {flex-direction:column;align-items:stretch}
+.demo-content output,.demo-content>div,.brief-box textarea {width:100%}
+}
+@media(max-width:650px){
+.section-bar,.role-row {align-items:flex-start;flex-direction:column;gap:7px;}
+.role-row>div {width:100%}
+.portfolio-section .service-options,.process-list {grid-template-columns:1fr;gap:18px}
+.portfolio-section .service-options a {margin-top:2px}
+.portfolio-section h3 {font-size:18px}
+.portfolio-section p {font-size:15px}
+.portfolio-section button {padding:9px 11px}
+.brief-box {padding:18px}
+.portfolio-section .lead-note {padding-right:0}
+}

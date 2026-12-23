@@ -113,8 +113,8 @@
         <p class="project-result is-confirmed" data-result-key="messaging"><strong>成果 / 规模：</strong> <span>日均触达约 300 万–500 万次；大促期间日触达约 3,000 万–5,000 万次。</span></p>
       </header>
 
-        <section class="seo-section"><h2>流量进了 Kafka，仍然要看渠道额度</h2><p>业务请求先进入 Kafka，渠道侧按自己的速度消费。排查延迟时，除了看积压，还要看限流、渠道额度和下游处理速度。</p></section>
-        <section class="seo-section"><h2>先过业务规则，再选供应商</h2><p>我用责任链组合黑名单过滤、限流、取手机号、拆批和模板校验。以短信为例，分发还要看运营商、供应商权重和剩余额度；没有可用通道时，按配置进入异常处理。</p></section>
+        <section class="seo-section"><h2>流量进了 Kafka，仍然要看渠道额度</h2><p>一批活动通知集中进来时，供应商未必能马上发完。请求先写入 Kafka，再由各渠道按自己的速度消费。遇到延迟，我会看队列积压、供应商剩余额度和下游处理时间。</p></section>
+        <section class="seo-section"><h2>先过业务规则，再选供应商</h2><p>我主导开发的规则引擎用责任链组合黑名单过滤、限流、取号、拆批和模板校验。发短信时还要看运营商、供应商权重和剩余额度。没有可用通道时，按配置重新分配或转入异常名单。</p></section>
         <section class="seo-section"><h2>按账期重算渠道费用</h2><p>XXL-JOB 按时间段计算短信、IVR 等渠道费用，汇总到部门账单。月度重算先清理该区间的旧明细和汇总，再重新计算。任务异常会留下标记，重试任务据此处理。</p></section>
 
 

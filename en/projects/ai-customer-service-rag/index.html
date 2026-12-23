@@ -114,7 +114,7 @@
       </header>
 
         <section class="seo-section"><h2>Persisting an inquiry before calling the model</h2><p>The system receives inquiries through RabbitMQ and saves a processing record before calling the model asynchronously. Message and task state guide duplicate detection, retries and timeout cleanup, leaving a record of where processing stopped.</p></section>
-        <section class="seo-section"><h2>Choosing the next step for a ticket</h2><p>The router keeps a bounded ticket history. Rules, model classification and retrieval are applied in stages to choose between clarification, a status lookup, a knowledge search and human handoff.</p></section>
+        <section class="seo-section"><h2>A one-word request</h2><p>A customer who writes “complaint” or “refund” has already given a clear signal. The router checks whether to involve a person or start a business workflow before asking for clarification. For other messages it uses the current ticket to choose between a status lookup, a knowledge search and a follow-up question.</p></section>
         <section class="seo-section"><h2>Tracing a reply to its sources</h2><p>Retrieval scores and thresholds from the Bailian knowledge base affect the reply. The platform records the route, retrieved passages, prompt version, model, token usage and operational feedback. Those records let reviewers check the material retrieved before examining the generated answer.</p></section>
 
 
