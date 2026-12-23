@@ -6,6 +6,12 @@
   "language": "en",
   "ogImage": "assets/og-en-card.png",
   "cases": {
+    "agents": {
+      "slug": "multi-agent-engineering",
+      "title": "Multi-Agent Engineering and Project Knowledge Platform | Wang Zi",
+      "description": "How Codex and AGY handle changing requirements with scoped memory, an LLM wiki, approval checks, recovery and tests tied to the reviewed commit.",
+      "image": "assets/og-en-agents.png"
+    },
     "commerce": {
       "slug": "restaurant-order-payment",
       "title": "Restaurant Orders and Payments: Messaging and Recovery | Wang Zi",

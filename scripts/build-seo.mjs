@@ -57,7 +57,7 @@ requireAssetPath(config.ogImage, 'ogImage');
 if (!caseStudies || typeof caseStudies !== 'object' || Array.isArray(caseStudies)) throw new Error(`${dataFile} must define window.PORTFOLIO_CASE_STUDIES`);
 if (!config.cases || typeof config.cases !== 'object' || Array.isArray(config.cases)) throw new Error(`${configFile} must define cases`);
 
-const caseOrder = ['telemarketing', 'messaging', 'scrm', 'customer-ai', 'commerce', 'finance', 'dify', 'aigc'];
+const caseOrder = ['telemarketing', 'messaging', 'scrm', 'customer-ai', 'commerce', 'finance', 'dify', 'agents', 'aigc'];
 const keys = Object.keys(caseStudies).sort((a, b) => caseOrder.indexOf(a) - caseOrder.indexOf(b));
 if (keys.length !== caseOrder.length || keys.some(key => !caseOrder.includes(key))) throw new Error('Case data must match the editorial order');
 if (Object.keys(config.cases).length !== keys.length || keys.some(key => !Object.hasOwn(config.cases, key))) {
@@ -113,7 +113,7 @@ const image = imageObject(config.ogImage);
 const label = (zh, en) => english ? en : zh;
 const hubRoute = `${base}projects/`;
 const hubTitle = label(`项目案例与技术实践 | ${config.name}`, `Projects and Engineering Details | ${config.name}`);
-const hubDescription = label(`${config.name}的项目案例与技术实践：合同收款、餐饮订单与支付、电销架构、营销触达、企微 SCRM、AI 客服、Dify 运营问答，以及 AIGC 工作流。介绍问题背景、技术选择、具体实现与职责。`, `Eight case studies in Java architecture, receivables, billing, WeCom SCRM and AI workflows, covering technologies, design decisions, implementation and responsibilities.`);
+const hubDescription = label(`${config.name}的项目案例与技术实践：合同收款、餐饮订单与支付、电销架构、营销触达、企微 SCRM、AI 客服、Dify 运营问答、多智能体研发以及 AIGC 工作流。介绍问题背景、技术选择、具体实现与职责。`, `Nine case studies in Java architecture, receivables, billing, WeCom SCRM, multi-agent engineering and AI workflows, covering technologies, design decisions, implementation and responsibilities.`);
 const localizedRoutes = route => {
   const suffix = route.slice(base.length);
   return { zh: suffix, en: `en/${suffix}` };
@@ -194,6 +194,7 @@ function contactAndFooter(homeHref, entry) {
     scrm: label('需要多账号接待或业务系统对接？先说有哪些系统、座席要完成哪一步操作。', 'For a shared inbox or CRM integration, describe your existing systems and the task an agent needs to complete.'),
     'customer-ai': label('想把知识库接入客服？可以先选一类咨询，约定何时答复、何时转人工。', 'For a support assistant, start with one inquiry type and decide when it should answer or hand off.'),
     dify: label('选一个最常问的问题，说明数据从哪里查、什么样的答复算正确。', 'Pick one recurring question, its source of truth and what a correct answer should contain.'),
+    agents: label('需求变更后，如何核对智能体执行的版本？可以从一次实际变更说起。', 'How do you verify which version an agent used? Start with one requirement that changed.'),
     aigc: label('生成任务容易中断？可以从一次失败任务说起，看哪些记录能帮助恢复。', 'If a generation job stalls, start with one failed attempt and the records available for recovery.')
   };
   return `<section class="case-next" aria-label="${label('下一步','Next steps')}">
@@ -218,12 +219,16 @@ function resultScaleMarkup(entry) {
   return `<p class="project-result is-confirmed" data-result-key="${escapeHtml(entry.key)}"><strong>${label('成果 / 规模：', 'Results / scale:')}</strong> <span>${escapeHtml(value)}</span></p>`;
 }
 
+function renderFlow(data) {
+  return `<ol class="seo-case-flow">${data.flow.map((step, stepIndex) => `<li><b>${String(stepIndex + 1).padStart(2, '0')} / ${escapeHtml(step.name)}</b><span>${escapeHtml(step.detail)}</span></li>`).join('')}</ol>`;
+}
+
 function renderScrmDetails(data) {
   return `<section class="seo-section" aria-labelledby="context-title"><h2 id="context-title">${label('消息与业务系统怎样衔接', 'Messaging and business integrations')}</h2><p>${escapeHtml(data.context)}</p></section>
       <section class="seo-section" aria-labelledby="flow-title">
         <h2 id="flow-title">${label('一条消息怎样发出去', 'Sending a message')}</h2>
 
-        <ol class="seo-case-flow">${data.flow.map((step, stepIndex) => `<li><b>${String(stepIndex + 1).padStart(2, '0')} / ${escapeHtml(step.name)}</b><span>${escapeHtml(step.detail)}</span></li>`).join('')}</ol>
+        ${renderFlow(data)}
       </section>
       <section class="seo-section" aria-labelledby="decisions-title">
         <h2 id="decisions-title">${label('服务端的两个设计', 'Two backend decisions')}</h2>
@@ -258,7 +263,7 @@ function renderCase(entry) {
         <p class="seo-meta">${escapeHtml(data.meta)}</p>
         ${resultScaleMarkup(entry)}
       </header>
-      ${data.sections ? data.sections.map(section => `
+      ${entry.key === 'agents' ? `<section class="seo-section"><h2>${label('从需求到验收', 'From request to sign-off')}</h2>${renderFlow(data)}</section>` : ''}${data.sections ? data.sections.map(section => `
         <section class="seo-section"><h2>${escapeHtml(section.heading)}</h2><p>${escapeHtml(section.body)}</p></section>`).join('') : renderScrmDetails(data)}
 
 
@@ -287,7 +292,7 @@ function renderHub() {
   <main id="main" class="seo-main">
     <nav class="seo-breadcrumbs" aria-label="${label('面包屑导航', 'Breadcrumbs')}"><a href="${homeHref}">${label('首页', 'Home')}</a><span aria-hidden="true">/</span><span aria-current="page">${label('项目案例', 'Projects')}</span></nav>
     <header class="hub-title"><h1>${label('项目案例', 'Projects')}</h1></header>
-    ${[[label('业务系统','Business systems'),cases.filter(entry=>entry.key!=='aigc')],[label('个人技术实践','Personal engineering work'),cases.filter(entry=>entry.key==='aigc')]].map(([heading,entries])=>`
+    ${[[label('业务系统','Business systems'),cases.filter(entry=>!['agents','aigc'].includes(entry.key))],[label('个人技术实践','Personal engineering work'),cases.filter(entry=>['agents','aigc'].includes(entry.key))]].map(([heading,entries])=>`
       <section class="case-group"><h2>${heading}</h2><div class="hub-index">${entries.map(({data,seo})=>`
         <article><a href="./${escapeHtml(seo.slug)}/"><h3>${escapeHtml(data.title)}</h3><span aria-hidden="true">↗</span></a>
         <p class="hub-role">${escapeHtml(data.meta.split(' · ').slice(0,2).join(' · '))}</p><p>${escapeHtml(data.resultScale || data.thesis)}</p></article>`).join('')}</div></section>`).join('')}

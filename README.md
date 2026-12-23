@@ -22,7 +22,7 @@
 - `workbench.css`：浅色视觉主题；居中介绍、宽幅项目流程、紧凑案例列表，以及中英文移动端排版。
 - `portfolio.css`：服务列表、项目流程图示、交付流程与新版响应式样式。
 - `casebook.css`：架构交互面板、技术案例长页与更鲜明的内容层次。
-- `case-studies.js`：八个案例的双语内容在对应的数据文件中维护。案例页保留个人职责、已确认规模和具体技术处理；七篇以各自的业务问题组织正文。
+- `case-studies.js`：九个案例的双语内容在对应的数据文件中维护。案例页保留个人职责、已确认规模和具体技术处理；八篇以各自的业务问题组织正文。
 - `case-studies.en.js`：对应英文案例，保持同样的案例 key、职责和研发阶段边界。
 - `architecture-lab.js`：两个可切换的设计场景、八个可探索的架构节点。
 - `architecture-lab.en.js`：英文设计场景与节点说明，供共享交互脚本使用。
@@ -33,7 +33,7 @@
 - `projects/` / `en/projects/`：中英文案例汇总及完整静态案例页，无需 JavaScript 即可阅读。
 - `seo-pages.css`：独立案例页的排版和打印样式。
 - `seo.config.json` / `seo.en.config.json`：两种语言的站点资料、同名案例 slug、搜索标题、摘要与分享图。
-- `robots.txt` / `sitemap.xml`：抓取说明与二十二个主站规范网址。
+- `robots.txt` / `sitemap.xml`：抓取说明与二十四个主站规范网址。
 - `scripts/build-seo.mjs` / `scripts/check-seo.mjs`：生成静态案例并检查 SEO 结构。
 - `.nojekyll`：直接发布静态文件。
 - `.github/ISSUE_TEMPLATE/project-inquiry.yml` / `project-inquiry-en.yml`：中英文公开项目合作需求表单。
@@ -68,7 +68,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 中文主页和简历维护在 `index.html` / `resume.html`，英文版本维护在 `en/` 的对应文件。案例源分别是 `case-studies.js` / `case-studies.en.js`；架构推演的英文数据位于 `architecture-lab.en.js`。更新事实、职责或阶段时，两种语言一起维护。
 
-首页精选三项职业案例，目录保留八个案例的静态链接；架构演示、工具和经历可按需展开。
+首页精选四项案例，目录保留九个案例的静态链接；架构演示、工具和经历可按需展开。
 
 脚本与增量样式的引用带有文件内容哈希 `?v=`，修改后需更新对应 URL 的版本值，并同步到旧址兼容仓库，避免浏览器混用新旧资源。
 
@@ -86,7 +86,7 @@ node --test scripts/test-language-preference.mjs
 
 生成器不依赖 npm 包。`zh/index.html`、`projects/` 和 `en/projects/` 为生成文件，不单独改写，以免与来源内容漂移。生成后的 HTML 与 sitemap 一起提交，GitHub Pages 直接发布。
 
-中英文各九张分享图均为 1200×630。中文位于 `assets/og-*.png`，英文位于 `assets/og-en-*.png`。源模板是 `scripts/social-card.template.html`；执行 `node scripts/build-social-previews.mjs` 后，使用浏览器把 `output/social/` 与 `output/social/en/` 的对应 HTML 渲染为配置指定的 PNG。标题、结构化数据和图片须与可见内容一致。
+中英文各十张分享图均为 1200×630。中文位于 `assets/og-*.png`，英文位于 `assets/og-en-*.png`。源模板是 `scripts/social-card.template.html`；执行 `node scripts/build-social-previews.mjs` 后，使用浏览器把 `output/social/` 与 `output/social/en/` 的对应 HTML 渲染为配置指定的 PNG。标题、结构化数据和图片须与可见内容一致。
 
 中英文各页使用自己的 canonical；中文首页为 `/zh/`，英文首页为 `/en/`。两种首页的 `x-default` 指向通用入口 `/`，该入口不作为重复 canonical 页加入 sitemap。案例和简历的路径保持原样，其 `x-default` 仍指向对应中文内容页。每页提供互指的 `zh-CN`、`en` alternates，语言切换保留对应案例或简历。
 

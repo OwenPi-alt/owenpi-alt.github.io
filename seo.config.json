@@ -6,6 +6,12 @@
   "language": "zh-CN",
   "ogImage": "assets/og-card.png",
   "cases": {
+    "agents": {
+      "slug": "multi-agent-engineering",
+      "title": "多智能体协同研发与项目知识管理平台｜王子",
+      "description": "Codex 与 AGY 如何分工开发和复核，通过项目记忆、LLM Wiki、审批失效和同版本测试处理历史需求与任务恢复。",
+      "image": "assets/og-agents.png"
+    },
     "commerce": {
       "slug": "restaurant-order-payment",
       "title": "餐饮订单与支付系统：业务架构、消息通知与补偿｜王子",

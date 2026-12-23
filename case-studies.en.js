@@ -1,6 +1,89 @@
 // Detailed case narratives. Business cases retain their confirmed role boundaries;
 // Technical cases describe workflows and implementation details.
 window.PORTFOLIO_CASE_STUDIES = {
+  agents: {
+    "title": "Multi-Agent Engineering and Project Knowledge Platform",
+    "meta": "Personal project · Architecture and workflow design · AI-assisted development",
+    "thesis": "What stops an agent from acting on an outdated plan?",
+    "flow": [
+      {
+        "name": "Planning",
+        "detail": "Codex assigns requirement IDs"
+      },
+      {
+        "name": "Test design",
+        "detail": "AGY proposes edge cases for human approval"
+      },
+      {
+        "name": "Code review",
+        "detail": "Codex implements, AGY reviews the diff"
+      },
+      {
+        "name": "Verification",
+        "detail": "Tests run on that commit before sign-off"
+      }
+    ],
+    "responsibility": "I drew on my experience with asynchronous jobs in Java backends to design the architecture and workflow of this local Python console. I built it with AI assistance. Codex plans and implements changes. AGY independently designs acceptance cases and reviews the code. Delivery also requires test results for the same commit and human sign-off.",
+    "tags": [
+      "Python",
+      "Multi-Agent",
+      "Context Engineering",
+      "Agent Memory",
+      "LLM Wiki",
+      "MCP",
+      "SQLite",
+      "Git Worktree",
+      "JSON Schema",
+      "Human-in-the-loop",
+      "Agent Evaluation"
+    ],
+    "sections": [
+      {
+        "heading": "When a clarification invalidates approval",
+        "body": "One regression test adds a constraint while the plan awaits approval. The user now requires negative integers to be preserved. The controller appends the timestamped clarification to the original request, archives the previous plan and rejects attempts to approve it. Codex revises the plan and AGY updates the acceptance cases. The user reviews both together. Before any edits, the scheduler checks the plan hash and Git baseline again. A mismatch stops the run."
+      },
+      {
+        "heading": "Catching requirements both agents might miss",
+        "body": "Codex assigns a REQ ID to each requirement and lists acceptance criteria, exclusions and open questions. AGY (Gemini) receives both the original request and the draft. It designs cases from the request, then checks the draft for gaps. The controller requires a case for every ID and at least one boundary or failure case overall. Both agents could still miss a rule, so the human reviewer checks the original."
+      },
+      {
+        "heading": "What carries over between sessions",
+        "body": "SQLite stores task state and execution records. Planning draws on the first four active notes in project approval order, each capped at 1,500 characters. Users retire stale notes manually. This bounds input size but can miss a newer, more relevant note. For specific rules, I follow links from the module’s wiki back to the source. The implementation agent receives the approved plan and acceptance cases. A repair run also gets the review findings. This keeps the full chat history out of the handoff. If a note conflicts with the request, I check the source and ask the owner to resolve any ambiguity."
+      },
+      {
+        "heading": "How the LLM Wiki preserves project history",
+        "body": "For ongoing projects, I maintain a Markdown index with AI assistance. It links current rules, design decisions and reasons for changes to the original requirements and versions. I mark superseded rules and keep past acceptance records separately. In a new session, I follow those links as needed. The wiki can lag behind, so I check intent against the latest approved source and behavior against code and tests."
+      },
+      {
+        "heading": "Tool access and recovery after interruption",
+        "body": "MCP tools provide read-only access. After human approval, Codex edits an isolated Git worktree. A file lock limits each local database to one scheduler. It handles up to two projects concurrently but dispatches only one step per project at a time to avoid competing edits to the same baseline. On restart it checks execution records before dispatching work again. Cancellation stays pending until the supervisor confirms exit. Model steps default to a 15-minute timeout. Planning, test design and review allow at most two retries for eligible timeouts and other transient failures. If an interrupted coding task has already changed files, the scheduler pauses for inspection."
+      },
+      {
+        "heading": "Who authorizes test commands?",
+        "body": "I reserve test configuration for the user. Repository files and model responses cannot authorize commands. Git worktrees separate files, while the macOS sandbox restricts access. Before a local test, the runner attempts to read the controller database and open a network connection. Both attempts must be denied for the test to start."
+      },
+      {
+        "heading": "Reviewing and testing the same commit",
+        "body": "AGY receives the original request, approved plan, commit ID and full diff. It returns a JSON verdict with issue severities. Oversized diffs require splitting the task. A failed review triggers at most two repair rounds. Unresolved issues stop the workflow so the user can reconsider the scope and resubmit. A separate runner checks out the same commit and executes human-approved test commands. A trusted integration can also register CI evidence by commit ID, artifact digest and receipt. Identical receipts are processed once. Results from a different commit are rejected."
+      },
+      {
+        "heading": "Tracing a run that produced no changes",
+        "body": "The scheduler records the stage, input hash, status and timestamps for each attempt. In one local run on a synthetic project using real models, Codex produced no changes on its first attempt. The trace showed implementation_empty. After a worktree check and renewed authorization, the second attempt reached Gemini review. The runner then passed three business test cases."
+      },
+      {
+        "heading": "Where runs stopped",
+        "body": "I checked the final states of seven archived runs on synthetic local projects across versions. Four completed, two stopped with no code changes and one stopped at the sandbox check. Three completed runs recorded both Codex and Gemini, with three business cases passing in each. The versions differ, so I use these records to diagnose failures rather than estimate production success rates."
+      },
+      {
+        "heading": "What the regression suite covers",
+        "body": "All 26 state-machine tests passed in about 41 seconds on a local run with a simulated model adapter. This excludes model inference. Cases included rejecting stale approvals after clarification, avoiding duplicate dispatch on restart and rejecting test results from another commit."
+      },
+      {
+        "heading": "How I would evaluate project memory",
+        "body": "I plan to compare fixed-order notes with relevance-based retrieval on the same tasks involving rule changes. I would hold the model, code revision and input budget constant, label current and retired rules by hand, and measure omissions, reuse of obsolete rules and first-pass acceptance. Per-call token counts, latency and failure reasons would help compare cost per accepted task. I have not run this experiment yet."
+      }
+    ]
+  },
   commerce: {
     "title": "Restaurant Orders & Payments",
     "meta": "Baiweiyun (百味云) · Senior Software Engineer / Technical Team Lead · 2016.10 — 2018.04",

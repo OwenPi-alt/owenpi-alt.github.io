@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3e23a12e3d4c471d839a65e62f6dac20"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+  <title>Multi-Agent Engineering and Project Knowledge Platform | Wang Zi</title>
+  <meta name="description" content="How Codex and AGY handle changing requirements with scoped memory, an LLM wiki, approval checks, recovery and tests tied to the reviewed commit.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://owenpi-alt.github.io/en/projects/multi-agent-engineering/">
+  <link rel="alternate" hreflang="zh-CN" href="https://owenpi-alt.github.io/projects/multi-agent-engineering/">
+  <link rel="alternate" hreflang="en" href="https://owenpi-alt.github.io/en/projects/multi-agent-engineering/">
+  <link rel="alternate" hreflang="x-default" href="https://owenpi-alt.github.io/projects/multi-agent-engineering/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Wang Zi — Software Engineering Portfolio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Multi-Agent Engineering and Project Knowledge Platform | Wang Zi">
+  <meta property="og:description" content="How Codex and AGY handle changing requirements with scoped memory, an LLM wiki, approval checks, recovery and tests tied to the reviewed commit.">
+  <meta property="og:url" content="https://owenpi-alt.github.io/en/projects/multi-agent-engineering/">
+  <meta property="og:image" content="https://owenpi-alt.github.io/assets/og-en-agents.png?v=c13b246a953c">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Multi-Agent Engineering and Project Knowledge Platform">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Multi-Agent Engineering and Project Knowledge Platform | Wang Zi">
+  <meta name="twitter:description" content="How Codex and AGY handle changing requirements with scoped memory, an LLM wiki, approval checks, recovery and tests tied to the reviewed commit.">
+  <meta name="twitter:image" content="https://owenpi-alt.github.io/assets/og-en-agents.png?v=c13b246a953c">
+  <meta name="twitter:image:alt" content="Multi-Agent Engineering and Project Knowledge Platform">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../styles.css?v=9fdc5794d01e">
+  <link rel="stylesheet" href="../../../seo-pages.css?v=73f137b2ef8d">
+  <link rel="stylesheet" href="../../../bilingual.css?v=280c2246b661">
+  <link rel="stylesheet" href="../../../workbench.css?v=be5f9075f90d">
+  <script src="../../../language-preference.js?v=78333f505651" defer></script>
+  <script src="../../../email-protection.js?v=eab5a1978cea" defer></script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://owenpi-alt.github.io/en/projects/multi-agent-engineering/#article",
+      "headline": "Multi-Agent Engineering and Project Knowledge Platform",
+      "description": "How Codex and AGY handle changing requirements with scoped memory, an LLM wiki, approval checks, recovery and tests tied to the reviewed commit.",
+      "inLanguage": "en",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://owenpi-alt.github.io/assets/og-en-agents.png?v=c13b246a953c",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://owenpi-alt.github.io/#person",
+        "name": "Wang Zi",
+        "url": "https://owenpi-alt.github.io/en/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://owenpi-alt.github.io/#person",
+        "name": "Wang Zi",
+        "url": "https://owenpi-alt.github.io/en/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://owenpi-alt.github.io/en/projects/multi-agent-engineering/"
+      },
+      "url": "https://owenpi-alt.github.io/en/projects/multi-agent-engineering/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://owenpi-alt.github.io/en/projects/multi-agent-engineering/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://owenpi-alt.github.io/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://owenpi-alt.github.io/en/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Multi-Agent Engineering and Project Knowledge Platform",
+          "item": "https://owenpi-alt.github.io/en/projects/multi-agent-engineering/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body class="seo-page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="seo-header">
+    <a class="seo-brand" href="../../" aria-label="Wang Zi, home"><span aria-hidden="true">w.</span><span>Wang Zi</span></a>
+    <nav aria-label="Main navigation"><a class="quick-resume" href="../../resume.html">Résumé</a><span class="language-switch" role="group" aria-label="Language"><a href="../../../projects/multi-agent-engineering/" lang="zh-CN" hreflang="zh-CN">中文</a><a href="./" lang="en" hreflang="en" aria-current="page">EN</a></span><a class="button button-primary" href="../../#contact">Contact</a></nav>
+  </header>
+  <main id="main" class="seo-main">
+    <nav class="seo-breadcrumbs" aria-label="Breadcrumbs"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Multi-Agent Engineering and Project Knowledge Platform</span></nav>
+    <article class="seo-article" data-case="agents">
+      <header class="seo-lede">
+
+        <h1>Multi-Agent Engineering and Project Knowledge Platform</h1>
+        <p class="seo-thesis" id="role-title">I drew on my experience with asynchronous jobs in Java backends to design the architecture and workflow of this local Python console. I built it with AI assistance. Codex plans and implements changes. AGY independently designs acceptance cases and reviews the code. Delivery also requires test results for the same commit and human sign-off.</p>
+        <p class="seo-meta">Personal project · Architecture and workflow design · AI-assisted development</p>
+
+      </header>
+      <section class="seo-section"><h2>From request to sign-off</h2><ol class="seo-case-flow"><li><b>01 / Planning</b><span>Codex assigns requirement IDs</span></li><li><b>02 / Test design</b><span>AGY proposes edge cases for human approval</span></li><li><b>03 / Code review</b><span>Codex implements, AGY reviews the diff</span></li><li><b>04 / Verification</b><span>Tests run on that commit before sign-off</span></li></ol></section>
+        <section class="seo-section"><h2>When a clarification invalidates approval</h2><p>One regression test adds a constraint while the plan awaits approval. The user now requires negative integers to be preserved. The controller appends the timestamped clarification to the original request, archives the previous plan and rejects attempts to approve it. Codex revises the plan and AGY updates the acceptance cases. The user reviews both together. Before any edits, the scheduler checks the plan hash and Git baseline again. A mismatch stops the run.</p></section>
+        <section class="seo-section"><h2>Catching requirements both agents might miss</h2><p>Codex assigns a REQ ID to each requirement and lists acceptance criteria, exclusions and open questions. AGY (Gemini) receives both the original request and the draft. It designs cases from the request, then checks the draft for gaps. The controller requires a case for every ID and at least one boundary or failure case overall. Both agents could still miss a rule, so the human reviewer checks the original.</p></section>
+        <section class="seo-section"><h2>What carries over between sessions</h2><p>SQLite stores task state and execution records. Planning draws on the first four active notes in project approval order, each capped at 1,500 characters. Users retire stale notes manually. This bounds input size but can miss a newer, more relevant note. For specific rules, I follow links from the module’s wiki back to the source. The implementation agent receives the approved plan and acceptance cases. A repair run also gets the review findings. This keeps the full chat history out of the handoff. If a note conflicts with the request, I check the source and ask the owner to resolve any ambiguity.</p></section>
+        <section class="seo-section"><h2>How the LLM Wiki preserves project history</h2><p>For ongoing projects, I maintain a Markdown index with AI assistance. It links current rules, design decisions and reasons for changes to the original requirements and versions. I mark superseded rules and keep past acceptance records separately. In a new session, I follow those links as needed. The wiki can lag behind, so I check intent against the latest approved source and behavior against code and tests.</p></section>
+        <section class="seo-section"><h2>Tool access and recovery after interruption</h2><p>MCP tools provide read-only access. After human approval, Codex edits an isolated Git worktree. A file lock limits each local database to one scheduler. It handles up to two projects concurrently but dispatches only one step per project at a time to avoid competing edits to the same baseline. On restart it checks execution records before dispatching work again. Cancellation stays pending until the supervisor confirms exit. Model steps default to a 15-minute timeout. Planning, test design and review allow at most two retries for eligible timeouts and other transient failures. If an interrupted coding task has already changed files, the scheduler pauses for inspection.</p></section>
+        <section class="seo-section"><h2>Who authorizes test commands?</h2><p>I reserve test configuration for the user. Repository files and model responses cannot authorize commands. Git worktrees separate files, while the macOS sandbox restricts access. Before a local test, the runner attempts to read the controller database and open a network connection. Both attempts must be denied for the test to start.</p></section>
+        <section class="seo-section"><h2>Reviewing and testing the same commit</h2><p>AGY receives the original request, approved plan, commit ID and full diff. It returns a JSON verdict with issue severities. Oversized diffs require splitting the task. A failed review triggers at most two repair rounds. Unresolved issues stop the workflow so the user can reconsider the scope and resubmit. A separate runner checks out the same commit and executes human-approved test commands. A trusted integration can also register CI evidence by commit ID, artifact digest and receipt. Identical receipts are processed once. Results from a different commit are rejected.</p></section>
+        <section class="seo-section"><h2>Tracing a run that produced no changes</h2><p>The scheduler records the stage, input hash, status and timestamps for each attempt. In one local run on a synthetic project using real models, Codex produced no changes on its first attempt. The trace showed implementation_empty. After a worktree check and renewed authorization, the second attempt reached Gemini review. The runner then passed three business test cases.</p></section>
+        <section class="seo-section"><h2>Where runs stopped</h2><p>I checked the final states of seven archived runs on synthetic local projects across versions. Four completed, two stopped with no code changes and one stopped at the sandbox check. Three completed runs recorded both Codex and Gemini, with three business cases passing in each. The versions differ, so I use these records to diagnose failures rather than estimate production success rates.</p></section>
+        <section class="seo-section"><h2>What the regression suite covers</h2><p>All 26 state-machine tests passed in about 41 seconds on a local run with a simulated model adapter. This excludes model inference. Cases included rejecting stale approvals after clarification, avoiding duplicate dispatch on restart and rejecting test results from another commit.</p></section>
+        <section class="seo-section"><h2>How I would evaluate project memory</h2><p>I plan to compare fixed-order notes with relevance-based retrieval on the same tasks involving rule changes. I would hold the model, code revision and input budget constant, label current and retired rules by hand, and measure omissions, reuse of obsolete rules and first-pass acceptance. Per-call token counts, latency and failure reasons would help compare cost per accepted task. I have not run this experiment yet.</p></section>
+
+
+
+      <section class="seo-section" aria-labelledby="tags-title"><h2 id="tags-title">Technologies and topics</h2><ul class="seo-tags" aria-label="Technologies and topics"><li>Python</li><li>Multi-Agent</li><li>Context Engineering</li><li>Agent Memory</li><li>LLM Wiki</li><li>MCP</li><li>SQLite</li><li>Git Worktree</li><li>JSON Schema</li><li>Human-in-the-loop</li><li>Agent Evaluation</li></ul></section>
+    </article>
+    <nav class="seo-related" aria-labelledby="related-title"><h2 id="related-title">Explore more projects</h2><div class="seo-related-grid"><a href="../aigc-production-workflow/"><strong>AIGC Production Workflow</strong><span>When a generation request times out, how can the task recover without reserving the same budget twice?</span></a><a href="../java-telemarketing-architecture/"><strong>Telesales System Modernization</strong><span>The monolith needed service decomposition alongside fixes for lock contention, timeouts, and out-of-memory failures.</span></a><a href="../marketing-messaging-platform/"><strong>Enterprise Marketing Messaging Platform</strong><span>Kafka accepts the requests, a rule chain validates them, and channel strategies handle dispatch.</span></a></div><a href="../">View all projects ↗</a></nav>
+    <section class="case-next" aria-label="Next steps">
+      <div><h2>Hiring</h2><p>Review my experience, responsibilities and one-page résumé.</p>
+      <a href="../../resume.html">View résumé →</a></div>
+      <div><h2>Project work</h2><p>How do you verify which version an agent used? Start with one requirement that changed.</p>
+      <a href="../../#contact">Discuss a project →</a></div></section>
+  </main>
+  <footer class="seo-footer"><span>Wang Zi · Architecture &amp; Engineering</span><nav aria-label="Footer navigation"><a href="../../">Back to portfolio</a><a href="../../resume.html">Résumé</a><a href="../../#contact" data-email-action="reveal">Click to show email</a></nav></footer>
+</body>
+</html>
